@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama-pull-llama-cpu",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qkfquh",
+  "port": 4001,
+  "image": "ollama/ollama:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "ollama-cpu"
+  ],
+  "env": {
+    "OLLAMA_HOST": "ollama:11434"
+  },
+  "container": {
+    "entrypoint": [
+      "/bin/sh"
+    ],
+    "command": [
+      "-c",
+      "sleep 3; ollama pull llama3.2"
+    ]
+  },
+  "profiles": [
+    "cpu"
+  ],
+  "volumes": [
+    {
+      "source": "ollama_storage",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-qkfquh_ollama_storage"
+    }
+  ]
+}

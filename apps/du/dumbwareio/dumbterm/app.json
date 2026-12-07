@@ -1,0 +1,7 @@
+{
+  "name": "@dumbwareio/dumbterm",
+  "description": "A stupidly simple web-based terminal emulator, with common tools and Starship enabled (via Docker)! 🚀",
+  "repository": "https://github.com/DumbWareio/DumbTerm",
+  "license": "GPL-3.0",
+  "sourceCommit": "56bc700a11a431f7281d64d286c064a3d80dda0a"
+}

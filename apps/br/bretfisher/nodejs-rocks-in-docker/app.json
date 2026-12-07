@@ -1,0 +1,7 @@
+{
+  "name": "@bretfisher/nodejs-rocks-in-docker",
+  "description": "DockerCon \"Docker for Node.js\" examples",
+  "repository": "https://github.com/BretFisher/nodejs-rocks-in-docker",
+  "license": "MIT",
+  "sourceCommit": "04af35558ecbab217bf82b30935b5ce1fe88e10b"
+}

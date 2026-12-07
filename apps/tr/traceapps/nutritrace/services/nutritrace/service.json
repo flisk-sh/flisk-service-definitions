@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nutritrace",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-9dbsnm",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/traceapps/nutritrace:latest",
+  "env": {
+    "DB_PATH": "/data/db/nutritrace.db",
+    "JWT_SECRET": "${JWT_SECRET}",
+    "LOG_LEVEL": "${LOG_LEVEL:-info}",
+    "RECOVERY_TOKEN": "${RECOVERY_TOKEN:-}",
+    "SMTP_FROM": "${SMTP_FROM:-}",
+    "SMTP_HOST": "${SMTP_HOST:-}",
+    "SMTP_PASS": "${SMTP_PASS:-}",
+    "SMTP_PORT": "${SMTP_PORT:-587}",
+    "SMTP_SECURE": "${SMTP_SECURE:-false}",
+    "SMTP_USER": "${SMTP_USER:-}",
+    "TRACE_BODY_MAX_BYTES": "${TRACE_BODY_MAX_BYTES:-32768}",
+    "TRACE_REQUEST_BODIES": "${TRACE_REQUEST_BODIES:-}",
+    "TRACE_REQUEST_PATHS": "${TRACE_REQUEST_PATHS-/api/diary,/api/sync/push}",
+    "UPLOADS_PATH": "/data/uploads"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3001,
+      "publish": "3001"
+    }
+  ]
+}

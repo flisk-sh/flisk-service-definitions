@@ -1,0 +1,15 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "worker-agent",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ag4gym",
+  "port": 4001,
+  "image": "cuigh/socat",
+  "exposeViaProxy": false,
+  "container": {
+    "networkAliases": [
+      "worker_agent"
+    ]
+  }
+}

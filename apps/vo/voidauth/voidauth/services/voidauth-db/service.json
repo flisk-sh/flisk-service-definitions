@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "voidauth-db",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-twi1db",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U postgres -h localhost"
+    ]
+  },
+  "image": "postgres:18",
+  "exposeViaProxy": false,
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "../../../voidauth/db",
+      "target": "/var/lib/postgresql/18/docker"
+    }
+  ]
+}

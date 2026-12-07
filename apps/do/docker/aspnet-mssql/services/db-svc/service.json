@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "aspnet-mssql",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P example_123 -Q 'SELECT 1' || exit 1"
+    ],
+    "interval": 10,
+    "timeout": 3,
+    "retries": 10,
+    "startPeriod": 10
+  },
+  "image": "mcr.microsoft.com/mssql/server:2022-latest",
+  "exposeViaProxy": false,
+  "env": {
+    "ACCEPT_EULA": "Y"
+  },
+  "secrets": {
+    "required": [
+      "MSSQL_SA_PASSWORD"
+    ]
+  },
+  "restart": "always"
+}

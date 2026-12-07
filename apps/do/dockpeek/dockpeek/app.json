@@ -1,0 +1,7 @@
+{
+  "name": "@dockpeek/dockpeek",
+  "description": "Easily access your Docker container web interfaces and keep them up to date — across all your hosts.",
+  "repository": "https://github.com/dockpeek/dockpeek",
+  "license": "MIT",
+  "sourceCommit": "d506f3ac6d9570cc8bb5d72db09005f1bf83620a"
+}

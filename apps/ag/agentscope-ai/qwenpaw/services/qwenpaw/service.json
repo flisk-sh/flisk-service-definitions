@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "qwenpaw",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hryuhn",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "agentscope/qwenpaw:latest",
+  "restart": "always",
+  "container": {
+    "init": true
+  },
+  "extraPorts": [
+    {
+      "port": 8088
+    }
+  ],
+  "volumes": [
+    {
+      "source": "qwenpaw-data",
+      "target": "/app/working",
+      "name": "qwenpaw-data"
+    },
+    {
+      "source": "qwenpaw-secrets",
+      "target": "/app/working.secret",
+      "name": "qwenpaw-secrets"
+    },
+    {
+      "source": "qwenpaw-backups",
+      "target": "/app/working.backups",
+      "name": "qwenpaw-backups"
+    }
+  ]
+}

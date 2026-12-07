@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "training-service",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4006,
+  "buildContext": "../../trainingservice",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "rabbitmq"
+  ],
+  "env": {
+    "LOGGER_PRODUCER_URL": "http://logger:5001/api/v1/skipper/logger/log_producer",
+    "LOGGER_RECEIVER_URL": "http://logger:5001/api/v1/skipper/logger/log_receiver",
+    "MODELS_FOLDER": "/usr/src/trainingservice/models/model_boston_",
+    "QUEUE_NAME": "skipper_training",
+    "QUEUE_NAME_DATA": "skipper_data",
+    "QUEUE_NAME_STORAGE": "skipper_storage",
+    "RABBITMQ_HOST": "rabbitmq",
+    "RABBITMQ_PORT": "5672",
+    "RABBITMQ_USER": "skipper",
+    "SERVICE_NAME": "training",
+    "STATS_FILE": "/usr/src/trainingservice/models/train_stats.csv"
+  },
+  "secrets": {
+    "required": [
+      "RABBITMQ_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "volumes": [
+    {
+      "source": "../../models",
+      "target": "/usr/src/trainingservice/models"
+    }
+  ]
+}

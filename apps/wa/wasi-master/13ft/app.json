@@ -1,0 +1,7 @@
+{
+  "name": "@wasi-master/13ft",
+  "description": "My own custom 12ft.io replacement",
+  "repository": "https://github.com/wasi-master/13ft",
+  "license": "MIT",
+  "sourceCommit": "e0674125890b6896f7b5b678f8f5d76361271a85"
+}

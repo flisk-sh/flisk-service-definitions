@@ -1,0 +1,18 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "nginx-aspnet-mysql",
+  "port": 4000,
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "ASPNETCORE_URLS": "http://+:8000"
+  },
+  "restart": "always"
+}

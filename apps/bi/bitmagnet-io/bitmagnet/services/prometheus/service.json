@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prometheus",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 4005,
+  "healthCheckPath": "/",
+  "image": "prom/prometheus:latest",
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--config.file=/etc/prometheus/prometheus.yml"
+    ],
+    "extraHosts": [
+      "bitmagnet:192.168.55.10"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9090,
+      "publish": "9090"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data/prometheus",
+      "target": "/prometheus"
+    },
+    {
+      "source": "../../../observability/prometheus.config.yaml",
+      "target": "/etc/prometheus/prometheus.yml"
+    }
+  ]
+}

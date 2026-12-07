@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-glieo8",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "docuseal/docuseal:latest",
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "FORCE_SSL": "${HOST}"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../docuseal",
+      "target": "/data/docuseal"
+    }
+  ]
+}

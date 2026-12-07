@@ -1,0 +1,7 @@
+{
+  "name": "@blinkospace/blinko",
+  "description": "An open-source, self-hosted personal AI note tool prioritizing privacy, built using TypeScript .",
+  "repository": "https://github.com/blinkospace/blinko",
+  "license": "GPL-3.0",
+  "sourceCommit": "5a962d93bcb562a10ec665a968aac26e5e31dab0"
+}

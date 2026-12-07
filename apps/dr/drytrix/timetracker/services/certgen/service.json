@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "certgen",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "docker/Dockerfile.certgen",
+  "exposeViaProxy": false,
+  "env": {
+    "HOST_IP": "${HOST_IP:-192.168.1.100}"
+  },
+  "restart": "no",
+  "container": {
+    "command": [
+      "/generate-certs.sh"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../nginx/ssl",
+      "target": "/certs"
+    }
+  ]
+}

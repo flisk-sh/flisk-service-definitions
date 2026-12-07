@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vpn",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hce4rg",
+  "port": 4001,
+  "image": "qmcgaw/gluetun:v3.41.3",
+  "exposeViaProxy": false,
+  "env": {
+    "OPENVPN_PASSWORD": "${OPENVPN_PASSWORD:-\"\"}",
+    "OPENVPN_USER": "${OPENVPN_USER:-\"\"}",
+    "SERVER_COUNTRIES": "${SERVER_COUNTRIES:-Switzerland}",
+    "VPN_SERVICE_PROVIDER": "${VPN_SERVICE_PROVIDER:-nordvpn}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "NET_ADMIN"
+    ]
+  },
+  "profiles": [
+    "vpn"
+  ],
+  "volumes": [
+    {
+      "source": "gluetun-data",
+      "target": "/gluetun",
+      "name": "media-stack_gluetun-data"
+    }
+  ]
+}

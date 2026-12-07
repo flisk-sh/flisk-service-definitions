@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "livekit",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xbpb43",
+  "port": 4002,
+  "image": "livekit/livekit-server:v1.13.11",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "livekit-redis"
+  ],
+  "secrets": {
+    "required": [
+      "LIVEKIT_CONFIG"
+    ]
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "calls"
+  ],
+  "extraPorts": [
+    {
+      "port": 7880
+    },
+    {
+      "port": 7881,
+      "publish": "7881"
+    },
+    {
+      "port": 7882,
+      "publish": "7882",
+      "protocol": "udp"
+    }
+  ]
+}

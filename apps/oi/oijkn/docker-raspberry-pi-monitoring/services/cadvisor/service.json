@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "cadvisor",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-62sw2s",
+  "port": 4002,
+  "healthCheck": {
+    "command": [
+      "wget",
+      "-O",
+      "/dev/null",
+      "http://localhost:8080/healthz"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "image": "gcr.io/cadvisor/cadvisor:latest",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "10m",
+      "max-file": "3"
+    }
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "-housekeeping_interval=15s",
+      "-docker_only=true",
+      "-store_container_labels=false"
+    ],
+    "capAdd": [
+      "SYS_ADMIN"
+    ]
+  }
+}

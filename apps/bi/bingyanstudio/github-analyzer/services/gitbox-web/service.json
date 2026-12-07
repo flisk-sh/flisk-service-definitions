@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "gitbox-web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-utmuky",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../web",
+  "dockerfile": "Dockerfile",
+  "buildArgs": {
+    "OAUTH_CLIENT_ID": "${OAUTH_CLIENT_ID}",
+    "VITE_HOST": "${VITE_HOST}"
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8010"
+    }
+  ]
+}

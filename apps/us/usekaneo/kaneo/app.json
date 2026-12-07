@@ -1,0 +1,7 @@
+{
+  "name": "@usekaneo/kaneo",
+  "description": "⚡ Project management that doesn't become the project. Boards, Gantt charts, and GitHub integration. Self-host it or use Kaneo Cloud.",
+  "repository": "https://github.com/usekaneo/kaneo",
+  "license": "MIT",
+  "sourceCommit": "13b3671c18baf2a4499d4277cd8e1735e7eb9a2a"
+}

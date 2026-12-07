@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "logger",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 5001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../logger",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 5001,
+      "publish": "5001"
+    }
+  ]
+}

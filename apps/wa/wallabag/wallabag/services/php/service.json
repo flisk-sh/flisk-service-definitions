@@ -1,0 +1,60 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "php",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dscdso",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../docker/php",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "redis"
+  ],
+  "env": {
+    "WALLABAG_BASE_URL": "${WALLABAG_BASE_URL:-http://127.0.0.1:${PORT:-8000}}"
+  },
+  "secrets": {
+    "required": [
+      "WALLABAG_REMEMBER_ME_COOKIE_NAME",
+      "WALLABAG_SESSION_COOKIE_NAME",
+      "WALLABAG_TRUSTED_DEVICE_COOKIE_NAME"
+    ]
+  },
+  "container": {
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "envFile": [
+    "../../../docker/php/env",
+    "../../../.env.local"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "${PORT:-8000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/var/www/html"
+    },
+    {
+      "source": "assets",
+      "target": "/var/www/html/web/assets",
+      "name": "flisk-crawl-dscdso_assets"
+    },
+    {
+      "source": "data",
+      "target": "/var/www/html/data",
+      "name": "flisk-crawl-dscdso_data"
+    },
+    {
+      "source": "cache",
+      "target": "/var/www/.cache",
+      "name": "flisk-crawl-dscdso_cache"
+    }
+  ]
+}

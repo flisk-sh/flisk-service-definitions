@@ -1,0 +1,53 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mariadb",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4008,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "mariadb-admin ping -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 30
+  },
+  "image": "mariadb:11.8.9",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "phpmyfaq",
+    "MYSQL_ROOT_HOST": "%",
+    "MYSQL_USER": "phpmyfaq"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "container": {
+    "networkAliases": [
+      "db"
+    ]
+  },
+  "profiles": [
+    "mariadb"
+  ],
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../volumes/mariadb",
+      "target": "/var/lib/mysql"
+    }
+  ]
+}

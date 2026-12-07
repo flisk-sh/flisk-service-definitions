@@ -1,0 +1,7 @@
+{
+  "name": "@fireshare-app/fireshare",
+  "description": "Self host your media and share with unique links",
+  "repository": "https://github.com/fireshare-app/fireshare",
+  "license": "GPL-3.0",
+  "sourceCommit": "1e23e2fe25bc226ec0c302a9450512af3b03d0eb"
+}

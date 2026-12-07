@@ -1,0 +1,7 @@
+{
+  "name": "@anil-matcha/suparagent",
+  "description": "Open-source, self-hosted alternative to Grok Bot, Claude Duet, OpenAI Dots, Meta Muse, Instinct, Manus Cue: AI coworkers (named agents) with instructions, memory, routines, their own isolated computer, and your approval before they act.",
+  "repository": "https://github.com/Anil-matcha/suparagent",
+  "license": "Apache-2.0",
+  "sourceCommit": "1a0bc539aa440142b9b9bb481aceb9bf9b2479f0"
+}

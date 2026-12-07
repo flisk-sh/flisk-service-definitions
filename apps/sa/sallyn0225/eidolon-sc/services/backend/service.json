@@ -1,0 +1,45 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-safpkw",
+  "port": 4000,
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "EIDOLON_GAME_CATALOG_PATH": "/corpus/game/catalog.json"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "eidolon-data",
+      "target": "/data",
+      "name": "flisk-crawl-safpkw_eidolon-data"
+    },
+    {
+      "source": "../../../characters",
+      "target": "/characters",
+      "readOnly": true
+    },
+    {
+      "source": "../../../corpus",
+      "target": "/corpus",
+      "readOnly": true
+    },
+    {
+      "source": "../../../deploy",
+      "target": "/deploy",
+      "readOnly": true
+    }
+  ]
+}

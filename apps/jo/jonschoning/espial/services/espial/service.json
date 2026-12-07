@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "espial",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-irawl1",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "${ESPIAL_DOCKERFILE:-./Dockerfile}",
+  "env": {
+    "ARCHIVE_BACKEND": "${ARCHIVE_BACKEND:-disabled}",
+    "CLIENT_SESSION_KEY": "${CLIENT_SESSION_KEY}",
+    "IP_FROM_HEADER": "false",
+    "PORT": "3000",
+    "SHOULD_LOG_ALL": "${SHOULD_LOG_ALL:-false}",
+    "SQLITE_DATABASE": "/app/data/espial.sqlite3"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "${DATA:-../../..}",
+      "target": "/app/data"
+    }
+  ]
+}

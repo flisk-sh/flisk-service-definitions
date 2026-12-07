@@ -1,0 +1,7 @@
+{
+  "name": "@geekyants/express-typescript",
+  "description": "Express + TypeScript + Boilerplate for Web / API App",
+  "repository": "https://github.com/GeekyAnts/express-typescript",
+  "license": "MIT",
+  "sourceCommit": "6b9bb70e23f304e2bb243d076a567b8454eb05e8"
+}

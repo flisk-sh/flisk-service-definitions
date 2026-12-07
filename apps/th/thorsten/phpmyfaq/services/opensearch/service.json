@@ -1,0 +1,56 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "opensearch",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4004,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "curl -fs http://localhost:9201/_cluster/health || exit 1"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 20,
+    "startPeriod": 60
+  },
+  "image": "opensearchproject/opensearch:2.19.2",
+  "exposeViaProxy": false,
+  "env": {
+    "_JAVA_OPTIONS": "-XX:UseSVE=0",
+    "DISABLE_INSTALL_DEMO_CONFIG": "true",
+    "DISABLE_PERFORMANCE_ANALYZER_AGENT": "true",
+    "DISABLE_SECURITY_PLUGIN": "true",
+    "OPENSEARCH_JAVA_OPTS": "-Xms512m -Xmx512m"
+  },
+  "restart": "always",
+  "container": {
+    "ulimits": {
+      "memlock": {
+        "soft": -1,
+        "hard": -1
+      }
+    }
+  },
+  "profiles": [
+    "opensearch"
+  ],
+  "extraPorts": [
+    {
+      "port": 9201,
+      "publish": "9201"
+    },
+    {
+      "port": 9600,
+      "publish": "9600"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../volumes/opensearchdata",
+      "target": "/usr/share/opensearch/data"
+    }
+  ]
+}

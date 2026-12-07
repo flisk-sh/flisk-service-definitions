@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "meilisearch",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yra3vt",
+  "port": 4000,
+  "image": "getmeili/meilisearch:v1.13.3",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../meili_data",
+      "target": "/meili_data"
+    }
+  ]
+}

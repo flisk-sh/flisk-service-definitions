@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "rmq",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-3ewbzw",
+  "port": 4000,
+  "image": "rabbitmq:management-alpine",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 15671
+    }
+  ]
+}

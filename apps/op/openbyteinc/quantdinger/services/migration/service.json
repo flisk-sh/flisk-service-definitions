@@ -1,0 +1,59 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "migration",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wizj7b",
+  "port": 4006,
+  "buildContext": "../../../backend_api_python",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "BASE_IMAGE": "${PYTHON_BASE_IMAGE:-docker.1ms.run/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016}",
+    "BUILD_REGION": "${BUILD_REGION:-global}",
+    "APP_VERSION": "${APP_VERSION:-}",
+    "GIT_TAG": "${GIT_TAG:-${IMAGE_TAG:-}}"
+  },
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "${CONTAINER_LOG_MAX_SIZE:-20m}",
+      "max-file": "${CONTAINER_LOG_MAX_FILES:-5}"
+    }
+  },
+  "env": {
+    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required; run the QuantDinger installer or scripts/bootstrap_env.py before docker compose}@postgres:5432/${POSTGRES_DB:-quantdinger}",
+    "DB_APPLICATION_NAME": "quantdinger-migration",
+    "DB_POOL_MAX": "2",
+    "DB_POOL_MIN": "1",
+    "DB_TYPE": "postgresql"
+  },
+  "restart": "no",
+  "container": {
+    "command": [
+      "python",
+      "-m",
+      "app.commands.migrate"
+    ],
+    "init": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "backend_logs",
+      "target": "/app/logs",
+      "name": "flisk-crawl-wizj7b_backend_logs"
+    },
+    {
+      "source": "backend_data",
+      "target": "/app/data",
+      "name": "flisk-crawl-wizj7b_backend_data"
+    },
+    {
+      "source": "../../../.env",
+      "target": "/app/.env"
+    }
+  ]
+}

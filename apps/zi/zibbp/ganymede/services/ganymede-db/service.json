@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ganymede-db",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nuk7qb",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
+    ],
+    "interval": 30,
+    "timeout": 60,
+    "retries": 5,
+    "startPeriod": 60
+  },
+  "image": "postgres:14",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "${DB_NAME}",
+    "POSTGRES_PASSWORD": "${DB_PASS}",
+    "POSTGRES_USER": "${DB_USER}"
+  },
+  "restart": "unless-stopped"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "client",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-0td23d",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../../client",
+  "dockerfile": "Dockerfile.dev",
+  "restart": "always",
+  "envFile": [
+    "../../../client.dev.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../client",
+      "target": "/app"
+    }
+  ]
+}

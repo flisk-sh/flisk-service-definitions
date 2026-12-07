@@ -1,0 +1,64 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "clickhouse",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1sovj7",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "wget",
+      "--spider",
+      "-q",
+      "localhost:8123/ping"
+    ],
+    "interval": 1,
+    "timeout": 1,
+    "retries": 30
+  },
+  "image": "clickhouse/clickhouse-server:25.3.3",
+  "exposeViaProxy": false,
+  "env": {
+    "CLICKHOUSE_DB": "uptrace",
+    "CLICKHOUSE_USER": "uptrace",
+    "KEEPER_ID": "1",
+    "REPLICA": "replica1",
+    "SHARD": "shard1"
+  },
+  "secrets": {
+    "required": [
+      "CLICKHOUSE_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "container": {
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8123,
+      "publish": "8123"
+    },
+    {
+      "port": 9000,
+      "publish": "9000"
+    },
+    {
+      "port": 9440,
+      "publish": "9440"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "ch_data5",
+      "target": "/var/lib/clickhouse",
+      "name": "flisk-crawl-1sovj7_ch_data5"
+    },
+    {
+      "source": "../../../config/clickhouse/config.xml",
+      "target": "/etc/clickhouse-server/config.d/config.xml"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "watcharr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ukgpok",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/sbondco/watcharr:latest",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3080,
+      "publish": "3080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/data"
+    }
+  ]
+}

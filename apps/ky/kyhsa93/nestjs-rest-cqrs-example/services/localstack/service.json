@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "localstack",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7zljma",
+  "port": 4566,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-fsS",
+      "http://localhost:4566/_localstack/health"
+    ],
+    "interval": 5,
+    "timeout": 5,
+    "retries": 20
+  },
+  "image": "localstack/localstack:3",
+  "env": {
+    "AWS_DEFAULT_REGION": "ap-northeast-2"
+  },
+  "secrets": {
+    "required": [
+      "SERVICES"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 4566,
+      "publish": "4566"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../.aws",
+      "target": "/etc/localstack/init/ready.d",
+      "readOnly": true
+    }
+  ]
+}

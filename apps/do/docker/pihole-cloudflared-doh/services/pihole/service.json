@@ -1,0 +1,48 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pihole",
+  "appType": "bring-your-own",
+  "stack": "pihole-cloudflared-doh",
+  "port": 4000,
+  "image": "pihole/pihole:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "dnscrypt-proxy"
+  ],
+  "env": {
+    "TZ": "${TIMEZONE}"
+  },
+  "restart": "always",
+  "container": {
+    "capAdd": [
+      "NET_ADMIN",
+      "SYS_TIME",
+      "SYS_NICE"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 53,
+      "publish": "53"
+    },
+    {
+      "port": 53,
+      "publish": "53",
+      "protocol": "udp"
+    },
+    {
+      "port": 67,
+      "publish": "67",
+      "protocol": "udp"
+    },
+    {
+      "port": 80,
+      "publish": "8080"
+    },
+    {
+      "port": 443,
+      "publish": "8443"
+    }
+  ]
+}

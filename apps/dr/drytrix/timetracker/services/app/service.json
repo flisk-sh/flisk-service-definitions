@@ -1,0 +1,98 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4006,
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-f",
+      "-s",
+      "-o",
+      "/dev/null",
+      "http://localhost:8080/_ready"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "startPeriod": 40
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "ADMIN_USERNAMES": "${ADMIN_USERNAMES:-admin}",
+    "AI_API_KEY": "${AI_API_KEY:-}",
+    "AI_BASE_URL": "${AI_BASE_URL:-http://ollama:11434}",
+    "AI_CONTEXT_LIMIT": "${AI_CONTEXT_LIMIT:-40}",
+    "AI_ENABLED": "${AI_ENABLED:-false}",
+    "AI_MODEL": "${AI_MODEL:-llama3.1}",
+    "AI_PROVIDER": "${AI_PROVIDER:-ollama}",
+    "AI_TIMEOUT_SECONDS": "${AI_TIMEOUT_SECONDS:-60}",
+    "ALLOW_SELF_REGISTER": "${ALLOW_SELF_REGISTER:-false}",
+    "APP_BASE_URL": "${APP_BASE_URL:-}",
+    "CSRF_COOKIE_HTTPONLY": "${CSRF_COOKIE_HTTPONLY:-false}",
+    "CSRF_COOKIE_NAME": "${CSRF_COOKIE_NAME:-XSRF-TOKEN}",
+    "CSRF_COOKIE_SAMESITE": "${CSRF_COOKIE_SAMESITE:-Lax}",
+    "CSRF_COOKIE_SECURE": "${CSRF_COOKIE_SECURE:-true}",
+    "CURRENCY": "${CURRENCY:-EUR}",
+    "DATABASE_URL": "postgresql+psycopg2://${POSTGRES_USER:-timetracker}:${POSTGRES_PASSWORD}@db-svc:5432/${POSTGRES_DB:-timetracker}",
+    "ENABLE_METRICS": "${ENABLE_METRICS:-true}",
+    "ENABLE_TRACING": "${ENABLE_TRACING:-true}",
+    "IDLE_TIMEOUT_MINUTES": "${IDLE_TIMEOUT_MINUTES:-30}",
+    "LOG_FILE": "/app/logs/timetracker.log",
+    "METRICS_TOKEN": "${METRICS_TOKEN:-}",
+    "OTEL_DEBUG_LOGGING": "${OTEL_DEBUG_LOGGING:-false}",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "${OTEL_EXPORTER_OTLP_ENDPOINT:-}",
+    "OTEL_EXPORTER_OTLP_TOKEN": "${OTEL_EXPORTER_OTLP_TOKEN:-}",
+    "OTEL_METRICS_EXPORT_INTERVAL_MS": "${OTEL_METRICS_EXPORT_INTERVAL_MS:-60000}",
+    "POSTGRES_DB": "${POSTGRES_DB:-timetracker}",
+    "POSTGRES_HOST": "db-svc",
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a strong password}",
+    "POSTGRES_USER": "${POSTGRES_USER:-timetracker}",
+    "PREFERRED_URL_SCHEME": "${PREFERRED_URL_SCHEME:-https}",
+    "REDIS_ENABLED": "${REDIS_ENABLED:-false}",
+    "REDIS_URL": "${REDIS_URL:-}",
+    "REMEMBER_COOKIE_SECURE": "${REMEMBER_COOKIE_SECURE:-true}",
+    "ROUNDING_MINUTES": "${ROUNDING_MINUTES:-1}",
+    "SECRET_KEY": "${SECRET_KEY:?Set SECRET_KEY to a random 32+ char string}",
+    "SENTRY_DSN": "${SENTRY_DSN:-}",
+    "SENTRY_TRACES_RATE": "${SENTRY_TRACES_RATE:-0.0}",
+    "SESSION_COOKIE_SAMESITE": "${SESSION_COOKIE_SAMESITE:-Lax}",
+    "SESSION_COOKIE_SECURE": "${SESSION_COOKIE_SECURE:-true}",
+    "SINGLE_ACTIVE_TIMER": "${SINGLE_ACTIVE_TIMER:-true}",
+    "TELE_SALT": "${TELE_SALT:-}",
+    "TZ": "${TZ:-Europe/Brussels}",
+    "WTF_CSRF_ENABLED": "${WTF_CSRF_ENABLED:-true}",
+    "WTF_CSRF_SSL_STRICT": "${WTF_CSRF_SSL_STRICT:-true}",
+    "WTF_CSRF_TIME_LIMIT": "${WTF_CSRF_TIME_LIMIT:-3600}",
+    "WTF_CSRF_TRUSTED_ORIGINS": "${WTF_CSRF_TRUSTED_ORIGINS:-https://localhost}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "cpus": 1,
+    "memory": "1G"
+  },
+  "volumes": [
+    {
+      "source": "app_data",
+      "target": "/data",
+      "name": "flisk-crawl-ilitcu_app_data"
+    },
+    {
+      "source": "app_logs",
+      "target": "/app/logs",
+      "name": "flisk-crawl-ilitcu_app_logs"
+    },
+    {
+      "source": "app_uploads",
+      "target": "/app/app/static/uploads",
+      "name": "flisk-crawl-ilitcu_app_uploads"
+    }
+  ]
+}

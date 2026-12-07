@@ -1,0 +1,7 @@
+{
+  "name": "@peter-evans/docker-compose-healthcheck",
+  "description": "How to wait for container X before starting Y using docker-compose healthcheck",
+  "repository": "https://github.com/peter-evans/docker-compose-healthcheck",
+  "license": "MIT",
+  "sourceCommit": "1458811cbc24c002b2585f628e4af4e69b641f58"
+}

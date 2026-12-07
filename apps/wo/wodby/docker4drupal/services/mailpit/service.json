@@ -1,0 +1,10 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mailpit",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-fpmqft",
+  "port": 4000,
+  "image": "axllent/mailpit",
+  "exposeViaProxy": false
+}

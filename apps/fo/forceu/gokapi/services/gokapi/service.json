@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "gokapi",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-cfrhoy",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "f0rc3/gokapi:latest",
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 53842
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../gokapi-data",
+      "target": "/app/data"
+    },
+    {
+      "source": "../../../gokapi-config",
+      "target": "/app/config"
+    }
+  ]
+}

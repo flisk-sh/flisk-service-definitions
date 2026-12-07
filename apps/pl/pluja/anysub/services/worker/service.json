@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tkqac5",
+  "port": 4000,
+  "image": "ghcr.io/pluja/anysub-worker:4.4.0",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "web"
+  ],
+  "env": {
+    "ANYSUB_APP_URL": "http://web:3000",
+    "ANYSUB_DATA_ROOT": "/data",
+    "ANYSUB_MODEL_ROOT": "/models",
+    "ANYSUB_WORKER_NAME": "${ANYSUB_WORKER_NAME:-local-worker}",
+    "DO_NOT_TRACK": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "PYANNOTE_METRICS_ENABLED": "0"
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "app-data",
+      "target": "/data",
+      "readOnly": true,
+      "name": "anysub_app-data"
+    },
+    {
+      "source": "model-cache",
+      "target": "/models",
+      "name": "anysub_model-cache"
+    }
+  ]
+}

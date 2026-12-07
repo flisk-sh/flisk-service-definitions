@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xhms99",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
+    ],
+    "interval": 5,
+    "timeout": 5,
+    "retries": 5
+  },
+  "image": "postgres:15.4-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "tianji",
+    "POSTGRES_USER": "tianji"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "tianji-db-data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-xhms99_tianji-db-data"
+    }
+  ]
+}

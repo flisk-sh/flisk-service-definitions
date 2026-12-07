@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "vuejs",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../vuejs",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../vuejs",
+      "target": "/project"
+    }
+  ]
+}

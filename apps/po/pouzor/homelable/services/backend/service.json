@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-sg7uzo",
+  "port": 4001,
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:8000/api/v1/health"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 6,
+    "startPeriod": 15
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile.backend",
+  "exposeViaProxy": false,
+  "env": {
+    "SQLITE_PATH": "/app/data/homelab.db"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "NET_RAW"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "backend_data",
+      "target": "/app/data",
+      "name": "flisk-crawl-sg7uzo_backend_data"
+    }
+  ]
+}

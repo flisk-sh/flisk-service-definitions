@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "rabbitmq",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4001,
+  "buildContext": "../../../rabbitmq",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "RABBITMQ_DEFAULT_USER": "guest",
+    "RABBITMQ_NODENAME": "rabbitnode@localhost",
+    "RABBITMQ_USER": "skipper"
+  },
+  "secrets": {
+    "required": [
+      "RABBITMQ_DEFAULT_PASS",
+      "RABBITMQ_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 5672,
+      "publish": "5672"
+    },
+    {
+      "port": 15672,
+      "publish": "15672"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../backend-rabbitmq/etc",
+      "target": "/etc/backend/"
+    },
+    {
+      "source": "../../../backend-rabbitmq/data",
+      "target": "/var/lib/backend/"
+    },
+    {
+      "source": "../../../backend-rabbitmq/logs",
+      "target": "/var/log/backend/"
+    }
+  ]
+}

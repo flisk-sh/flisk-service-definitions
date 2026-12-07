@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tebxnn",
+  "port": 4001,
+  "healthCheck": {
+    "command": [
+      "redis-cli",
+      "ping"
+    ],
+    "interval": 5,
+    "timeout": 3,
+    "retries": 20
+  },
+  "image": "redis:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "postgres"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "50m"
+    }
+  },
+  "restart": "unless-stopped"
+}

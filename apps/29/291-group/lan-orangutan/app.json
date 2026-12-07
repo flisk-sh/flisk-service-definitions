@@ -1,0 +1,7 @@
+{
+  "name": "@291-group/lan-orangutan",
+  "description": "LAN-Orangutan is a self-hosted network discovery tool. Find every device on your LAN, label and group them, snapshot your network and compare it later, and get flagged when something unexpected shows up. Single binary, no setup, Tailscale built in. Built by 291 Group.",
+  "repository": "https://github.com/291-Group/LAN-Orangutan",
+  "license": "MIT",
+  "sourceCommit": "bacad6467299d809b8f0d88fbe70511741cf1a04"
+}

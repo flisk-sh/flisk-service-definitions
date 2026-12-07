@@ -1,0 +1,11 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7n79py",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false
+}

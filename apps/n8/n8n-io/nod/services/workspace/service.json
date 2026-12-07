@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "workspace",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qzohsr",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile.workspace",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "workspace-network"
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "sleep",
+      "infinity"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "init": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "sidecarOf": "workspace-network",
+  "volumes": [
+    {
+      "source": "workspace-tools",
+      "target": "/home/node",
+      "name": "nod-local_workspace-tools"
+    }
+  ]
+}

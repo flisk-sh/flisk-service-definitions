@@ -1,0 +1,7 @@
+{
+  "name": "@qbittorrent/docker-qbittorrent-nox",
+  "description": "Official qbittorrent-nox docker image",
+  "repository": "https://github.com/qbittorrent/docker-qbittorrent-nox",
+  "license": "GPL-3.0",
+  "sourceCommit": "fcd4269ce9ca7cbd10a7197d35703306f259edcb"
+}

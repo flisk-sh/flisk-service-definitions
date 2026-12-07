@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "opentrashmail",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ufl4le",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "hascheksolutions/opentrashmail:1",
+  "env": {
+    "ADMIN_ENABLED": "true",
+    "DATEFORMAT": "D.M.YYYY HH:mm",
+    "DISCARD_UNKNOWN": "false",
+    "DOMAINS": "example.com",
+    "SKIP_FILEPERMISSIONS": "true",
+    "URL": "http://localhost:8080"
+  },
+  "extraPorts": [
+    {
+      "port": 25,
+      "publish": "2525"
+    },
+    {
+      "port": 80,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/var/www/opentrashmail/data"
+    },
+    {
+      "source": "../../../logs",
+      "target": "/var/www/opentrashmail/logs"
+    }
+  ]
+}

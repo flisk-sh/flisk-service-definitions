@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "whoami2",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7ozxiq",
+  "port": 4002,
+  "image": "containous/whoami",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "lazytainer"
+  ],
+  "container": {
+    "command": [
+      "--port",
+      "82"
+    ]
+  },
+  "sidecarOf": "lazytainer"
+}

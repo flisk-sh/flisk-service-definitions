@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "strix",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yjzztl",
+  "port": 4000,
+  "image": "eduard256/strix:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "STRIX_LISTEN": ":4567"
+  },
+  "restart": "unless-stopped"
+}

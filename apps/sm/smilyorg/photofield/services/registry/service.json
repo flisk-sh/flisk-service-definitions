@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "registry",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-olpowj",
+  "port": 5000,
+  "healthCheckPath": "/",
+  "image": "registry:2",
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "5000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../dist/registry",
+      "target": "/var/lib/registry"
+    }
+  ]
+}

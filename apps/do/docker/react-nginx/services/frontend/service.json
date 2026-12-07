@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "react-nginx",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ]
+}

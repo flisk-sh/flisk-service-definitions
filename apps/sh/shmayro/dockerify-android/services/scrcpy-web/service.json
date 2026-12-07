@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "scrcpy-web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-a5ik0t",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "shmayro/scrcpy-web:latest",
+  "dependsOn": [
+    "dockerify-android"
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "\n  adb connect dockerify-android:5555 &&\n  npm start\n"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ]
+}

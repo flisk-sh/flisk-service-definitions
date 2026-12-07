@@ -1,0 +1,7 @@
+{
+  "name": "@nickjj/docker-rails-example",
+  "description": "A production ready example Rails app that's using Docker and Docker Compose.",
+  "repository": "https://github.com/nickjj/docker-rails-example",
+  "license": "MIT",
+  "sourceCommit": "8cec09577106d28df3b60a8dbc1d7790b32e623c"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zp3k3w",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "WAIT_HOST_CONNECT_TIMEOUT": "30",
+    "WAIT_HOSTS": "db-svc:3306",
+    "WAIT_SLEEP_INTERVAL": "30",
+    "WAIT_TIMEOUT": "300"
+  },
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "/bin/wait && /app/seonaut"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9000,
+      "publish": "${SEONAUT_PORT:-9000}"
+    }
+  ]
+}

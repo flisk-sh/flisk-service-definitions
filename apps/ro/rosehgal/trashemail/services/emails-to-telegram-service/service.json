@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "emails-to-telegram-service",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ambrqg",
+  "port": 4000,
+  "buildContext": "../../../EmailsToTelegramService",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "trash-email-service"
+  ],
+  "secrets": {
+    "required": [
+      "SPRING_PROFILES_ACTIVE"
+    ]
+  },
+  "restart": "on-failure"
+}

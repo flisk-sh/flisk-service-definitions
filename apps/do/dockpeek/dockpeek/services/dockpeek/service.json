@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "dockpeek",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-p7omqw",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "dockpeek/dockpeek:latest",
+  "env": {
+    "USERNAME": "admin"
+  },
+  "secrets": {
+    "required": [
+      "PASSWORD",
+      "SECRET_KEY"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "3420"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@pouzor/homelable",
+  "description": "Self-hosted homelab infrastructure visualizer — interactive network diagram with live status monitoring",
+  "repository": "https://github.com/Pouzor/homelable",
+  "license": "MIT",
+  "sourceCommit": "e34dfb6bf146cfab660430e57fe961227997b99d"
+}

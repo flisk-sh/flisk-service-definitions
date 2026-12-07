@@ -1,0 +1,57 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "zerobyte-e2e",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zi0mu6",
+  "port": 4096,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "tinyauth"
+  ],
+  "env": {
+    "BASE_URL": "http://localhost:4096",
+    "DISABLE_RATE_LIMITING": "true",
+    "SSL_CERT_FILE": "/tinyauth-ca/caddy/pki/authorities/local/root.crt",
+    "TRUSTED_ORIGINS": "https://tinyauth.example.com:5557,https://localhost:5557,http://zerobyte-http.example.test:4096",
+    "WEBHOOK_ALLOWED_ORIGINS": "http://host.docker.internal:18080"
+  },
+  "secrets": {
+    "required": [
+      "APP_SECRET",
+      "NODE_EXTRA_CA_CERTS"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "SYS_ADMIN"
+    ],
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 4096,
+      "publish": "4096"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../playwright/data",
+      "target": "/var/lib/zerobyte/data"
+    },
+    {
+      "source": "../../../playwright/temp",
+      "target": "/test-data"
+    },
+    {
+      "source": "../../../playwright/tinyauth/caddy-data",
+      "target": "/tinyauth-ca",
+      "readOnly": true
+    }
+  ]
+}

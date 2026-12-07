@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "proxy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "reverfin/rever-proxy:latest",
+  "dependsOn": [
+    "api",
+    "web"
+  ],
+  "env": {
+    "BUCKET_NAME": "${AWS_S3_BUCKET_NAME:-uploads}",
+    "FILE_SIZE_LIMIT": "${FILE_SIZE_LIMIT:-5242880}",
+    "NGINX_PORT": "${NGINX_PORT:-80}"
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "${NGINX_PORT:-80}"
+    }
+  ]
+}

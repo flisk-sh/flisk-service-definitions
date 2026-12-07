@@ -1,0 +1,12 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "bgutil",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bbkwzi",
+  "port": 4000,
+  "image": "brainicism/bgutil-ytdlp-pot-provider",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "sidecarOf": "tubehaus"
+}

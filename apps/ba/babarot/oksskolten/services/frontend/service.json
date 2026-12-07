@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jpsd9u",
+  "port": 5173,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "server"
+  ],
+  "env": {
+    "CHOKIDAR_USEPOLLING": "true",
+    "VITE_API_PROXY_TARGET": "http://server:3000"
+  },
+  "container": {
+    "command": [
+      "npm",
+      "run",
+      "dev",
+      "--",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "5173"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 5173,
+      "publish": "5173"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    },
+    {
+      "source": "frontend_node_modules",
+      "target": "/app/node_modules",
+      "name": "flisk-crawl-jpsd9u_frontend_node_modules"
+    }
+  ]
+}

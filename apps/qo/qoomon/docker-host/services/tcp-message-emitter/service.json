@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "tcp-message-emitter",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmcsof",
+  "port": 4001,
+  "image": "alpine",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "dockerhost"
+  ],
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "while :; do echo -n 'TCP - '; date; sleep 1; done | nc 'dockerhost' 2323 -v"
+    ],
+    "networkAliases": [
+      "tcp_message_emitter"
+    ]
+  }
+}

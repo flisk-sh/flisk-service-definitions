@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "node-exporter",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4008,
+  "healthCheckPath": "/",
+  "image": "prom/node-exporter:latest",
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--path.procfs=/host/proc",
+      "--path.sysfs=/host/sys",
+      "--collector.filesystem.mount-points-exclude",
+      "^/(sys|proc|dev|host|etc|rootfs/var/lib/docker/containers|rootfs/var/lib/docker/overlay2|rootfs/run/docker/netns|rootfs/var/lib/docker/aufs)($$|/)"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9100,
+      "publish": "9100"
+    }
+  ]
+}

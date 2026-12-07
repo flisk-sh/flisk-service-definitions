@@ -1,0 +1,7 @@
+{
+  "name": "@kubero-dev/kubero",
+  "description": "A free and self-hosted PaaS alternative to Heroku / Netlify / Coolify / Vercel / Dokku / Portainer running on Kubernetes",
+  "repository": "https://github.com/kubero-dev/kubero",
+  "license": "GPL-3.0",
+  "sourceCommit": "11c5abf6bdb8d6147a63539d03f57a9b063ab55b"
+}

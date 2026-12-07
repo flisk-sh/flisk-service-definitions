@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "neko",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-uzymuj",
+  "port": 4000,
+  "image": "ghcr.io/m1k1o/neko/firefox:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "NEKO_DESKTOP_SCREEN": "1920x1080@30",
+    "NEKO_WEBRTC_EPR": "52000-52100",
+    "NEKO_WEBRTC_NAT1TO1": "<your-IP>"
+  },
+  "secrets": {
+    "required": [
+      "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD",
+      "NEKO_MEMBER_MULTIUSER_USER_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "shmSize": "2gb"
+  },
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    },
+    {
+      "port": 52000,
+      "protocol": "udp"
+    }
+  ]
+}

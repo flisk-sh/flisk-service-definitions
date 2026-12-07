@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "lab-dash",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yaosof",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/anthonygress/lab-dash:latest",
+  "secrets": {
+    "required": [
+      "SECRET"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 2022,
+      "publish": "2022"
+    }
+  ]
+}

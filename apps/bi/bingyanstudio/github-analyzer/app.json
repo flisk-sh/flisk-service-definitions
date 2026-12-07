@@ -1,0 +1,7 @@
+{
+  "name": "@bingyanstudio/github-analyzer",
+  "description": "锐评一下你都在 GitHub 写了什么",
+  "repository": "https://github.com/BingyanStudio/github-analyzer",
+  "license": "MIT",
+  "sourceCommit": "6ffe02dd227ea5632f76a1a7ac84fd8140142030"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "revanced",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dlq1ba",
+  "port": 4000,
+  "image": "nikhilbadyal/docker-py-revanced",
+  "exposeViaProxy": false,
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app",
+      "selinux": "z"
+    }
+  ]
+}

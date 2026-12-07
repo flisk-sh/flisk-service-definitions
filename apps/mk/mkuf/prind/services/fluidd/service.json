@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "fluidd",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4000,
+  "image": "ghcr.io/fluidd-core/fluidd:latest",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "fluidd"
+  ]
+}

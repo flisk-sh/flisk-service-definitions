@@ -1,0 +1,52 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "tinyauth",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zi0mu6",
+  "port": 5557,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "test -f /data/caddy/pki/authorities/local/root.crt && wget -qO- --no-check-certificate https://localhost:5557/.well-known/openid-configuration >/dev/null"
+    ],
+    "interval": 1,
+    "timeout": 5,
+    "retries": 30
+  },
+  "image": "caddy:2-alpine",
+  "dependsOn": [
+    "tinyauth-app"
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "caddy",
+      "run",
+      "--config",
+      "/etc/caddy/caddy.json"
+    ],
+    "networkAliases": [
+      "tinyauth.example.com"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 5557,
+      "publish": "5557"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../playwright/tinyauth/caddy.json",
+      "target": "/etc/caddy/caddy.json",
+      "readOnly": true
+    },
+    {
+      "source": "../../../playwright/tinyauth/caddy-data",
+      "target": "/data"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vectr-caddy-gateway",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-29lzay",
+  "port": 4005,
+  "healthCheckPath": "/",
+  "image": "securityriskadvisors/vectr_caddy_gateway:9.9.0",
+  "dependsOn": [
+    "vectr-tomcat",
+    "vectr-webui"
+  ],
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8443,
+      "publish": "${VECTR_PORT:-8081}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "vectr-cert",
+      "target": "/opt/vectr/cert"
+    }
+  ]
+}

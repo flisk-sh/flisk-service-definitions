@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "flask-redis",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "redis"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/code"
+    }
+  ]
+}

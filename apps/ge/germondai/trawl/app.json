@@ -1,0 +1,7 @@
+{
+  "name": "@germondai/trawl",
+  "description": "Self-hosted scraping engine — bypasses any JS challenge & captcha: Cloudflare, Turnstile, reCAPTCHA, hCaptcha, GeeTest. FlareSolverr & Byparr alternative and drop-in replacement for your *arr stack.",
+  "repository": "https://github.com/germondai/trawl",
+  "license": "AGPL-3.0",
+  "sourceCommit": "154a09c99c00a305fb7cd628188980566d19ca86"
+}

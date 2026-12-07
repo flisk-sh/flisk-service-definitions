@@ -1,0 +1,7 @@
+{
+  "name": "@traceapps/nutritrace",
+  "description": "Self-hosted personal nutrition tracker — single Docker container, AGPL-3.0, no telemetry, no cloud sync.",
+  "repository": "https://github.com/TraceApps/nutritrace",
+  "license": "AGPL-3.0",
+  "sourceCommit": "888c9664cd3a0222a9449cff506264097a2ae9b2"
+}

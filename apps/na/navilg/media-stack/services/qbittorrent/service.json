@@ -1,0 +1,48 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "qbittorrent",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hce4rg",
+  "port": 5080,
+  "healthCheckPath": "/",
+  "image": "linuxserver/qbittorrent:5.2.4",
+  "env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "UTC",
+    "WEBUI_PORT": "5080"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "vpn",
+    "no-vpn"
+  ],
+  "extraPorts": [
+    {
+      "port": 5080,
+      "publish": "5080"
+    },
+    {
+      "port": 6881,
+      "publish": "6881"
+    },
+    {
+      "port": 6881,
+      "publish": "6881",
+      "protocol": "udp"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "qbittorrent-config",
+      "target": "/config",
+      "name": "media-stack_qbittorrent-config"
+    },
+    {
+      "source": "torrent-downloads",
+      "target": "/downloads",
+      "name": "media-stack_torrent-downloads"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7z2fgn",
+  "port": 4002,
+  "image": "mysql:8.4",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "bookstack-dev",
+    "MYSQL_USER": "bookstack-test"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_RANDOM_ROOT_PASSWORD"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../dev/docker/init.db",
+      "target": "/docker-entrypoint-initdb.d"
+    },
+    {
+      "source": "db",
+      "target": "/var/lib/mysql",
+      "name": "flisk-crawl-7z2fgn_db"
+    }
+  ]
+}

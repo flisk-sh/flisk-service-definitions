@@ -1,0 +1,7 @@
+{
+  "name": "@bupt-hjm/vue-blog",
+  "description": "A single-user blog built with vue2, koa2 and mongodb which supports Server-Side Rendering",
+  "repository": "https://github.com/BUPT-HJM/vue-blog",
+  "license": "MIT",
+  "sourceCommit": "747306b702fe84d215478403d61f49332e15f829"
+}

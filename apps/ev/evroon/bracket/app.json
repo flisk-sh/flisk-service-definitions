@@ -1,0 +1,7 @@
+{
+  "name": "@evroon/bracket",
+  "description": "Selfhosted tournament system",
+  "repository": "https://github.com/evroon/bracket",
+  "license": "AGPL-3.0",
+  "sourceCommit": "f4c70a14acac5ca70e6a1a93e549acba1837a768"
+}

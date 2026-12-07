@@ -1,0 +1,7 @@
+{
+  "name": "@luodi-nate/financial-management",
+  "description": "  自托管家庭资产管理 · 每月10分钟,全家资产全局图 + 真实年化(XIRR/TWR)+ AI 资产体检 · 数据自托管, 不泄密",
+  "repository": "https://github.com/LuoDi-Nate/financial-management",
+  "license": "AGPL-3.0",
+  "sourceCommit": "86e822b560cab8a71b175322305f3ed4887a941f"
+}

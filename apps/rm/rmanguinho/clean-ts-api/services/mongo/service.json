@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mongo",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-39ecd0",
+  "port": 4000,
+  "image": "mongo:3",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 27017,
+      "publish": "27017"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/data/db"
+    }
+  ]
+}

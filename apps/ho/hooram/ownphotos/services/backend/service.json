@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-fs8ny4",
+  "port": 4000,
+  "image": "hooram/ownphotos:dev",
+  "exposeViaProxy": false,
+  "env": {
+    "ADMIN_EMAIL": "admin@example.com",
+    "ADMIN_USERNAME": "admin",
+    "BACKEND_HOST": "backend",
+    "DB_BACKEND": "postgresql",
+    "DB_HOST": "ownphotos-db",
+    "DB_NAME": "ownphotos",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DEBUG": "true",
+    "REDIS_HOST": "ownphotos-redis",
+    "REDIS_PORT": "6379",
+    "TIME_ZONE": "UTC"
+  },
+  "secrets": {
+    "required": [
+      "ADMIN_PASSWORD",
+      "DB_PASS",
+      "MAPBOX_API_KEY",
+      "SECRET_KEY"
+    ]
+  }
+}

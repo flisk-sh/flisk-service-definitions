@@ -1,0 +1,54 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "n8n",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qkfquh",
+  "port": 5678,
+  "healthCheckPath": "/",
+  "image": "n8nio/n8n:latest",
+  "dependsOn": [
+    "n8n-import",
+    "postgres"
+  ],
+  "env": {
+    "DB_POSTGRESDB_HOST": "postgres",
+    "DB_POSTGRESDB_PASSWORD": "${POSTGRES_PASSWORD}",
+    "DB_POSTGRESDB_USER": "${POSTGRES_USER}",
+    "DB_TYPE": "postgresdb",
+    "N8N_DIAGNOSTICS_ENABLED": "false",
+    "N8N_PERSONALIZATION_ENABLED": "false",
+    "OLLAMA_HOST": "${OLLAMA_HOST:-ollama:11434}"
+  },
+  "secrets": {
+    "required": [
+      "N8N_ENCRYPTION_KEY",
+      "N8N_USER_MANAGEMENT_JWT_SECRET"
+    ]
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 5678,
+      "publish": "5678"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "n8n_storage",
+      "target": "/home/node/.n8n",
+      "name": "flisk-crawl-qkfquh_n8n_storage"
+    },
+    {
+      "source": "../../../n8n/demo-data",
+      "target": "/demo-data"
+    },
+    {
+      "source": "../../../shared",
+      "target": "/data/shared"
+    }
+  ]
+}

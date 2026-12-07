@@ -1,0 +1,61 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "bootstrap",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1qfap2",
+  "port": 4000,
+  "healthCheck": false,
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "KEPT_DB_APP_PASSWORD": "${KEPT_DB_APP_PASSWORD:-}",
+    "KEPT_DB_APP_PASSWORD_FILE": "/config/database/kept_app",
+    "KEPT_DB_AUTH_PASSWORD": "${KEPT_DB_AUTH_PASSWORD:-}",
+    "KEPT_DB_AUTH_PASSWORD_FILE": "/config/database/kept_auth",
+    "KEPT_DB_OWNER_PASSWORD": "${KEPT_DB_OWNER_PASSWORD:-}",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
+    "KEPT_DB_SYSTEM_PASSWORD": "${KEPT_DB_SYSTEM_PASSWORD:-}",
+    "KEPT_DB_SYSTEM_PASSWORD_FILE": "/config/database/kept_system",
+    "PGDATABASE": "kept",
+    "PGHOST": "127.0.0.1",
+    "PGPASSWORD": "${KEPT_DB_SUPERUSER_PASSWORD:-}",
+    "PGPORT": "5432",
+    "PGUSER": "postgres"
+  },
+  "restart": "no",
+  "container": {
+    "entrypoint": [
+      "kept"
+    ],
+    "command": [
+      "bootstrap"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp"
+    ]
+  },
+  "sidecarOf": "db",
+  "volumes": [
+    {
+      "source": "kept-config",
+      "target": "/config",
+      "name": "kept_kept-config"
+    },
+    {
+      "source": "kept-owner",
+      "target": "/owner",
+      "name": "kept_kept-owner"
+    }
+  ]
+}

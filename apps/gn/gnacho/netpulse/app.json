@@ -1,0 +1,7 @@
+{
+  "name": "@gnacho/netpulse",
+  "description": "PWA dashboard for monitoring OpenWrt/GL.iNet home networks: fleet status, per-router health, devices, WireGuard peers, AdGuard Home stats and alerts in real time (SSE). Go backend + React 19 frontend, SQLite, multi-user, i18n ",
+  "repository": "https://github.com/gnacho/netpulse",
+  "license": "AGPL-3.0",
+  "sourceCommit": "2e7ca0ea2939dd5d625b3a70ca1ab144dda793ab"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4005,
+  "healthCheckPath": "/",
+  "image": "reverfin/rever-frontend:latest",
+  "dependsOn": [
+    "api"
+  ],
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ]
+}

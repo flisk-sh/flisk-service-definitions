@@ -1,0 +1,7 @@
+{
+  "name": "@flaviuse/mern-authentication",
+  "description": "MERN stack authentication boilerplate: password reset, email verification, server sessions, redux, typescript, hooks and docker for dev and prod.",
+  "repository": "https://github.com/flaviuse/mern-authentication",
+  "license": "MIT",
+  "sourceCommit": "560d56389d37f9524b68da4bfa77d13a417ad84d"
+}

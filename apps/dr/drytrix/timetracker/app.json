@@ -1,0 +1,7 @@
+{
+  "name": "@drytrix/timetracker",
+  "description": "Self-hosted time tracking & invoicing for freelancers and teams: timers, projects, PDF and Peppol e-invoicing. Open-source Toggl/Clockify alternative.",
+  "repository": "https://github.com/DRYTRIX/TimeTracker",
+  "license": "GPL-3.0",
+  "sourceCommit": "eb81df641b350b389e8f7551ec841fcdb7da8745"
+}

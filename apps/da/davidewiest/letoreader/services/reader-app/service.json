@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "reader-app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yzwn3k",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "davidewiest/reader",
+  "env": {
+    "ASPNETCORE_ENVIRONMENT": "Production"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "5001"
+    }
+  ]
+}

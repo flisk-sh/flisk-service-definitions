@@ -1,0 +1,7 @@
+{
+  "name": "@seanmorley15/adventurelog",
+  "description": "Self-hostable travel tracker and trip planner.",
+  "repository": "https://github.com/seanmorley15/AdventureLog",
+  "license": "GPL-3.0",
+  "sourceCommit": "e17bc9a05e082b1fae6438107d0250205e55f3f8"
+}

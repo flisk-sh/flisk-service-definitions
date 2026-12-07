@@ -1,0 +1,51 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hhi4xd",
+  "port": 4008,
+  "healthCheck": {
+    "command": [
+      "mysqladmin",
+      "ping",
+      "-h",
+      "127.0.0.1",
+      "--silent"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 30,
+    "startPeriod": 30
+  },
+  "buildContext": "../../../${DB_SERVER_TYPE:-percona}",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "MYSQL_VERSION": "${MYSQL_VERSION:-8.4}"
+  },
+  "env": {
+    "MYSQL_DATABASE": "${MYSQL_DATABASE}",
+    "MYSQL_PASSWORD": "${MYSQL_PASSWORD}",
+    "MYSQL_ROOT_PASSWORD": "${MYSQL_ROOT_PASSWORD}",
+    "MYSQL_USER": "${MYSQL_USER}",
+    "TZ": "Europe/Moscow"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3306
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../logs/db",
+      "target": "/var/log/mysql"
+    },
+    {
+      "source": "db",
+      "target": "/var/lib/mysql",
+      "name": "flisk-crawl-hhi4xd_db"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "grafana",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-olpowj",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../docker/grafana",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "GF_DASHBOARDS_MIN_REFRESH_INTERVAL": "1s",
+    "GF_PATHS_PROVISIONING": "/provisioning"
+  },
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "9091"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../docker/grafana/provisioning",
+      "target": "/provisioning"
+    },
+    {
+      "source": "../../../docker/grafana/dashboards",
+      "target": "/var/lib/grafana/dashboards"
+    },
+    {
+      "source": "../../../data/grafana",
+      "target": "/var/lib/grafana"
+    }
+  ]
+}

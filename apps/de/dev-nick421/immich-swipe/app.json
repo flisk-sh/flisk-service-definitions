@@ -1,0 +1,7 @@
+{
+  "name": "@dev-nick421/immich-swipe",
+  "description": "Swipe right to keep photos, swipe left to delete them -> just like a dating app, but for immich!",
+  "repository": "https://github.com/dev-nick421/immich-swipe",
+  "license": "MIT",
+  "sourceCommit": "604707944d048bf4cd3426d112d43e572e9fd614"
+}

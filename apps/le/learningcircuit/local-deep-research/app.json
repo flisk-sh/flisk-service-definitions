@@ -1,0 +1,7 @@
+{
+  "name": "@learningcircuit/local-deep-research",
+  "description": " ~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
+  "repository": "https://github.com/LearningCircuit/local-deep-research",
+  "license": "MIT",
+  "sourceCommit": "69e3f2a93893f375530158099f9668fcc091bbc4"
+}

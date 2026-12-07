@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-n68pxp",
+  "port": 4002,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "postgres",
+    "redis"
+  ],
+  "buildArgs": {
+    "APP_UID": "${UID:-1000}",
+    "APP_GID": "${GID:-1000}",
+    "RAILS_ENV": "${RAILS_ENV:-production}",
+    "NODE_ENV": "${NODE_ENV:-production}"
+  },
+  "container": {
+    "entrypoint": [],
+    "command": [
+      "bundle",
+      "exec",
+      "sidekiq",
+      "-C",
+      "config/sidekiq.yml"
+    ],
+    "stopGracePeriod": "3s"
+  },
+  "profiles": [
+    "worker"
+  ],
+  "envFile": [
+    "../../../.env"
+  ]
+}

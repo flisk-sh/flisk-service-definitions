@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "svc-13ft",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-8jakz8",
+  "port": 5000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/wasi-master/13ft:latest",
+  "restart": "unless-stopped",
+  "container": {
+    "networkAliases": [
+      "13ft"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "5000"
+    }
+  ]
+}

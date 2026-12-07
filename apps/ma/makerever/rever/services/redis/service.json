@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4004,
+  "image": "valkey/valkey:8.1.1-alpine",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--protected-mode",
+      "no"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 6379,
+      "publish": "6379"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "redisdata",
+      "target": "/data",
+      "name": "flisk-crawl-dec1ec_redisdata"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xhnfaw",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "/healthchecks/postgres-healthcheck"
+    ],
+    "interval": 5
+  },
+  "image": "postgres:alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_USER": "postgres"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../healthchecks",
+      "target": "/healthchecks"
+    }
+  ]
+}

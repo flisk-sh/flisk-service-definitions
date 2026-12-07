@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "loki",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "grafana/loki:latest",
+  "container": {
+    "command": [
+      "-config.file=/etc/loki/local-config.yaml"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3100,
+      "publish": "3100"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data/loki",
+      "target": "/loki"
+    },
+    {
+      "source": "../../../observability/loki.config.yaml",
+      "target": "/etc/loki/local-config.yaml"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "cron",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1hmwd5",
+  "port": 4000,
+  "image": "ghcr.io/vas3k/taxhacker:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "app",
+    "postgres"
+  ],
+  "logging": {
+    "driver": "local",
+    "options": {
+      "max-size": "100M",
+      "max-file": "3"
+    }
+  },
+  "env": {
+    "BETTER_AUTH_SECRET": "${BETTER_AUTH_SECRET:-}",
+    "NODE_ENV": "production",
+    "SELF_HOSTED_MODE": "true",
+    "UPLOAD_PATH": "/app/data/uploads"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "docker-cron-entrypoint.sh"
+    ],
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    },
+    {
+      "source": "../../../etc/crontab",
+      "target": "/mnt/crontab",
+      "readOnly": true
+    }
+  ]
+}

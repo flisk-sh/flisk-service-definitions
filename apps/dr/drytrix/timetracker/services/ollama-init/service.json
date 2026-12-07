@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama-init",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4004,
+  "image": "ollama/ollama:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "ollama"
+  ],
+  "env": {
+    "OLLAMA_HOST": "http://ollama:11434"
+  },
+  "restart": "no",
+  "container": {
+    "entrypoint": [
+      "/bin/sh",
+      "-c"
+    ],
+    "command": [
+      "set -e\nMODEL=\"${AI_MODEL:-llama3.1}\"\necho \"Pulling Ollama model: $$MODEL\"\nollama pull \"$$MODEL\"\necho \"Model ready: $$MODEL\"\n"
+    ]
+  },
+  "profiles": [
+    "ai"
+  ]
+}

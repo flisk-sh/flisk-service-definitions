@@ -1,0 +1,56 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prometheus",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-62sw2s",
+  "port": 4001,
+  "healthCheck": {
+    "command": [
+      "wget",
+      "-O",
+      "/dev/null",
+      "http://localhost:9090/-/healthy"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "startPeriod": 30
+  },
+  "image": "prom/prometheus:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "cadvisor",
+    "node-exporter"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "10m",
+      "max-file": "3"
+    }
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--config.file=/etc/prometheus/prometheus.yml",
+      "--storage.tsdb.path=/prometheus",
+      "--storage.tsdb.retention.time=1y",
+      "--storage.tsdb.retention.size=10GB",
+      "--web.console.libraries=/usr/share/prometheus/console_libraries",
+      "--web.console.templates=/usr/share/prometheus/consoles"
+    ],
+    "user": "nobody"
+  },
+  "volumes": [
+    {
+      "source": "prometheus-data",
+      "target": "/prometheus",
+      "name": "flisk-crawl-62sw2s_prometheus-data"
+    },
+    {
+      "source": "../../../prometheus",
+      "target": "/etc/prometheus/"
+    }
+  ]
+}

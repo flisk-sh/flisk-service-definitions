@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "whisper",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xbpb43",
+  "port": 4005,
+  "image": "ghcr.io/speaches-ai/speaches:0.8.3-cpu",
+  "exposeViaProxy": false,
+  "env": {
+    "PRELOAD_MODELS": "[\"${CALLS_WHISPER_MODEL:-Systran/faster-whisper-small}\"]"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "calls"
+  ],
+  "volumes": [
+    {
+      "source": "whisper-models",
+      "target": "/home/ubuntu/.cache/huggingface/hub",
+      "name": "flisk-crawl-xbpb43_whisper-models"
+    }
+  ]
+}

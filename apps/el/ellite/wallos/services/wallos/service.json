@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "wallos",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-6ryh2v",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "bellamy/wallos:latest",
+  "env": {
+    "TZ": "America/Toronto"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8282"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../db",
+      "target": "/var/www/html/db"
+    },
+    {
+      "source": "../../../logos",
+      "target": "/var/www/html/images/uploads/logos"
+    }
+  ]
+}

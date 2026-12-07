@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pgadmin",
+  "appType": "bring-your-own",
+  "stack": "postgresql-pgadmin",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "dpage/pgadmin4:latest",
+  "env": {
+    "PGADMIN_DEFAULT_EMAIL": "${PGADMIN_MAIL}",
+    "PGADMIN_DEFAULT_PASSWORD": "${PGADMIN_PW}"
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "5050"
+    }
+  ]
+}

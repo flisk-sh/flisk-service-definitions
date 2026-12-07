@@ -1,0 +1,7 @@
+{
+  "name": "@tsaridas/stremio-docker",
+  "description": "Docker files for easy stremio server and client. Images pushed to Dockerhub",
+  "repository": "https://github.com/tsaridas/stremio-docker",
+  "license": "MIT",
+  "sourceCommit": "c87feb8a6d286f87b4306ee14ee7194ad6b7582a"
+}

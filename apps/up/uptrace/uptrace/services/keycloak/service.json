@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "keycloak",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1sovj7",
+  "port": 4007,
+  "healthCheckPath": "/",
+  "image": "quay.io/keycloak/keycloak:19.0.2",
+  "secrets": {
+    "required": [
+      "KEYCLOAK_ADMIN",
+      "KEYCLOAK_ADMIN_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "start-dev"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "9090"
+    }
+  ]
+}

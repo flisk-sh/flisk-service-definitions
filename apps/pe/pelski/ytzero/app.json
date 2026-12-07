@@ -1,0 +1,7 @@
+{
+  "name": "@pelski/ytzero",
+  "description": "YT Zero - own rules, own algorithm, no login required. Every video from every channel you follow, and nothing else",
+  "repository": "https://github.com/Pelski/ytzero",
+  "license": "Unlicense",
+  "sourceCommit": "e472c2d42863f770c80204b463ea637802520888"
+}

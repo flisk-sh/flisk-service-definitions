@@ -1,0 +1,7 @@
+{
+  "name": "@zimengxiong/excalidash",
+  "description": "Self-hosted Excalidraw workspace and Excalidraw+ alternative with saved drawings, collections, real-time collaboration, and OIDC SSO in Docker Compose.",
+  "repository": "https://github.com/ZimengXiong/ExcaliDash",
+  "license": "LGPL-3.0",
+  "sourceCommit": "c1013c0de630b3efeea6a11851adc039c2d2afe3"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "react-rust-postgres",
+  "port": 5432,
+  "image": "postgres:18-alpine",
+  "exposeViaProxy": false,
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 5432,
+      "publish": "5432"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "db-data",
+      "target": "/var/lib/postgresql",
+      "name": "react-rust-postgres_db-data"
+    }
+  ]
+}

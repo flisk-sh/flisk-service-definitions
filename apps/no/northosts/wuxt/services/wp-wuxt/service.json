@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "wp-wuxt",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-igmn0y",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "wordpress:5.2.2-php7.2-apache",
+  "env": {
+    "WORDPRESS_DB_HOST": "${WUXT_MYSQL_CONTAINER:-mysql.wuxt}:3306",
+    "WORDPRESS_DB_NAME": "wuxt",
+    "WORDPRESS_DB_USER": "root",
+    "WUXT_PORT_BACKEND": "${WUXT_PORT_BACKEND:-3080}"
+  },
+  "secrets": {
+    "required": [
+      "WORDPRESS_CONFIG_EXTRA",
+      "WORDPRESS_DB_PASSWORD"
+    ]
+  },
+  "container": {
+    "networkAliases": [
+      "wp.wuxt"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "${WUXT_PORT_BACKEND:-3080}"
+    }
+  ]
+}

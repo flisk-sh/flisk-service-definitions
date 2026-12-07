@@ -1,0 +1,7 @@
+{
+  "name": "@eduard256/strix",
+  "description": "Smart IP camera stream finder. Tests 102K+ URL patterns in 30 seconds. Supports 67K camera models. Generates ready Frigate/go2rtc configs.",
+  "repository": "https://github.com/eduard256/Strix",
+  "license": "MIT",
+  "sourceCommit": "38763ae2827b136b7273b3b269ba9bdcae143d1c"
+}

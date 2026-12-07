@@ -1,0 +1,40 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-sjtjht",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile.worker",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc",
+    "redis",
+    "web"
+  ],
+  "container": {
+    "command": [
+      "bash",
+      "-c",
+      "celery -A reminiscence worker --loglevel=info -c 4"
+    ]
+  },
+  "envFile": [
+    "../../../docker.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../static",
+      "target": "/usr/src/reminiscence/static/"
+    },
+    {
+      "source": "../../../archive",
+      "target": "/usr/src/reminiscence/archive/"
+    },
+    {
+      "source": "../../../logs",
+      "target": "/usr/src/reminiscence/logs/"
+    }
+  ]
+}

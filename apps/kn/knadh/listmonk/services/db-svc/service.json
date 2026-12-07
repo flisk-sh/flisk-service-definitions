@@ -1,0 +1,42 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-pkonhb",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U listmonk"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 6
+  },
+  "image": "postgres:17-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "listmonk",
+    "POSTGRES_USER": "listmonk"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 5432
+    }
+  ],
+  "volumes": [
+    {
+      "source": "listmonk-data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-pkonhb_listmonk-data"
+    }
+  ]
+}

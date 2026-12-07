@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "minio",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4000,
+  "image": "minio/minio:RELEASE.2025-04-22T22-12-26Z",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "entrypoint": [
+      "sh"
+    ],
+    "command": [
+      "-c",
+      "mkdir -p /export/uploads && /usr/bin/minio server /export --console-address \":9090\""
+    ]
+  },
+  "volumes": [
+    {
+      "source": "uploads",
+      "target": "/export",
+      "name": "flisk-crawl-dec1ec_uploads"
+    }
+  ]
+}

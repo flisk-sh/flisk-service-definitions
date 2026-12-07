@@ -1,0 +1,7 @@
+{
+  "name": "@sissbruecker/linkding",
+  "description": "Self-hosted bookmark manager that is designed be to be minimal, fast, and easy to set up using Docker.",
+  "repository": "https://github.com/sissbruecker/linkding",
+  "license": "MIT",
+  "sourceCommit": "33a9c58f57225a81d820ebd47bae653264fcbc59"
+}

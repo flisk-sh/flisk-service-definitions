@@ -1,0 +1,7 @@
+{
+  "name": "@ra341/dockman",
+  "description": "Yet another docker compose manager for homelabs",
+  "repository": "https://github.com/RA341/dockman",
+  "license": "AGPL-3.0",
+  "sourceCommit": "81cfc5c295b44d2b8435897cfbbb8968858d2d63"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "miniboard",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-4dziwi",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "aceberg/miniboard",
+  "env": {
+    "COLOR": "dark",
+    "HOST": "0.0.0.0",
+    "PORT": "8849",
+    "THEME": "flatly",
+    "TZ": "Asia/Novosibirsk"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8849,
+      "publish": "8849"
+    }
+  ]
+}

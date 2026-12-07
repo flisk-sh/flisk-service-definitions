@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "dockerhost",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmcsof",
+  "port": 4000,
+  "image": "qoomon/docker-host",
+  "exposeViaProxy": false,
+  "restart": "on-failure",
+  "container": {
+    "capAdd": [
+      "NET_ADMIN",
+      "NET_RAW"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vector",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1sovj7",
+  "port": 4003,
+  "image": "timberio/vector:0.28.X-alpine",
+  "exposeViaProxy": false,
+  "container": {
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../config/vector.toml",
+      "target": "/etc/vector/vector.toml",
+      "readOnly": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@jr4dh3y/boxbox",
+  "description": "A modern, self-hosted web based file manager for your homelab. Built in Go, SvelteKit & GPUI",
+  "repository": "https://github.com/jR4dh3y/BoxBox",
+  "license": "MIT",
+  "sourceCommit": "41772cc8a50a462a249c9022a6545698f2478c3d"
+}

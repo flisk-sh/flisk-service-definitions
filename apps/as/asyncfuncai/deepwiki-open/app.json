@@ -1,0 +1,7 @@
+{
+  "name": "@asyncfuncai/deepwiki-open",
+  "description": "Open Source DeepWiki: AI-Powered Wiki Generator for GitHub/Gitlab/Bitbucket Repositories. Join the discord: https://discord.gg/gMwThUMeme",
+  "repository": "https://github.com/AsyncFuncAI/deepwiki-open",
+  "license": "MIT",
+  "sourceCommit": "327da9735eac38b2a035c5e319872a14ce96e1a7"
+}

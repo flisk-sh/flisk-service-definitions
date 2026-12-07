@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama-pull-llama-gpu-amd",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qkfquh",
+  "port": 4003,
+  "image": "ollama/ollama:rocm",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "ollama-gpu-amd"
+  ],
+  "env": {
+    "OLLAMA_HOST": "ollama:11434"
+  },
+  "container": {
+    "entrypoint": [
+      "/bin/sh"
+    ],
+    "command": [
+      "-c",
+      "sleep 3; ollama pull llama3.2"
+    ]
+  },
+  "profiles": [
+    "gpu-amd"
+  ],
+  "volumes": [
+    {
+      "source": "ollama_storage",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-qkfquh_ollama_storage"
+    }
+  ]
+}

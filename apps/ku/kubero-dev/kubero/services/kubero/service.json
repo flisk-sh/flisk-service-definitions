@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kubero",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-twnerq",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "buildArgs": {
+    "VERSION": "Local-Build"
+  },
+  "env": {
+    "KUBERO_NAMESPACE": "kubero"
+  },
+  "secrets": {
+    "required": [
+      "KUBERO_SESSION_KEY"
+    ]
+  },
+  "envFile": [
+    "../../../server/.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 2000,
+      "publish": "8000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../server/config.yaml",
+      "target": "/app/server/config.yaml"
+    },
+    {
+      "source": "../../../server/db",
+      "target": "/app/server/db"
+    }
+  ]
+}

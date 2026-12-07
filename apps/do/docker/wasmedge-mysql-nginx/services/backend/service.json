@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "wasmedge-mysql-nginx",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "RUST_BACKTRACE": "full"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

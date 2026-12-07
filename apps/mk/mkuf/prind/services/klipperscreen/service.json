@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "klipperscreen",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4004,
+  "image": "mkuf/klipperscreen:latest",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "klipperscreen"
+  ],
+  "volumes": [
+    {
+      "source": "../../../config",
+      "target": "/opt/cfg"
+    }
+  ]
+}

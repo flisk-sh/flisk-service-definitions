@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mongo",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-0td23d",
+  "port": 4001,
+  "image": "mongo:latest",
+  "exposeViaProxy": false,
+  "extraPorts": [
+    {
+      "port": 20717,
+      "publish": "20717"
+    }
+  ]
+}

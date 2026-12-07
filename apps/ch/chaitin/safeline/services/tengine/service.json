@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "tengine",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-2xtuxz",
+  "port": 4005,
+  "image": "${IMAGE_PREFIX}/safeline-tengine${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG}",
+  "exposeViaProxy": false,
+  "env": {
+    "CHAOS_ADDR": "${SUBNET_PREFIX}.10",
+    "SNSERVER_ADDR": "${SUBNET_PREFIX}.5:8000",
+    "TCD_MGT_API": "https://${SUBNET_PREFIX}.4:1443/api/open/publish/server",
+    "TCD_MGT_TOKEN": "${MGT_GRPC_TOKEN:-}",
+    "TCD_SNSERVER": "${SUBNET_PREFIX}.5:8000"
+  },
+  "restart": "always",
+  "container": {
+    "ulimits": {
+      "nofile": 131072
+    }
+  }
+}

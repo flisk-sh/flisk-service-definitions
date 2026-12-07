@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx-proxy-automation-web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zwyncq",
+  "port": 4002,
+  "image": "nginx:${NGINX_IMAGE_VERSION:-stable-alpine}",
+  "exposeViaProxy": false,
+  "env": {
+    "SSL_POLICY": "${SSL_POLICY:-Mozilla-Intermediate}"
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "${IPv4:-0.0.0.0}:${DOCKER_HTTP_:-80}"
+    },
+    {
+      "port": 443,
+      "publish": "${IPv4:-0.0.0.0}:${DOCKER_HTTPS:-443}"
+    }
+  ]
+}

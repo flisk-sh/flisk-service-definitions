@@ -1,0 +1,19 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "bot",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "./Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "pgbouncer",
+    "redis"
+  ],
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ]
+}

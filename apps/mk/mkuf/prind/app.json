@@ -1,0 +1,7 @@
+{
+  "name": "@mkuf/prind",
+  "description": "print in docker - Deploy a containerized Klipper Stack for your 3D Printer",
+  "repository": "https://github.com/mkuf/prind",
+  "license": "GPL-3.0",
+  "sourceCommit": "90e9ae82c63263053349c4f2881af3b297f05a93"
+}

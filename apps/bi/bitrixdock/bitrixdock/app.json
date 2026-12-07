@@ -1,0 +1,7 @@
+{
+  "name": "@bitrixdock/bitrixdock",
+  "description": "BitrixDock - это готовое Docker окружение для Bitrix CMS :dart:",
+  "repository": "https://github.com/bitrixdock/bitrixdock",
+  "license": "MIT",
+  "sourceCommit": "6c210d85094413b02d29cfb8431f45142c9c5a96"
+}

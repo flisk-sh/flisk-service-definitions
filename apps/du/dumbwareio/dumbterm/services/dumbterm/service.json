@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "dumbterm",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-53fbs4",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "dumbwareio/dumbterm:latest",
+  "env": {
+    "BASE_URL": "${DUMBTERM_BASE_URL:-http://localhost:3000}",
+    "DUMBTERM_PIN": "${DUMBTERM_PIN:-1234}",
+    "ENABLE_STARSHIP": "${ENABLE_STARSHIP:-true}",
+    "LOCKOUT_TIME": "${DUMBTERM_LOCKOUT_TIME:-15}",
+    "MAX_SESSION_AGE": "${DUMBTERM_MAX_SESSION_AGE:-24}",
+    "SITE_TITLE": "${DUMBTERM_SITE_TITLE:-DumbTerm}",
+    "TZ": "${DUMBTERM_TZ:-America/Los_Angeles}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${DUMBTERM_PORT:-3000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "${DUMBTERM_CONFIG:-../../../config}",
+      "target": "/root/.config"
+    },
+    {
+      "source": "${DUMBTERM_DATA_DIR:-../../../data}",
+      "target": "/root/data"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kaneo",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-8bxvs2",
+  "port": 5173,
+  "healthCheckPath": "/api/health",
+  "healthCheck": {
+    "command": [
+      "wget",
+      "-Y",
+      "off",
+      "--no-verbose",
+      "--tries=1",
+      "--spider",
+      "http://127.0.0.1:5173/api/health"
+    ],
+    "interval": 30,
+    "timeout": 5,
+    "retries": 3,
+    "startPeriod": 60
+  },
+  "image": "ghcr.io/usekaneo/kaneo:latest",
+  "dependsOn": [
+    "postgres"
+  ],
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 5173,
+      "publish": "5173"
+    }
+  ]
+}

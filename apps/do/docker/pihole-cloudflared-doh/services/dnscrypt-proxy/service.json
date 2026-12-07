@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "dnscrypt-proxy",
+  "appType": "bring-your-own",
+  "stack": "pihole-cloudflared-doh",
+  "port": 5054,
+  "healthCheckPath": "/",
+  "image": "klutchell/dnscrypt-proxy:latest",
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 5054,
+      "publish": "5054"
+    },
+    {
+      "port": 5054,
+      "publish": "5054",
+      "protocol": "udp"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../dnscrypt-proxy/dnscrypt-proxy.toml",
+      "target": "/config/dnscrypt-proxy.toml",
+      "readOnly": true
+    }
+  ]
+}

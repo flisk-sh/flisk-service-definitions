@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-15v6np",
+  "port": 4003,
+  "image": "redis:8.10.3-trixie",
+  "exposeViaProxy": false,
+  "container": {
+    "stopGracePeriod": "3s"
+  },
+  "profiles": [
+    "redis"
+  ],
+  "volumes": [
+    {
+      "source": "redis",
+      "target": "/data",
+      "name": "flisk-crawl-15v6np_redis"
+    }
+  ]
+}

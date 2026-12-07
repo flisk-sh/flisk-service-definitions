@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "database",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-v87o1i",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U postgres"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 5
+  },
+  "image": "docker.io/pgvector/pgvector:pg15",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_USER": "postgres"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "khoj_db",
+      "target": "/var/lib/postgresql/data/",
+      "name": "flisk-crawl-v87o1i_khoj_db"
+    }
+  ]
+}

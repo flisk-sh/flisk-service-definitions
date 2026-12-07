@@ -1,0 +1,11 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qocpwd",
+  "port": 4000,
+  "image": "redis:7-alpine",
+  "exposeViaProxy": false,
+  "restart": "always"
+}

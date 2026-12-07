@@ -1,0 +1,19 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "workspace",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hhi4xd",
+  "port": 4005,
+  "buildContext": "../../../workspace",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "NODE_VERSION": "${NODE_VERSION:-26.13.0}",
+    "PHP_WORKSPACE_VERSION": "${PHP_WORKSPACE_VERSION:-8.3}"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "workspace"
+  ]
+}

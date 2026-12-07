@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pgbackup",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4004,
+  "image": "prodrigestivill/postgres-backup-local",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "BACKUP_KEEP_DAYS": "7",
+    "BACKUP_KEEP_MONTHS": "6",
+    "BACKUP_KEEP_WEEKS": "4",
+    "HEALTHCHECK_PORT": "81",
+    "POSTGRES_DB": "${DB_NAME}",
+    "POSTGRES_EXTRA_OPTS": "-Z9 --schema=public --blobs",
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_PASSWORD": "${DB_PASS}",
+    "POSTGRES_USER": "${DB_USER}",
+    "SCHEDULE": "@every 0h30m00s"
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "backups-data",
+      "target": "/backups",
+      "name": "flisk-crawl-dnwqtf_backups-data"
+    }
+  ]
+}

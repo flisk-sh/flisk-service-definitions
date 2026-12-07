@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "postgresql-pgadmin",
+  "port": 5432,
+  "image": "postgres:alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "${POSTGRES_DB}",
+    "POSTGRES_PASSWORD": "${POSTGRES_PW}",
+    "POSTGRES_USER": "${POSTGRES_USER}"
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 5432,
+      "publish": "5432"
+    }
+  ]
+}

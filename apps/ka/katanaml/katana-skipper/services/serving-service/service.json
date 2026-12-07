@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "serving-service",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4004,
+  "buildContext": "../../servingservice",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "rabbitmq"
+  ],
+  "env": {
+    "LOGGER_RECEIVER_URL": "http://logger:5001/api/v1/skipper/logger/log_receiver",
+    "MODELS_FOLDER": "/usr/src/servingservice/models/serving/",
+    "QUEUE_NAME": "skipper_serving",
+    "RABBITMQ_HOST": "rabbitmq",
+    "RABBITMQ_PORT": "5672",
+    "RABBITMQ_USER": "skipper",
+    "SERVICE_NAME": "serving"
+  },
+  "secrets": {
+    "required": [
+      "RABBITMQ_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "volumes": [
+    {
+      "source": "../../models",
+      "target": "/usr/src/servingservice/models"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "facetorch",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nh8qd7",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "./docker/Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "FACETORCH_CACHE_DIR": "/var/cache/facetorch"
+  },
+  "volumes": [
+    {
+      "source": "facetorch-cache-cpu",
+      "target": "/var/cache/facetorch",
+      "name": "flisk-crawl-nh8qd7_facetorch-cache-cpu"
+    },
+    {
+      "source": "../../../data/input",
+      "target": "/workspace/data/input",
+      "readOnly": true
+    },
+    {
+      "source": "facetorch-output",
+      "target": "/workspace/data/output",
+      "name": "flisk-crawl-nh8qd7_facetorch-output"
+    }
+  ]
+}

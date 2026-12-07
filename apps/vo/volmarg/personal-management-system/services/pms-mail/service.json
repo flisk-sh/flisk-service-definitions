@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pms-mail",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-6zkjxg",
+  "port": 4004,
+  "healthCheckPath": "/",
+  "buildContext": "../../../docker/mailpit",
+  "dockerfile": "Dockerfile",
+  "restart": "always",
+  "container": {
+    "command": [
+      "mailpit",
+      "--smtp-auth-allow-insecure",
+      "--db-file=/mailpit/mail.db"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8025,
+      "publish": "8082"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "pms-mailpit-db",
+      "target": "/mailpit/mail.db",
+      "name": "flisk-crawl-6zkjxg_pms-mailpit-db"
+    }
+  ]
+}

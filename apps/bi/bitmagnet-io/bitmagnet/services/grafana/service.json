@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "grafana",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 4004,
+  "healthCheckPath": "/",
+  "image": "grafana/grafana:latest",
+  "env": {
+    "GF_PATHS_PROVISIONING": "/etc/grafana/provisioning"
+  },
+  "secrets": {
+    "required": [
+      "GF_AUTH_ANONYMOUS_ENABLED",
+      "GF_AUTH_ANONYMOUS_ORG_ROLE"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data/grafana",
+      "target": "/var/lib/grafana"
+    },
+    {
+      "source": "../../../observability/grafana.datasources.yaml",
+      "target": "/etc/grafana/provisioning/datasources/datasources.yaml"
+    },
+    {
+      "source": "../../../observability/grafana.dashboards.yaml",
+      "target": "/etc/grafana/provisioning/dashboards/dashboards.yaml"
+    },
+    {
+      "source": "../../../observability/grafana-dashboards",
+      "target": "/etc/dashboards"
+    }
+  ]
+}

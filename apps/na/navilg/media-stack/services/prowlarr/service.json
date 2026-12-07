@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prowlarr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hce4rg",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "linuxserver/prowlarr:2.6.5",
+  "env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "UTC"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "vpn",
+    "no-vpn"
+  ],
+  "extraPorts": [
+    {
+      "port": 9696,
+      "publish": "9696"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "prowlarr-config",
+      "target": "/config",
+      "name": "media-stack_prowlarr-config"
+    }
+  ]
+}

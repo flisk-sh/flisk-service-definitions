@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "librarr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-x44akv",
+  "port": 5050,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "LIBRARR_DB_PATH": "/data/librarr.db",
+    "LIBRARR_PORT": "5050",
+    "OIDC_PROXY_HEADERS_ENABLED": "false",
+    "WISHLIST_CLEANUP_DRY_RUN": "true",
+    "WISHLIST_CLEANUP_ENABLED": "false",
+    "WISHLIST_CLEANUP_INTERVAL_HOURS": "12"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 5050,
+      "publish": "5050"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "librarr-data",
+      "target": "/data",
+      "name": "flisk-crawl-x44akv_librarr-data"
+    }
+  ]
+}

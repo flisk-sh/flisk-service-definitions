@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-4zju42",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "server/Dockerfile",
+  "env": {
+    "GRAFANA_URL": "${GRAFANA_URL?\"GRAFANA_URL variable is required\"}",
+    "HASTIC_ALERT_IMAGE": "${HASTIC_ALERT_IMAGE}",
+    "HASTIC_ALERT_TYPE": "${HASTIC_ALERT_TYPE}",
+    "HASTIC_ALERTMANAGER_URL": "${HASTIC_ALERTMANAGER_URL}",
+    "HASTIC_API_KEY": "${HASTIC_API_KEY?\"HASTIC_API_KEY variable is required\"}",
+    "HASTIC_DB_CONNECTION_STRING": "${HASTIC_DB_CONNECTION_STRING}",
+    "HASTIC_DB_CONNECTION_TYPE": "${HASTIC_DB_CONNECTION_TYPE}",
+    "HASTIC_INSTANCE_NAME": "${HASTIC_INSTANCE_NAME}",
+    "HASTIC_TIMEZONE_OFFSET": "${HASTIC_TIMEZONE_OFFSET}",
+    "HASTIC_WEBHOOK_URL": "${HASTIC_WEBHOOK_URL}"
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "${HASTIC_PORT:-8000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "data-volume",
+      "target": "/var/www/data",
+      "name": "flisk-crawl-4zju42_data-volume"
+    }
+  ]
+}

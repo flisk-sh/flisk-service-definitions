@@ -1,0 +1,7 @@
+{
+  "name": "@dstapp/docker-ddns",
+  "description": "Easy-to-deploy dynamic DNS with Docker, Go and Bind9",
+  "repository": "https://github.com/dstapp/docker-ddns",
+  "license": "MIT",
+  "sourceCommit": "5c39bf8a810bf12ed81b16502ecc5821e48a859f"
+}

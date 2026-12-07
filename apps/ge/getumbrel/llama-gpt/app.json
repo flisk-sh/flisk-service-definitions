@@ -1,0 +1,7 @@
+{
+  "name": "@getumbrel/llama-gpt",
+  "description": "A self-hosted, offline, ChatGPT-like chatbot. Powered by Llama 2. 100% private, with no data leaving your device. New: Code Llama support!",
+  "repository": "https://github.com/getumbrel/llama-gpt",
+  "license": "MIT",
+  "sourceCommit": "43994a365ffb067d58fc36cd363b2114a9037a48"
+}

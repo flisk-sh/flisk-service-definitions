@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "lazytainer",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7ozxiq",
+  "port": 4000,
+  "image": "ghcr.io/vmorganp/lazytainer:master",
+  "exposeViaProxy": false,
+  "env": {
+    "IPV4_DISABLED": "false",
+    "IPV6_DISABLED": "false",
+    "VERBOSE": "true"
+  },
+  "extraPorts": [
+    {
+      "port": 81,
+      "publish": "81"
+    },
+    {
+      "port": 82,
+      "publish": "82"
+    }
+  ]
+}

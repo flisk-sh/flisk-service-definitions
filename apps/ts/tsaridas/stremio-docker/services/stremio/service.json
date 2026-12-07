@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "stremio",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nmuikx",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "tsaridas/stremio-docker:latest",
+  "env": {
+    "AUTO_SERVER_URL": "1",
+    "NO_CORS": "1"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../stremio-data",
+      "target": "/root/.stremio-server"
+    }
+  ]
+}

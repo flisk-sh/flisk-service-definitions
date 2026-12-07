@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mwokeg",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    },
+    {
+      "source": "../../../output",
+      "target": "/app/output"
+    }
+  ]
+}

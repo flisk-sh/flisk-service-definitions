@@ -1,0 +1,50 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "wordpress",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-airjrn",
+  "port": 4002,
+  "healthCheck": {
+    "command": [
+      "test",
+      "-f",
+      "/var/www/html/wp-includes/version.php"
+    ],
+    "interval": 5,
+    "timeout": 3,
+    "retries": 30
+  },
+  "buildContext": "../../..",
+  "dockerfile": "./Dockerfile-wordpress",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "WORDPRESS_DB_HOST": "db-svc",
+    "WORDPRESS_DB_NAME": "wordpress",
+    "WORDPRESS_DB_USER": "root",
+    "WORDPRESS_DEBUG": "1"
+  },
+  "secrets": {
+    "required": [
+      "WORDPRESS_CONFIG_EXTRA",
+      "WORDPRESS_DB_PASSWORD"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../build/wordpress",
+      "target": "/var/www/html"
+    },
+    {
+      "source": "../../../xdebug",
+      "target": "/var/xdebug"
+    },
+    {
+      "source": "../../../config/php.ini",
+      "target": "/usr/local/etc/php/conf.d/overrides.ini"
+    }
+  ]
+}

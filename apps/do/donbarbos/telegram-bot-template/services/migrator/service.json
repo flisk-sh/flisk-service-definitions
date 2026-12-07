@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "migrator",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4003,
+  "image": "bot:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "bot"
+  ],
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "alembic",
+      "upgrade",
+      "head"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../migrations",
+      "target": "/usr/src/app/migrations"
+    }
+  ]
+}

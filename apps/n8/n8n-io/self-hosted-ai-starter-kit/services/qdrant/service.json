@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "qdrant",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qkfquh",
+  "port": 4007,
+  "healthCheckPath": "/",
+  "image": "qdrant/qdrant",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 6333,
+      "publish": "6333"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "qdrant_storage",
+      "target": "/qdrant/storage",
+      "name": "flisk-crawl-qkfquh_qdrant_storage"
+    }
+  ]
+}

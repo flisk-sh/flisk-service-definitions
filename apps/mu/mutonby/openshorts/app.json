@@ -1,0 +1,7 @@
+{
+  "name": "@mutonby/openshorts",
+  "description": "Open source AI clip generator: turns long videos into viral 9:16 shorts with AI moment detection, face tracking, subtitles and dubbing. Self-host free with Docker (MIT), or use the cloud with GPU speed from $12/mo. MCP server and API for AI agents.",
+  "repository": "https://github.com/mutonby/openshorts",
+  "license": "MIT",
+  "sourceCommit": "ad33e2891967a7b3814675538e2e251e9a9c6e27"
+}

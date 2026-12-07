@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-kbj3qv",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/0pandadev/ziit:v1.2.2",
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "ZIIT_BASE_URL": "",
+    "ZIIT_DISABLE_REGISTRATION": "false",
+    "ZIIT_EPILOGUE_APP_ID": "",
+    "ZIIT_GITHUB_CLIENT_ID": "",
+    "ZIIT_TRUST_PROXY": "0"
+  },
+  "secrets": {
+    "required": [
+      "ZIIT_ADMIN_KEY",
+      "ZIIT_DATABASE_URL",
+      "ZIIT_EPILOGUE_APP_SECRET",
+      "ZIIT_GITHUB_CLIENT_SECRET",
+      "ZIIT_PASETO_KEY"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import { promisify } from 'node:util';
 import {
   APP_PATTERN, OWNER_PATTERN, appPath, canonicalJson, createValidator, validateApp,
 } from './lib/validate.mjs';
+import { normalizeServices } from './lib/normalize.mjs';
 
 const run = promisify(execFile);
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,7 +64,11 @@ async function importRepo(repo, validator, stats) {
   try {
     await run('git', ['clone', '--depth', '1', '--quiet', '--filter=blob:limit=1m', repo.clone_url, work], { timeout: 120_000 });
     const { stdout: sha } = await run('git', ['-C', work, 'rev-parse', 'HEAD']);
-    await run('node', [importer, work, '--yes'], { timeout: 60_000 }).catch((error) => {
+    await run('node', [importer, work, '--yes'], {
+      timeout: 60_000,
+      // 0 (the default here) keeps the importer from calling Docker on an untrusted repo.
+      env: { ...process.env, FLISK_IMPORT_DOCKER: process.env.FLISK_IMPORT_DOCKER ?? '0' },
+    }).catch((error) => {
       throw new Error(`flisk-import failed: ${String(error.stderr || error.message).split('\n')[0]}`);
     });
 
@@ -83,7 +88,7 @@ async function importRepo(repo, validator, stats) {
     await mkdir(out, { recursive: true });
     staging = await mkdtemp(join(out, '.flisk-crawl-'));
     const stagedApp = join(staging, appRel);
-    for (const doc of found) {
+    for (const doc of normalizeServices(found)) {
       const dir = join(stagedApp, 'services', doc.appName);
       await mkdir(dir, { recursive: true });
       await writeFile(join(dir, 'service.json'), canonicalJson({

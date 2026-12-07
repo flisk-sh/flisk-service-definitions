@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-sjtjht",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile.nginx",
+  "dependsOn": [
+    "web"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/usr/src/reminiscence"
+    }
+  ]
+}

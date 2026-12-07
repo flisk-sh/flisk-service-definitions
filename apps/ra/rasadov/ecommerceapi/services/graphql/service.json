@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "graphql",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4012,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "docker/services/graphql.dockerfile",
+  "dependsOn": [
+    "account",
+    "order",
+    "payment",
+    "product",
+    "recommender-server",
+    "recommender-sync"
+  ],
+  "env": {
+    "ACCOUNT_SERVICE_URL": "account:8080",
+    "ORDER_SERVICE_URL": "order:8080",
+    "PAYMENT_SERVICE_URL": "payment:8080",
+    "PRODUCT_SERVICE_URL": "product:8080",
+    "RECOMMENDER_SERVICE_URL": "recommender:8080"
+  },
+  "restart": "on-failure",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

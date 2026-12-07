@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "php-epg",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jsyvoh",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "taksss/php-epg:latest",
+  "dependsOn": [
+    "mysql",
+    "phpmyadmin"
+  ],
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "5678"
+    }
+  ]
+}

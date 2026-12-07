@@ -1,0 +1,11 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "gitbox-redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-utmuky",
+  "port": 4002,
+  "image": "redis",
+  "exposeViaProxy": false,
+  "restart": "always"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "immich-swipe",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-namdwv",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "buildArgs": {
+    "VITE_SERVER_URL": "${VITE_SERVER_URL:-}",
+    "VITE_USER_1_NAME": "${VITE_USER_1_NAME:-}",
+    "VITE_USER_1_API_KEY": "${VITE_USER_1_API_KEY:-}",
+    "VITE_USER_2_NAME": "${VITE_USER_2_NAME:-}",
+    "VITE_USER_2_API_KEY": "${VITE_USER_2_API_KEY:-}",
+    "VITE_USER_3_NAME": "${VITE_USER_3_NAME:-}",
+    "VITE_USER_3_API_KEY": "${VITE_USER_3_API_KEY:-}",
+    "VITE_USER_4_NAME": "${VITE_USER_4_NAME:-}",
+    "VITE_USER_4_API_KEY": "${VITE_USER_4_API_KEY:-}",
+    "VITE_USER_5_NAME": "${VITE_USER_5_NAME:-}",
+    "VITE_USER_5_API_KEY": "${VITE_USER_5_API_KEY:-}"
+  },
+  "env": {
+    "IMMICH_URL": "${IMMICH_URL:-}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "2293"
+    }
+  ]
+}

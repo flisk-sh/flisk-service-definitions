@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "degoog",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5fz1qy",
+  "port": 4444,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/degoog-org/degoog:latest",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 4444,
+      "publish": "4444"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    }
+  ]
+}

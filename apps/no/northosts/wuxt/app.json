@@ -1,0 +1,7 @@
+{
+  "name": "@northosts/wuxt",
+  "description": "Nuxt/WordPress development environment, combining the worlds biggest CMS with the most awesome front-end application framework yet.",
+  "repository": "https://github.com/northosts/wuxt",
+  "license": "GPL-2.0",
+  "sourceCommit": "29e0fa1125c6311576f5b38aa2b14bd56bd3e947"
+}

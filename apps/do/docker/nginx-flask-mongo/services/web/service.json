@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "nginx-flask-mongo",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "nginx:alpine",
+  "dependsOn": [
+    "backend"
+  ],
+  "env": {
+    "FLASK_SERVER_ADDR": "backend:9091"
+  },
+  "container": {
+    "command": [
+      "/bin/sh",
+      "-c",
+      "envsubst < /tmp/nginx.conf > /etc/nginx/conf.d/default.conf && nginx -g 'daemon off;'"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../nginx/nginx.conf",
+      "target": "/tmp/nginx.conf"
+    }
+  ]
+}

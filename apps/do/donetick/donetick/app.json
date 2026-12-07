@@ -1,0 +1,7 @@
+{
+  "name": "@donetick/donetick",
+  "description": "Donetick an open-source, user-friendly app for managing tasks and chores, featuring customizable options to help you and others stay organized",
+  "repository": "https://github.com/donetick/donetick",
+  "license": "AGPL-3.0",
+  "sourceCommit": "d899231e2100030183e5ac2ffa60fd6fab5a36f6"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready"
+    ],
+    "interval": 10,
+    "startPeriod": 20
+  },
+  "image": "postgres:16-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "PGUSER": "postgres",
+    "POSTGRES_DB": "bitmagnet"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "shmSize": "1g"
+  },
+  "extraPorts": [
+    {
+      "port": 5432,
+      "publish": "5432"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data/postgres",
+      "target": "/var/lib/postgresql/data"
+    }
+  ]
+}

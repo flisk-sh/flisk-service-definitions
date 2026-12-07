@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mind",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-cp7xgh",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "mrcas/mind:latest",
+  "env": {
+    "PGID": "0",
+    "PUID": "0",
+    "TZ": "Etc/UTC"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "mind-db",
+      "target": "/app/db",
+      "name": "flisk-crawl-cp7xgh_mind-db"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@mkosir/typeorm-express-typescript",
+  "description": "💊 Minimal Express RESTful API boilerplate. Spin it up with single command. TypeScript, TypeORM, Postgres, Docker.",
+  "repository": "https://github.com/mkosir/typeorm-express-typescript",
+  "license": "MIT",
+  "sourceCommit": "117f6647c5aabf97b5d40af060106230a103c714"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "caddy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-f8oc4k",
+  "port": 4005,
+  "healthCheckPath": "/",
+  "image": "docker.io/library/caddy:2",
+  "dependsOn": [
+    "php"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../resources/docker/Caddyfile",
+      "target": "/etc/caddy/Caddyfile",
+      "readOnly": true
+    }
+  ]
+}

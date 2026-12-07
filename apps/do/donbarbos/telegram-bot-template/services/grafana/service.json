@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "grafana",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4002,
+  "image": "grafana/grafana:8.5.22",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "prometheus"
+  ],
+  "env": {
+    "GF_INSTALL_PLUGINS": "grafana-clock-panel",
+    "GF_SECURITY_ADMIN_PASSWORD": "${GRAFANA_ADMIN_PASSWORD}",
+    "GF_SECURITY_ADMIN_USER": "${GRAFANA_ADMIN_USER}"
+  },
+  "restart": "always",
+  "container": {
+    "user": "0"
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../configs/grafana/datasources",
+      "target": "/etc/grafana/provisioning/datasources"
+    },
+    {
+      "source": "../../../configs/grafana/dashboards",
+      "target": "/etc/grafana/provisioning/dashboards"
+    },
+    {
+      "source": "../../../configs/grafana/node-exporter.json",
+      "target": "/var/lib/grafana/dashboards/node-exporter.json"
+    },
+    {
+      "source": "grafana-data",
+      "target": "/var/lib/grafana",
+      "name": "flisk-crawl-dnwqtf_grafana-data"
+    }
+  ]
+}

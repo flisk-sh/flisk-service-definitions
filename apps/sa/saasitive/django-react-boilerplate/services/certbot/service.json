@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "certbot",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-rdkcko",
+  "port": 4000,
+  "image": "certbot/certbot",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "entrypoint": [
+      "/bin/sh",
+      "-c",
+      "trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../docker/nginx/certbot/conf",
+      "target": "/etc/letsencrypt"
+    },
+    {
+      "source": "../../../docker/nginx/certbot/www",
+      "target": "/var/www/certbot"
+    }
+  ]
+}

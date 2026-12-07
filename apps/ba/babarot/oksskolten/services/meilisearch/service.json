@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "meilisearch",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jpsd9u",
+  "port": 4002,
+  "healthCheckPath": "/health",
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:7700/health"
+    ],
+    "interval": 5,
+    "timeout": 3,
+    "retries": 10
+  },
+  "image": "getmeili/meilisearch:v1.13.3@sha256:bed3fb650e62da53145777204891159242f6ea4ce69e215b36223af4aa64a0ae",
+  "env": {
+    "MEILI_DB_PATH": "/meili_data",
+    "MEILI_LOG_LEVEL": "WARN"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 7700,
+      "publish": "7700"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "meili_data",
+      "target": "/meili_data",
+      "name": "flisk-crawl-jpsd9u_meili_data"
+    }
+  ]
+}

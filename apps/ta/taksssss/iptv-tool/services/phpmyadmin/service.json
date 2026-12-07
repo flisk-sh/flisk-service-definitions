@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "phpmyadmin",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jsyvoh",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "phpmyadmin/phpmyadmin:latest",
+  "dependsOn": [
+    "mysql"
+  ],
+  "env": {
+    "PMA_HOST": "mysql",
+    "PMA_PORT": "3306"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8080"
+    }
+  ]
+}

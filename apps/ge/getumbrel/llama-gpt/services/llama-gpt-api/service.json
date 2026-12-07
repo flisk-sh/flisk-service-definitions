@@ -1,0 +1,42 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "llama-gpt-api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-e89d8p",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/abetlen/llama-cpp-python:latest@sha256:b6d21ff8c4d9baad65e1fa741a0f8c898d68735fff3f3cd777e3f0c6a1839dd4",
+  "env": {
+    "MODEL": "/models/${MODEL_NAME:-llama-2-7b-chat.bin}",
+    "MODEL_DOWNLOAD_URL": "${MODEL_DOWNLOAD_URL:-https://huggingface.co/TheBloke/Nous-Hermes-Llama-2-7B-GGML/resolve/main/nous-hermes-llama-2-7b.ggmlv3.q4_0.bin}",
+    "N_GQA": "${N_GQA:-1}",
+    "USE_MLOCK": "1"
+  },
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "/bin/sh",
+      "/api/run.sh"
+    ],
+    "capAdd": [
+      "IPC_LOCK"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "3001"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../models",
+      "target": "/models"
+    },
+    {
+      "source": "../../../api",
+      "target": "/api"
+    }
+  ]
+}

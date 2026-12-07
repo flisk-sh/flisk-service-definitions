@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "traefik",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-py2uya",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "traefik:v3",
+  "container": {
+    "command": [
+      "--api.insecure=true",
+      "--providers.docker"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8000"
+    }
+  ]
+}

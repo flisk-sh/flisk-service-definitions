@@ -1,0 +1,45 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mgt",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-2xtuxz",
+  "port": 4006,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "curl -k -f https://localhost:1443/api/open/health"
+    ]
+  },
+  "image": "${IMAGE_PREFIX}/safeline-mgt${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG:?image tag required}",
+  "dependsOn": [
+    "fvm",
+    "postgres"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "100m",
+      "max-file": "5"
+    }
+  },
+  "env": {
+    "MGT_BOOTSTRAP_TOKEN": "${MGT_BOOTSTRAP_TOKEN:-}",
+    "MGT_BOOTSTRAP_WINDOW": "${MGT_BOOTSTRAP_WINDOW:-}",
+    "MGT_GRPC_TOKEN": "${MGT_GRPC_TOKEN:-}"
+  },
+  "secrets": {
+    "required": [
+      "MGT_PG"
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 1443,
+      "publish": "${MGT_PORT:-9443}"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "shard02-a",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7afp25",
+  "port": 4004,
+  "image": "mongo:latest",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "container": {
+    "entrypoint": [
+      "/bin/sh",
+      "/scripts/entrypoint-shard02.sh"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../scripts",
+      "target": "/scripts"
+    },
+    {
+      "source": "mongodb_cluster_shard02_a_db",
+      "target": "/data/db",
+      "name": "flisk-crawl-7afp25_mongodb_cluster_shard02_a_db"
+    },
+    {
+      "source": "mongodb_cluster_shard02_a_config",
+      "target": "/data/configdb",
+      "name": "flisk-crawl-7afp25_mongodb_cluster_shard02_a_config"
+    }
+  ]
+}

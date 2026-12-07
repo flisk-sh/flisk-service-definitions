@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-rxyaca",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "ollama/ollama:latest",
+  "restart": "unless-stopped",
+  "profiles": [
+    "local"
+  ],
+  "extraPorts": [
+    {
+      "port": 11434,
+      "publish": "11434"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "ollama_models",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-rxyaca_ollama_models"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "isso-client",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hqn6k1",
+  "port": 4000,
+  "healthCheck": false,
+  "buildContext": "../../..",
+  "dockerfile": "docker/Dockerfile-js-testbed",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "isso-server"
+  ],
+  "env": {
+    "ISSO_ENDPOINT": "http://isso-dev.local:8080"
+  },
+  "volumes": [
+    {
+      "source": "../../../package.json",
+      "target": "/src/package.json",
+      "readOnly": true
+    },
+    {
+      "source": "../../../isso/js",
+      "target": "/src/isso/js/",
+      "readOnly": true
+    },
+    {
+      "source": "../../../isso/js/tests/screenshots/reference",
+      "target": "/src/isso/js/tests/screenshots/reference/"
+    }
+  ]
+}

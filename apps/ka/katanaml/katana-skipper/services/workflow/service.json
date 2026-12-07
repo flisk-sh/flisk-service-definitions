@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "workflow",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 5000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../workflow",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "LOGGER_URL": "http://logger:5001/api/v1/skipper/logger/log_workflow"
+  },
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "5000"
+    }
+  ]
+}

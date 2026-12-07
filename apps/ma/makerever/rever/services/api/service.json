@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4006,
+  "healthCheckPath": "/",
+  "image": "reverfin/rever-api:latest",
+  "dependsOn": [
+    "db-svc",
+    "minio",
+    "redis"
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "gunicorn",
+      "rever.wsgi:application",
+      "--bind",
+      "0.0.0.0:8000",
+      "-w",
+      "4",
+      "--max-requests",
+      "1200",
+      "--max-requests-jitter",
+      "1000",
+      "--access-logfile",
+      "-"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ]
+}

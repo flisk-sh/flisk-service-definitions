@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-beofga",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "ollama",
+      "list"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 30
+  },
+  "image": "ollama/ollama:latest@sha256:8850b8b33936b9fb246e7b3e02849941f1151ea847e5fb15511f17de9589aea1",
+  "exposeViaProxy": false,
+  "env": {
+    "OLLAMA_KEEP_ALIVE": "30m"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "ollama_data",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-beofga_ollama_data"
+    }
+  ]
+}

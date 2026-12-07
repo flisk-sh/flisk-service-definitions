@@ -1,0 +1,7 @@
+{
+  "name": "@hkuds/nanobot",
+  "description": "Your lightweight open-source personal agent.",
+  "repository": "https://github.com/HKUDS/nanobot",
+  "license": "MIT",
+  "sourceCommit": "55265dcede0f97d79f2c68ad61aaa6164d4fe9b3"
+}

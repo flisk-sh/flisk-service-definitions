@@ -1,0 +1,7 @@
+{
+  "name": "@thorsten/phpmyfaq",
+  "description": "phpMyFAQ - Open Source FAQ web application for PHP 8.4+ and MySQL, PostgreSQL and other databases",
+  "repository": "https://github.com/thorsten/phpMyFAQ",
+  "license": "MPL-2.0",
+  "sourceCommit": "be973ec698dd7cd0f100e0d2ae676a4e86f62965"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-fs8ny4",
+  "port": 4001,
+  "image": "guysoft/ownphotos-frontend:dev",
+  "exposeViaProxy": false,
+  "env": {
+    "BACKEND_HOST": "localhost:3000"
+  }
+}

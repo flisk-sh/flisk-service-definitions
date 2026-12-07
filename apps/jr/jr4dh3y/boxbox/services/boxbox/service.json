@@ -1,0 +1,74 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "boxbox",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-3epi5e",
+  "port": 4000,
+  "healthCheckPath": "/health",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "wget -qO- http://localhost:8080/health | grep -q 'ok' || exit 1"
+    ],
+    "interval": 30,
+    "timeout": 5,
+    "retries": 3,
+    "startPeriod": 10
+  },
+  "image": "${BOXBOX_IMAGE:-ghcr.io/jr4dh3y/boxbox:v0.4.0}",
+  "env": {
+    "BOXBOX_ALLOWED_ORIGINS": "${BOXBOX_ALLOWED_ORIGINS:-}",
+    "BOXBOX_JWT_SECRET": "${BOXBOX_JWT_SECRET:?Set BOXBOX_JWT_SECRET in .env}",
+    "BOXBOX_RATE_LIMIT_RPS": "${BOXBOX_RATE_LIMIT_RPS:-2}",
+    "BOXBOX_TRUSTED_PROXIES": "${BOXBOX_TRUSTED_PROXIES:-}",
+    "CONFIG_PATH": "/app/config.yaml",
+    "PGID": "${PGID:-10001}",
+    "PUID": "${PUID:-10001}",
+    "TMPDIR": "/tmp/boxbox"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "CHOWN",
+      "DAC_OVERRIDE",
+      "SETUID",
+      "SETGID",
+      "SETPCAP"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "memory": "512M"
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "${HOST_PORT:-8080}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../backend/config.yaml",
+      "target": "/app/config.yaml",
+      "readOnly": true
+    },
+    {
+      "source": "boxbox-temp",
+      "target": "/tmp/boxbox",
+      "name": "flisk-crawl-3epi5e_boxbox-temp"
+    },
+    {
+      "source": "boxbox-data",
+      "target": "/data",
+      "name": "flisk-crawl-3epi5e_boxbox-data"
+    }
+  ]
+}

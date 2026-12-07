@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-riqomu",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "wget",
+      "--quiet",
+      "--tries=1",
+      "--spider",
+      "http://127.0.0.1:8080"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "buildContext": "../../..",
+  "dockerfile": "frontend/Dockerfile",
+  "dependsOn": [
+    "backend"
+  ],
+  "env": {
+    "BACKEND_URL": "backend:8000"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "6767"
+    }
+  ]
+}

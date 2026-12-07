@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "payment",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4004,
+  "buildContext": "../../..",
+  "dockerfile": "docker/services/payment.dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "kafka",
+    "order",
+    "payment-db"
+  ],
+  "env": {
+    "DODO_API_KEY": "${DODO_API_KEY:-}",
+    "DODO_TEST_MODE": "${DODO_TEST_MODE:-false}",
+    "KAFKA_BOOTSTRAP_SERVERS": "kafka:9092",
+    "ORDER_SERVICE_URL": "order:8080",
+    "PRODUCT_EVENTS_TOPIC": "product_events"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "on-failure"
+}

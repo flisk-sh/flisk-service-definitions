@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nanobot-cli",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-brxg6m",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "NANOBOT_CHANNELS": "${NANOBOT_CHANNELS:-whatsapp}"
+  },
+  "env": {
+    "NANOBOT_DOCKER_BOOTSTRAP": "1",
+    "NANOBOT_WEB_TOKEN": "${NANOBOT_WEB_TOKEN:-}"
+  },
+  "container": {
+    "command": [
+      "status"
+    ],
+    "capAdd": [
+      "CHOWN",
+      "SETGID",
+      "SETUID"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "profiles": [
+    "cli"
+  ]
+}

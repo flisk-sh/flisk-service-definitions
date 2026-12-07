@@ -1,0 +1,46 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ganymede",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nuk7qb",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "curl --fail http://localhost:4000/health || exit 1"
+    ],
+    "interval": 60,
+    "timeout": 10,
+    "retries": 5,
+    "startPeriod": 60
+  },
+  "image": "ghcr.io/zibbp/ganymede:latest",
+  "dependsOn": [
+    "ganymede-db"
+  ],
+  "env": {
+    "CONFIG_DIR": "${CONFIG_DIR}",
+    "DB_NAME": "${DB_NAME}",
+    "DB_PASS": "${DB_PASS}",
+    "DB_USER": "${DB_USER}",
+    "LOGS_DIR": "${LOGS_DIR}",
+    "TEMP_DIR": "${TEMP_DIR}",
+    "VIDEOS_DIR": "${VIDEOS_DIR}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "stopGracePeriod": "90s"
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 4000,
+      "publish": "${GANYMEDE_PORT:-4800}"
+    }
+  ]
+}

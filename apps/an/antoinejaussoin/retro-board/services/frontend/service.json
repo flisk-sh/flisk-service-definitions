@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tebxnn",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "retrospected/frontend:latest",
+  "dependsOn": [
+    "backend"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "50m"
+    }
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "1800"
+    }
+  ]
+}

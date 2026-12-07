@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "sonarr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hce4rg",
+  "port": 4005,
+  "healthCheckPath": "/",
+  "image": "linuxserver/sonarr:4.0.20",
+  "env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "UTC"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "vpn",
+    "no-vpn"
+  ],
+  "extraPorts": [
+    {
+      "port": 8989,
+      "publish": "8989"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "sonarr-config",
+      "target": "/config",
+      "name": "media-stack_sonarr-config"
+    },
+    {
+      "source": "torrent-downloads",
+      "target": "/downloads",
+      "name": "media-stack_torrent-downloads"
+    }
+  ]
+}

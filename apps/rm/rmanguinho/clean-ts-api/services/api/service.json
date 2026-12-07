@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-39ecd0",
+  "port": 5050,
+  "healthCheckPath": "/",
+  "image": "node:12",
+  "env": {
+    "MONGO_URL": "mongodb://mongo:27017/clean-node-api"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "bash",
+      "-c",
+      "npm install --only=prod && npm run debug"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 5050,
+      "publish": "5050"
+    },
+    {
+      "port": 9222,
+      "publish": "9222"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../dist",
+      "target": "/usr/src/clean-node-api/dist/"
+    },
+    {
+      "source": "../../../package.json",
+      "target": "/usr/src/clean-node-api/package.json"
+    }
+  ]
+}

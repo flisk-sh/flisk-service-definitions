@@ -1,0 +1,18 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "fvm",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-2xtuxz",
+  "port": 4002,
+  "image": "${IMAGE_PREFIX}/safeline-fvm${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG}",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "100m",
+      "max-file": "5"
+    }
+  },
+  "restart": "always"
+}

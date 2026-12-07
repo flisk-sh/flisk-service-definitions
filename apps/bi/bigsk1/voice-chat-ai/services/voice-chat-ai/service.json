@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "voice-chat-ai",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5jq8l7",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "bigsk1/voice-chat-ai:latest",
+  "env": {
+    "PULSE_SERVER": "/mnt/wslg/PulseServer"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../elevenlabs_voices.json",
+      "target": "/app/elevenlabs_voices.json"
+    }
+  ]
+}

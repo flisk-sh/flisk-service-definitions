@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vectr-webui",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-29lzay",
+  "port": 4003,
+  "image": "securityriskadvisors/vectr_caddy_ui:9.9.0",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "vectr-tomcat"
+  ],
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "vectr-icon-uploads",
+      "target": "/opt/vectr/icons"
+    }
+  ]
+}

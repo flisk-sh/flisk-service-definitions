@@ -1,0 +1,7 @@
+{
+  "name": "@harnessrouter/harnessrouter",
+  "description": "HarnessRouter Community Edition: the self-hosted, Apache-2.0 edition of the unified interface for agent harnesses. Run Codex, Claude Code, Hermes, PI, DSH, and more through one API, with sessions, streaming, files, cancellation, and failure handling. Implements the Unified Harnes",
+  "repository": "https://github.com/HarnessRouter/harnessrouter",
+  "license": "Apache-2.0",
+  "sourceCommit": "36b3e0c3d640de3ddf1ede7bd08993c8cb3f98e6"
+}

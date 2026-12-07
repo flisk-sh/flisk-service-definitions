@@ -1,0 +1,40 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prometheus",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4009,
+  "healthCheckPath": "/",
+  "image": "prom/prometheus:latest",
+  "dependsOn": [
+    "app"
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--config.file=/etc/prometheus/prometheus.yml",
+      "--storage.tsdb.path=/prometheus",
+      "--storage.tsdb.retention.time=30d"
+    ]
+  },
+  "profiles": [
+    "monitoring"
+  ],
+  "extraPorts": [
+    {
+      "port": 9090
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../prometheus/prometheus.yml",
+      "target": "/etc/prometheus/prometheus.yml"
+    },
+    {
+      "source": "prometheus_data",
+      "target": "/prometheus",
+      "name": "flisk-crawl-ilitcu_prometheus_data"
+    }
+  ]
+}

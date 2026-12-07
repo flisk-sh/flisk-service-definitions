@@ -1,0 +1,65 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-v87o1i",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/khoj-ai/khoj:latest",
+  "dependsOn": [
+    "database"
+  ],
+  "env": {
+    "KHOJ_ADMIN_EMAIL": "username@example.com",
+    "KHOJ_DEBUG": "False",
+    "KHOJ_SEARXNG_URL": "http://search:8080",
+    "KHOJ_TERRARIUM_URL": "http://sandbox:8080",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_HOST": "database",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres"
+  },
+  "secrets": {
+    "required": [
+      "KHOJ_ADMIN_PASSWORD",
+      "KHOJ_DJANGO_SECRET_KEY",
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "container": {
+    "command": [
+      "--host=0.0.0.0",
+      "--port=42110",
+      "-vv",
+      "--anonymous-mode",
+      "--non-interactive"
+    ],
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 42110,
+      "publish": "42110"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "khoj_config",
+      "target": "/root/.khoj/",
+      "name": "flisk-crawl-v87o1i_khoj_config"
+    },
+    {
+      "source": "khoj_models",
+      "target": "/root/.cache/torch/sentence_transformers",
+      "name": "flisk-crawl-v87o1i_khoj_models"
+    },
+    {
+      "source": "khoj_models",
+      "target": "/root/.cache/huggingface",
+      "name": "flisk-crawl-v87o1i_khoj_models"
+    }
+  ]
+}

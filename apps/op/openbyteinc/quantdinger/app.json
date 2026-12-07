@@ -1,0 +1,7 @@
+{
+  "name": "@openbyteinc/quantdinger",
+  "description": "The most complete open-source, self-hosted Agentic Trading OS—AI research, Python strategies, factor discovery, backtesting, optimization, paper/live multi-asset execution, risk controls, monitoring, MCP, and multi-tenant SaaS in one auditable stack.",
+  "repository": "https://github.com/OpenByteInc/QuantDinger",
+  "license": "Apache-2.0",
+  "sourceCommit": "cc9fe13c30e55472d60018c9f4b1765e4f13a788"
+}

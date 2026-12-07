@@ -1,0 +1,7 @@
+{
+  "name": "@davidefiocco/streamlit-fastapi-model-serving",
+  "description": "Simple web app example serving a PyTorch model using streamlit and FastAPI",
+  "repository": "https://github.com/davidefiocco/streamlit-fastapi-model-serving",
+  "license": "MIT",
+  "sourceCommit": "311c838ba8a974a43cc4c4ccf1b11e254c71c41e"
+}

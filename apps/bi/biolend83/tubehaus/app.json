@@ -1,0 +1,7 @@
+{
+  "name": "@biolend83/tubehaus",
+  "description": "A private YouTube client: self-hosted web version (one docker compose) and native apps for Android, Windows, macOS, Linux and iPad/iPhone. No Google account, no tracking. Not affiliated with YouTube or Google.",
+  "repository": "https://github.com/biolend83/tubehaus",
+  "license": "AGPL-3.0",
+  "sourceCommit": "088e7c6a5b64c0e12a6bb7a66263ef1df4e02411"
+}

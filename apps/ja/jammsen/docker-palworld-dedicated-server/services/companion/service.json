@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "companion",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yesoup",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "jammsen/palworld-companion:develop",
+  "dependsOn": [
+    "palworld-dedicated-server"
+  ],
+  "env": {
+    "COMPANION_DATA_DIR": "/data",
+    "RESTAPI_HOST": "palworld-dedicated-server"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../default.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8213,
+      "publish": "8213"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../game",
+      "target": "/palworld",
+      "readOnly": true
+    },
+    {
+      "source": "../../../companion",
+      "target": "/data"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-glar36",
+  "port": 4003,
+  "image": "mysql",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "${MYSQL_DATABASE}",
+    "MYSQL_PASSWORD": "${MYSQL_PASSWORD}",
+    "MYSQL_ROOT_PASSWORD": "${MYSQL_ROOT_PASSWORD}",
+    "MYSQL_USER": "${MYSQL_USER}"
+  },
+  "volumes": [
+    {
+      "source": "../../../.data/db",
+      "target": "/var/lib/mysql"
+    }
+  ]
+}

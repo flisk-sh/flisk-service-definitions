@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kong-migration",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-cys1d2",
+  "port": 4001,
+  "image": "kong",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "kong-database"
+  ],
+  "env": {
+    "KONG_DATABASE": "postgres",
+    "KONG_PG_HOST": "kong-database"
+  },
+  "container": {
+    "command": [
+      "kong",
+      "migrations",
+      "bootstrap"
+    ]
+  }
+}

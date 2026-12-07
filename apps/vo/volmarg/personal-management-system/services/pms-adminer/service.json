@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pms-adminer",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-6zkjxg",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "adminer:4.8.0",
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8081"
+    }
+  ]
+}

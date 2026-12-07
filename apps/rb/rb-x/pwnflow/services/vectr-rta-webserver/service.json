@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vectr-rta-webserver",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-29lzay",
+  "port": 4001,
+  "image": "securityriskadvisors/rta_webserver:9.9.0",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "vectr-rta-redis"
+  ],
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ]
+}

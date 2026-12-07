@@ -1,0 +1,7 @@
+{
+  "name": "@ancsemi/haven",
+  "description": "Self-hosted private chat: no cloud, no telemetry, no Big Tech. Discord alternative that runs on your own machine.",
+  "repository": "https://github.com/ancsemi/Haven",
+  "license": "AGPL-3.0",
+  "sourceCommit": "6712bc0e56d5abe5fc29b813d3815ddacc6aa5f3"
+}

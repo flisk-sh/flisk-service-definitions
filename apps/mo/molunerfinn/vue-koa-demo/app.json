@@ -1,0 +1,7 @@
+{
+  "name": "@molunerfinn/vue-koa-demo",
+  "description": ":beginner:A simple full stack demo(CSR & SSR & Docker Support) written by Vue2 & Koa2(Koa1 verson also completed)",
+  "repository": "https://github.com/Molunerfinn/vue-koa-demo",
+  "license": "MIT",
+  "sourceCommit": "03a2d602e3a79ad7732e93ec2cf8882f4d94089a"
+}

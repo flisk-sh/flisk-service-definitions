@@ -1,0 +1,59 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "new-api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ghxc8f",
+  "port": 4001,
+  "healthCheckPath": "/api/status",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "wget -q -O - http://localhost:3000/api/status | grep -o '\"success\":\\s*true' || exit 1"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "image": "calciumion/new-api:latest",
+  "dependsOn": [
+    "postgres",
+    "redis"
+  ],
+  "env": {
+    "BATCH_UPDATE_ENABLED": "true",
+    "ERROR_LOG_ENABLED": "true",
+    "NODE_NAME": "new-api-node-1",
+    "TZ": "Asia/Shanghai"
+  },
+  "secrets": {
+    "required": [
+      "REDIS_CONN_STRING",
+      "SQL_DSN"
+    ]
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "--log-dir",
+      "/app/logs"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/data"
+    },
+    {
+      "source": "../../../logs",
+      "target": "/app/logs"
+    }
+  ]
+}

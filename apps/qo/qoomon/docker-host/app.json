@@ -1,0 +1,7 @@
+{
+  "name": "@qoomon/docker-host",
+  "description": "A docker sidecar container to forward all traffic to local docker host or any other host",
+  "repository": "https://github.com/qoomon/docker-host",
+  "license": "MIT",
+  "sourceCommit": "2e89a61968f34cb08b4a5a99a288bc48d1666357"
+}

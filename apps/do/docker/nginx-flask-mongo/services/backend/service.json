@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "nginx-flask-mongo",
+  "port": 4000,
+  "buildContext": "../../../flask",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "mongo"
+  ],
+  "env": {
+    "FLASK_SERVER_PORT": "9091"
+  },
+  "volumes": [
+    {
+      "source": "../../../flask",
+      "target": "/src"
+    }
+  ]
+}

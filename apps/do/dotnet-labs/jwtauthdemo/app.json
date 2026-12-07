@@ -1,0 +1,7 @@
+{
+  "name": "@dotnet-labs/jwtauthdemo",
+  "description": "ASP.NET Core + Angular JWT auth demo; integration tests; login, logout, refresh token, impersonation, authentication, authorization; run on Docker Compose.",
+  "repository": "https://github.com/dotnet-labs/JwtAuthDemo",
+  "license": "MIT",
+  "sourceCommit": "956f092d61eba4bd65156c4eb88581e22fa3a17f"
+}

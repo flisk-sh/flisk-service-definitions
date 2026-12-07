@@ -1,0 +1,7 @@
+{
+  "name": "@louislam/uptime-kuma",
+  "description": "A fancy self-hosted monitoring tool",
+  "repository": "https://github.com/louislam/uptime-kuma",
+  "license": "MIT",
+  "sourceCommit": "d8e08ffb17a8ce7bfffaf362e303fb4f60be2048"
+}

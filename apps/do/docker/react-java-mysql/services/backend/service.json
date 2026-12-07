@@ -1,0 +1,18 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "react-java-mysql",
+  "port": 4000,
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "MYSQL_HOST": "db-svc"
+  },
+  "restart": "always"
+}

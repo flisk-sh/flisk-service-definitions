@@ -1,0 +1,7 @@
+{
+  "name": "@minhhungit/mongodb-cluster-docker-compose",
+  "description": "docker-compose for mongodb cluster sharded with replication",
+  "repository": "https://github.com/minhhungit/mongodb-cluster-docker-compose",
+  "license": "MIT",
+  "sourceCommit": "bda09fbd0669eb8f7b0412ca9889e7a5132d4fce"
+}

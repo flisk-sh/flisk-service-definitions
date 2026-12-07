@@ -1,0 +1,7 @@
+{
+  "name": "@uptrace/uptrace",
+  "description": "Open source APM: OpenTelemetry traces, metrics, and logs",
+  "repository": "https://github.com/uptrace/uptrace",
+  "license": "AGPL-3.0",
+  "sourceCommit": "1166d23d849a4ae118c392a13cb526855c458184"
+}

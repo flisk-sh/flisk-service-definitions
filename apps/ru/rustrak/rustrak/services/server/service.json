@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-e2ospi",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "rustrak/rustrak-server:latest",
+  "env": {
+    "CREATE_SUPERUSER": "${CREATE_SUPERUSER:-}",
+    "OIDC_ALLOWED_DOMAINS": "${OIDC_ALLOWED_DOMAINS:-}",
+    "OIDC_AUTO_PROVISION": "${OIDC_AUTO_PROVISION:-}",
+    "OIDC_CLIENT_ID": "${OIDC_CLIENT_ID:-}",
+    "OIDC_CLIENT_SECRET": "${OIDC_CLIENT_SECRET:-}",
+    "OIDC_ISSUER_URL": "${OIDC_ISSUER_URL:-}",
+    "OIDC_LINK_EXISTING_ACCOUNTS": "${OIDC_LINK_EXISTING_ACCOUNTS:-}",
+    "OIDC_PROVIDER_NAME": "${OIDC_PROVIDER_NAME:-SSO}",
+    "OIDC_REDIRECT_URL": "${OIDC_REDIRECT_URL:-}",
+    "OIDC_REQUIRE_EMAIL_VERIFIED": "${OIDC_REQUIRE_EMAIL_VERIFIED:-}",
+    "OIDC_SCOPES": "${OIDC_SCOPES:-openid email profile}",
+    "PUBLIC_URL": "${PUBLIC_URL:-}",
+    "RUSTRAK_METRICS": "${RUSTRAK_METRICS:-off}",
+    "SESSION_SECRET_KEY": "${SESSION_SECRET_KEY:?generate one with openssl rand -hex 32}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "stopGracePeriod": "30s"
+  },
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "${SERVER_PORT:-8080}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "rustrak_data",
+      "target": "/data",
+      "name": "flisk-crawl-e2ospi_rustrak_data"
+    }
+  ]
+}

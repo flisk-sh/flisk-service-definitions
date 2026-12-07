@@ -1,0 +1,49 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "klipper",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4003,
+  "image": "mkuf/klipper:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "init"
+  ],
+  "logging": {
+    "driver": "none"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "-I",
+      "printer_data/run/klipper.tty",
+      "-a",
+      "printer_data/run/klipper.sock",
+      "printer_data/config/printer.cfg",
+      "-l",
+      "printer_data/logs/klippy.log"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../config",
+      "target": "/opt/printer_data/config"
+    },
+    {
+      "source": "run",
+      "target": "/opt/printer_data/run",
+      "name": "flisk-crawl-stu9mw_run"
+    },
+    {
+      "source": "gcode",
+      "target": "/opt/printer_data/gcodes",
+      "name": "flisk-crawl-stu9mw_gcode"
+    },
+    {
+      "source": "log",
+      "target": "/opt/printer_data/logs",
+      "name": "flisk-crawl-stu9mw_log"
+    }
+  ]
+}

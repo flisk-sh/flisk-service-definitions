@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "caddy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-445oag",
+  "port": 4000,
+  "image": "caddy:alpine",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../Caddyfile",
+      "target": "/etc/caddy/Caddyfile"
+    },
+    {
+      "source": "caddy_data",
+      "target": "/data",
+      "name": "flisk-crawl-445oag_caddy_data"
+    },
+    {
+      "source": "caddy_config",
+      "target": "/config",
+      "name": "flisk-crawl-445oag_caddy_config"
+    }
+  ]
+}

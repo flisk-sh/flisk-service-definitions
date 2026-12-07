@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prometheus",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-olpowj",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../../docker/prometheus",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 9090,
+      "publish": "9090"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../docker/prometheus/prometheus.yml",
+      "target": "/etc/prometheus/prometheus.yml"
+    }
+  ]
+}

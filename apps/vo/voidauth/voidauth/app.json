@@ -1,0 +1,7 @@
+{
+  "name": "@voidauth/voidauth",
+  "description": "Single Sign-On for Your Self-Hosted Universe",
+  "repository": "https://github.com/voidauth/voidauth",
+  "license": "AGPL-3.0",
+  "sourceCommit": "fb8df52431257a1395c1cd53dd8ef5987839758e"
+}

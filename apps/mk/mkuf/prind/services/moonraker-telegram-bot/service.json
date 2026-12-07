@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "moonraker-telegram-bot",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4008,
+  "image": "lefskiy/moonraker-telegram-bot:latest",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "none"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "moonraker-telegram-bot"
+  ],
+  "volumes": [
+    {
+      "source": "gcode",
+      "target": "/opt/printer_data/gcodes",
+      "name": "flisk-crawl-stu9mw_gcode"
+    },
+    {
+      "source": "log",
+      "target": "/opt/printer_data/logs",
+      "name": "flisk-crawl-stu9mw_log"
+    },
+    {
+      "source": "../../../config",
+      "target": "/opt/printer_data/config"
+    }
+  ]
+}

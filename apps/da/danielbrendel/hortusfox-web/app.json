@@ -1,0 +1,7 @@
+{
+  "name": "@danielbrendel/hortusfox-web",
+  "description": "Self-hosted collaborative plant management and tracking system for plant enthusiasts",
+  "repository": "https://github.com/danielbrendel/hortusfox-web",
+  "license": "MIT",
+  "sourceCommit": "ad1db0158f760241002c741a6f3c0b4687896789"
+}

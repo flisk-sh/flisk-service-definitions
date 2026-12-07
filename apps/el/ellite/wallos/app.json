@@ -1,0 +1,7 @@
+{
+  "name": "@ellite/wallos",
+  "description": "Wallos: Open-source, self-hostable personal subscription tracker. Visualize your recurring expenses, manage your budget, and save money.",
+  "repository": "https://github.com/ellite/Wallos",
+  "license": "GPL-3.0",
+  "sourceCommit": "0cf4a9149fbb2e1426a28030a00227e0aa8da5e4"
+}

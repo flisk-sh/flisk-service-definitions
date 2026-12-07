@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama-gpu-amd",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qkfquh",
+  "port": 4006,
+  "healthCheckPath": "/",
+  "image": "ollama/ollama:rocm",
+  "restart": "unless-stopped",
+  "profiles": [
+    "gpu-amd"
+  ],
+  "extraPorts": [
+    {
+      "port": 11434,
+      "publish": "11434"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "ollama_storage",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-qkfquh_ollama_storage"
+    }
+  ]
+}

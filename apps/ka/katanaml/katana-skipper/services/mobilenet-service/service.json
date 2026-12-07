@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mobilenet-service",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4003,
+  "buildContext": "../../mobilenetservice",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "rabbitmq"
+  ],
+  "env": {
+    "LOGGER_PRODUCER_URL": "http://logger:5001/api/v1/skipper/logger/log_producer",
+    "LOGGER_RECEIVER_URL": "http://logger:5001/api/v1/skipper/logger/log_receiver",
+    "QUEUE_NAME": "skipper_mobilenet",
+    "RABBITMQ_HOST": "rabbitmq",
+    "RABBITMQ_PORT": "5672",
+    "RABBITMQ_USER": "skipper",
+    "SERVICE_NAME": "mobilenet"
+  },
+  "secrets": {
+    "required": [
+      "RABBITMQ_PASSWORD"
+    ]
+  },
+  "restart": "on-failure"
+}

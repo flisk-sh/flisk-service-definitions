@@ -1,0 +1,40 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-frmaon",
+  "port": 4000,
+  "image": "${CH_IMAGE_REPO}/${NEXT_IMAGE_NAME_DOCKERHUB}:${IMAGE_VERSION}",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "ch-server",
+    "db-svc"
+  ],
+  "env": {
+    "DEFAULT_SOURCES": "[{\"from\":{\"databaseName\":\"default\",\"tableName\":\"otel_logs\"},\"kind\":\"log\",\"timestampValueExpression\":\"Timestamp\",\"name\":\"Logs\",\"displayedTimestampValueExpression\":\"Timestamp\",\"implicitColumnExpression\":\"Body\",\"serviceNameExpression\":\"ServiceName\",\"bodyExpression\":\"Body\",\"eventAttributesExpression\":\"LogAttributes\",\"resourceAttributesExpression\":\"ResourceAttributes\",\"defaultTableSelectExpression\":\"Timestamp,ServiceName,SeverityText,Body\",\"severityTextExpression\":\"SeverityText\",\"severityNumberExpression\":\"SeverityNumber\",\"eventNameExpression\":\"EventName\",\"traceIdExpression\":\"TraceId\",\"spanIdExpression\":\"SpanId\",\"metadataMaterializedViews\":{\"kvRollupTable\":\"otel_logs_kv_rollup_15m\",\"granularity\":\"15 minute\"},\"connection\":\"Local ClickHouse\",\"traceSourceId\":\"Traces\",\"metricSourceId\":\"Metrics\"},{\"from\":{\"databaseName\":\"default\",\"tableName\":\"otel_traces\"},\"kind\":\"trace\",\"timestampValueExpression\":\"Timestamp\",\"name\":\"Traces\",\"displayedTimestampValueExpression\":\"Timestamp\",\"implicitColumnExpression\":\"SpanName\",\"serviceNameExpression\":\"ServiceName\",\"eventAttributesExpression\":\"SpanAttributes\",\"resourceAttributesExpression\":\"ResourceAttributes\",\"defaultTableSelectExpression\":\"Timestamp,ServiceName,StatusCode,round(Duration/1e6),SpanName\",\"traceIdExpression\":\"TraceId\",\"spanIdExpression\":\"SpanId\",\"durationExpression\":\"Duration\",\"durationPrecision\":9,\"parentSpanIdExpression\":\"ParentSpanId\",\"spanNameExpression\":\"SpanName\",\"spanKindExpression\":\"SpanKind\",\"statusCodeExpression\":\"StatusCode\",\"statusMessageExpression\":\"StatusMessage\",\"spanEventsValueExpression\":\"Events\",\"spanLinksValueExpression\":\"Links\",\"metadataMaterializedViews\":{\"kvRollupTable\":\"otel_traces_kv_rollup_15m\",\"granularity\":\"15 minute\"},\"connection\":\"Local ClickHouse\",\"logSourceId\":\"Logs\",\"sessionSourceId\":\"Sessions\",\"metricSourceId\":\"Metrics\"},{\"from\":{\"databaseName\":\"default\",\"tableName\":\"\"},\"kind\":\"metric\",\"timestampValueExpression\":\"TimeUnix\",\"name\":\"Metrics\",\"resourceAttributesExpression\":\"ResourceAttributes\",\"metricTables\":{\"gauge\":\"otel_metrics_gauge\",\"histogram\":\"otel_metrics_histogram\",\"sum\":\"otel_metrics_sum\",\"summary\":\"otel_metrics_summary\",\"exponential histogram\":\"otel_metrics_exponential_histogram\"},\"connection\":\"Local ClickHouse\",\"logSourceId\":\"Logs\"},{\"from\":{\"databaseName\":\"default\",\"tableName\":\"hyperdx_sessions\"},\"kind\":\"session\",\"timestampValueExpression\":\"TimestampTime\",\"name\":\"Sessions\",\"resourceAttributesExpression\":\"ResourceAttributes\",\"connection\":\"Local ClickHouse\",\"traceSourceId\":\"Traces\"}]",
+    "EXPRESS_SESSION_SECRET": "${EXPRESS_SESSION_SECRET:-}",
+    "FRONTEND_URL": "${HYPERDX_APP_URL}:${HYPERDX_APP_PORT}",
+    "HYPERDX_API_KEY": "${HYPERDX_API_KEY}",
+    "HYPERDX_API_PORT": "${HYPERDX_API_PORT}",
+    "HYPERDX_APP_PORT": "${HYPERDX_APP_PORT}",
+    "HYPERDX_APP_URL": "${HYPERDX_APP_URL}",
+    "HYPERDX_LOG_LEVEL": "${HYPERDX_LOG_LEVEL}",
+    "MONGO_URI": "mongodb://db-svc:27017/hyperdx",
+    "OPAMP_PORT": "${HYPERDX_OPAMP_PORT}",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+    "OTEL_SERVICE_NAME": "hdx-oss-app",
+    "SERVER_URL": "http://127.0.0.1:${HYPERDX_API_PORT}",
+    "TOKEN_ENCRYPTION_KEY": "${TOKEN_ENCRYPTION_KEY:-}",
+    "USAGE_STATS_ENABLED": "${USAGE_STATS_ENABLED:-true}",
+    "WEBHOOK_HOSTNAME_ALLOWLIST": "${WEBHOOK_HOSTNAME_ALLOWLIST:-}"
+  },
+  "secrets": {
+    "required": [
+      "DEFAULT_CONNECTIONS"
+    ]
+  },
+  "envFile": [
+    "../../../.env.local"
+  ]
+}

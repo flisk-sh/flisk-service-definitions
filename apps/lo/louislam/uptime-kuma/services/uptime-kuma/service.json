@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "uptime-kuma",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xozkju",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "louislam/uptime-kuma:2",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3001,
+      "publish": "3001"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    }
+  ]
+}

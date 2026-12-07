@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "qbittorrent-nox",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ex9zmr",
+  "port": 4000,
+  "image": "qbittorrentofficial/qbittorrent-nox:${QBT_VERSION}",
+  "exposeViaProxy": false,
+  "env": {
+    "QBT_LEGAL_NOTICE": "${QBT_LEGAL_NOTICE}",
+    "QBT_TORRENTING_PORT": "${QBT_TORRENTING_PORT}",
+    "QBT_VERSION": "${QBT_VERSION}",
+    "QBT_WEBUI_PORT": "${QBT_WEBUI_PORT}"
+  },
+  "container": {
+    "readOnly": true,
+    "tmpfs": [
+      "/tmp"
+    ],
+    "stopGracePeriod": "30m"
+  }
+}

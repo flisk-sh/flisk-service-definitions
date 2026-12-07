@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ndgprf",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "secrets": {
+    "required": [
+      "ADMIN"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 7000
+    }
+  ],
+  "volumes": [
+    {
+      "source": "database",
+      "target": "/var/lib/databag",
+      "name": "databag_database"
+    }
+  ]
+}

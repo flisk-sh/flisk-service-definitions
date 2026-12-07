@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "proxy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qtqtb4",
+  "port": 4005,
+  "healthCheckPath": "/",
+  "image": "traefik:v2.4.2",
+  "container": {
+    "command": [
+      "--api=true",
+      "--api.dashboard=true",
+      "--api.insecure=true",
+      "--providers.docker",
+      "--entrypoints.web.address=:80"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

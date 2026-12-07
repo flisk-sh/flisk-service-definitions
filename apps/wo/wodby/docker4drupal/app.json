@@ -1,0 +1,7 @@
+{
+  "name": "@wodby/docker4drupal",
+  "description": "Docker-based Drupal stack",
+  "repository": "https://github.com/wodby/docker4drupal",
+  "license": "MIT",
+  "sourceCommit": "a33066de1bef176bee6eaccbcf46c81b572a0659"
+}

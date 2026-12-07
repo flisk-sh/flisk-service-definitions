@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "grafana",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mvn8mv",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "grafana/grafana:9.0.5",
+  "restart": "always",
+  "envFile": [
+    "../../../.grafana"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../grafana/provisioning",
+      "target": "/etc/grafana/provisioning/"
+    }
+  ]
+}

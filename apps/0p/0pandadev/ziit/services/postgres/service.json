@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-kbj3qv",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U postgres -d ziit"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 10
+  },
+  "image": "timescale/timescaledb-ha:pg17",
+  "exposeViaProxy": false,
+  "env": {
+    "PGDATA": "/var/lib/postgresql/data",
+    "POSTGRES_DB": "ziit",
+    "POSTGRES_USER": "postgres"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "networkAliases": [
+      "postgres"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "postgres",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-kbj3qv_postgres"
+    }
+  ]
+}

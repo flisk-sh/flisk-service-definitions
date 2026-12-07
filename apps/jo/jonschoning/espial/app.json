@@ -1,0 +1,7 @@
+{
+  "name": "@jonschoning/espial",
+  "description": " Espial is an open-source, web-based bookmarking server.",
+  "repository": "https://github.com/jonschoning/espial",
+  "license": "AGPL-3.0",
+  "sourceCommit": "27f1d4bcdc537c0182886f7fc22c1fcf0befa6e6"
+}

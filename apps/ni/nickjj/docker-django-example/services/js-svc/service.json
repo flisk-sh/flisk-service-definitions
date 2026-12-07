@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "js-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-15v6np",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "APP_UID": "${UID:-1000}",
+    "APP_GID": "${GID:-1000}",
+    "NODE_ENV": "${NODE_ENV:-production}"
+  },
+  "restart": "no",
+  "container": {
+    "command": [
+      "../run",
+      "yarn:build:js"
+    ]
+  },
+  "profiles": [
+    "assets"
+  ],
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    }
+  ]
+}

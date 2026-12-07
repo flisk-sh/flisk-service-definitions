@@ -1,0 +1,7 @@
+{
+  "name": "@anthonygress/lab-dash",
+  "description": "An open-source dashboard designed to manage your server/homelab applications and services.",
+  "repository": "https://github.com/AnthonyGress/lab-dash",
+  "license": "GPL-3.0",
+  "sourceCommit": "d0697d1947664bce3e668eb0423ae35c3bb7e723"
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "recommender-server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4007,
+  "buildContext": "../../..",
+  "dockerfile": "docker/services/recommender.dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "kafka",
+    "recommender-db"
+  ],
+  "env": {
+    "ARTIFACTS_LOCAL_PATH": "/app/artifacts",
+    "GRPC_PORT": "8080",
+    "KAFKA_BOOTSTRAP_SERVERS": "kafka:9092"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "python",
+      "main.py",
+      "server"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "recommender_artifacts",
+      "target": "/app/artifacts",
+      "name": "flisk-crawl-wnr3j8_recommender_artifacts"
+    }
+  ]
+}

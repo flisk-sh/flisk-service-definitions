@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "workspace-network",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qzohsr",
+  "port": 4002,
+  "healthCheck": {
+    "command": [
+      "test",
+      "-f",
+      "/tmp/network-ready"
+    ],
+    "interval": 2,
+    "timeout": 3,
+    "retries": 10
+  },
+  "image": "nod-local-workspace",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "entrypoint": [
+      "/usr/local/bin/nod-workspace-network"
+    ],
+    "capAdd": [
+      "NET_ADMIN"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "init": true,
+    "readOnly": true,
+    "user": "root",
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp:size=1m"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "flaresolverr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jpsd9u",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "buildContext": "../../../docker/flaresolverr",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "LOG_LEVEL": "info"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8191,
+      "publish": "8191"
+    }
+  ]
+}

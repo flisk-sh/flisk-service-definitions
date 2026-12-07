@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama-loader",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4001,
+  "image": "ollama/ollama:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "ollama"
+  ],
+  "env": {
+    "OLLAMA_HOST": "ollama:11434"
+  },
+  "restart": "no",
+  "container": {
+    "entrypoint": [
+      "/bin/sh",
+      "-c"
+    ],
+    "command": [
+      "echo \"Waiting for Ollama service to be ready...\"\nsleep 10\necho \"Pulling ollama model...\"\nollama pull ${OLLAMA_MODEL:-qwen2.5-vl:3b}\necho \"Model pulled successfully!\"\n"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "ollama_data",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-dec1ec_ollama_data"
+    }
+  ]
+}

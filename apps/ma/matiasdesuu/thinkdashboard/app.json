@@ -1,0 +1,7 @@
+{
+  "name": "@matiasdesuu/thinkdashboard",
+  "description": "A lightweight, self-hosted bookmark dashboard with keyboard shortcuts.",
+  "repository": "https://github.com/MatiasDesuu/ThinkDashboard",
+  "license": "MIT",
+  "sourceCommit": "7133a22b2c608e6183fb6d68ab379fcbd4b5f56a"
+}

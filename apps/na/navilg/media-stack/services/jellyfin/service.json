@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "jellyfin",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hce4rg",
+  "port": 4000,
+  "image": "linuxserver/jellyfin:version-12.1ubu2604",
+  "exposeViaProxy": false,
+  "env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "UTC"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "vpn",
+    "no-vpn"
+  ],
+  "extraPorts": [
+    {
+      "port": 8096,
+      "publish": "8096"
+    },
+    {
+      "port": 7359,
+      "publish": "7359",
+      "protocol": "udp"
+    },
+    {
+      "port": 8920,
+      "publish": "8920"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "jellyfin-config",
+      "target": "/config",
+      "name": "media-stack_jellyfin-config"
+    },
+    {
+      "source": "torrent-downloads",
+      "target": "/data",
+      "name": "media-stack_torrent-downloads"
+    }
+  ]
+}

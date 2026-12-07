@@ -1,0 +1,19 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-sjtjht",
+  "port": 5432,
+  "image": "postgres:13",
+  "exposeViaProxy": false,
+  "envFile": [
+    "../../../docker.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../db",
+      "target": "/var/lib/postgresql/data/"
+    }
+  ]
+}

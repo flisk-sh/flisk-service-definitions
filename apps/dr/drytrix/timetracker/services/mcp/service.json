@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mcp",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "mcp_server/Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "app"
+  ],
+  "env": {
+    "MCP_HOST": "0.0.0.0",
+    "MCP_PORT": "8090",
+    "MCP_TOOLSET": "${MCP_TOOLSET:-auto}",
+    "MCP_TRANSPORT": "streamable-http",
+    "TIMETRACKER_API_TOKEN": "${MCP_API_TOKEN:-}",
+    "TIMETRACKER_BASE_URL": "${TIMETRACKER_BASE_URL:-http://app:8080}"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "mcp"
+  ]
+}

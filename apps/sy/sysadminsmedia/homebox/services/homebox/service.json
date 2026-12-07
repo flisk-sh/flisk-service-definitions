@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "homebox",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ixmsx3",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "./Dockerfile",
+  "buildArgs": {
+    "COMMIT": "head",
+    "BUILD_TIME": "0001-01-01T00:00:00Z"
+  },
+  "env": {
+    "HBOX_LOG_LEVEL": "-1"
+  },
+  "secrets": {
+    "required": [
+      "HBOX_AUTH_API_KEY_PEPPER"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 7745,
+      "publish": "3100"
+    }
+  ]
+}

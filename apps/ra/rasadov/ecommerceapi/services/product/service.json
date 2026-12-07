@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "product",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4005,
+  "buildContext": "../../..",
+  "dockerfile": "docker/services/product.dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "kafka",
+    "product-db"
+  ],
+  "env": {
+    "DATABASE_URL": "http://product_db:9200",
+    "KAFKA_BOOTSTRAP_SERVERS": "kafka:9092"
+  },
+  "restart": "on-failure"
+}

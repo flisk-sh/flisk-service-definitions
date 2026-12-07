@@ -1,0 +1,7 @@
+{
+  "name": "@rameshsunkara/go-rest-api-example",
+  "description": "Production-ready Go REST APIs without the enterprise bloat",
+  "repository": "https://github.com/rameshsunkara/go-rest-api-example",
+  "license": "MIT",
+  "sourceCommit": "282c3a17f7e92c96965d7b382ee524d036bccc4b"
+}

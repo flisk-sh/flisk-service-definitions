@@ -1,0 +1,7 @@
+{
+  "name": "@rmanguinho/clean-ts-api",
+  "description": "API em NodeJs usando Typescript, TDD, Clean Architecture, Design Patterns e SOLID principles",
+  "repository": "https://github.com/rmanguinho/clean-ts-api",
+  "license": "GPL-3.0",
+  "sourceCommit": "65d0b790eb4d7106c56b3f9326d75433005bb243"
+}

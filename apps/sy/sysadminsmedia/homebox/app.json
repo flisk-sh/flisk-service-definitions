@@ -1,0 +1,7 @@
+{
+  "name": "@sysadminsmedia/homebox",
+  "description": "A continuation of HomeBox the inventory and organization system built for the Home User",
+  "repository": "https://github.com/sysadminsmedia/homebox",
+  "license": "AGPL-3.0",
+  "sourceCommit": "4d19c9e4d23ae3e55c12c844e4810b494a0f1318"
+}

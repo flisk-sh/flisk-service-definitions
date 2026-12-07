@@ -1,0 +1,19 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis-server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bdpmvj",
+  "port": 4004,
+  "image": "redis:alpine",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "container": {
+    "networkAliases": [
+      "redis_server"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ]
+}

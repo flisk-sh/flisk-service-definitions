@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mailhog",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7z2fgn",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "mailhog/mailhog",
+  "extraPorts": [
+    {
+      "port": 8025,
+      "publish": "${DEV_MAIL_PORT:-8025}"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pgbouncer",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4005,
+  "image": "edoburu/pgbouncer",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "ADMIN_USERS": "postgres,${DB_USER}",
+    "DB_HOST": "postgres",
+    "DB_PASSWORD": "${DB_PASS}",
+    "DB_USER": "${DB_USER}",
+    "DEFAULT_POOL_SIZE": "40",
+    "MAX_DB_CONNECTIONS": "0",
+    "POOL_MODE": "session"
+  },
+  "secrets": {
+    "required": [
+      "AUTH_TYPE"
+    ]
+  },
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ]
+}

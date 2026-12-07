@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ddns",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tddjqp",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "davd/docker-ddns:latest",
+  "env": {
+    "RECORD_TTL": "60",
+    "ZONE": "example.org"
+  },
+  "secrets": {
+    "required": [
+      "SHARED_SECRET"
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 53,
+      "publish": "53"
+    },
+    {
+      "port": 53,
+      "publish": "53",
+      "protocol": "udp"
+    },
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "recommender-train",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4009,
+  "buildContext": "../../..",
+  "dockerfile": "docker/services/recommender.dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "recommender-db"
+  ],
+  "env": {
+    "ARTIFACTS_LOCAL_PATH": "/app/artifacts"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "while true; do python main.py train; sleep 43200; done"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "recommender_artifacts",
+      "target": "/app/artifacts",
+      "name": "flisk-crawl-wnr3j8_recommender_artifacts"
+    }
+  ]
+}

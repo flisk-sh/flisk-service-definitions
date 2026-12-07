@@ -1,0 +1,7 @@
+{
+  "name": "@m00grin/ph-intercept",
+  "description": "A real-time visualizer and dashboard for Pi-hole, AdGuard Home, Technitium, and Blocky. Blocking is represented by an interceptor ship destroying 'blocked query' baddies, space invaders style.",
+  "repository": "https://github.com/m00grin/ph-intercept",
+  "license": "MIT",
+  "sourceCommit": "5f681622e09ac2c8ac2d22fed6cf7be7cb02a9c8"
+}

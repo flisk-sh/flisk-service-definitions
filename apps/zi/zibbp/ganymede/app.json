@@ -1,0 +1,7 @@
+{
+  "name": "@zibbp/ganymede",
+  "description": "Twitch VOD and Live Stream archiving platform. Includes a rendered and real-time chat for each archive.",
+  "repository": "https://github.com/Zibbp/ganymede",
+  "license": "GPL-3.0",
+  "sourceCommit": "6b61cf9ba47242c00ddad39f21f412dd2ba319bc"
+}

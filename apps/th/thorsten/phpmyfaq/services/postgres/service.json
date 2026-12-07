@@ -1,0 +1,46 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U phpmyfaq -d phpmyfaq"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 10
+  },
+  "image": "postgres:17.12",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "phpmyfaq",
+    "POSTGRES_USER": "phpmyfaq"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "profiles": [
+    "postgres"
+  ],
+  "extraPorts": [
+    {
+      "port": 5432,
+      "publish": "5432"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../volumes/postgres",
+      "target": "/var/lib/postgresql"
+    }
+  ]
+}

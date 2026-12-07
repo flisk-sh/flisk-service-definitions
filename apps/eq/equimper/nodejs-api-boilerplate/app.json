@@ -1,0 +1,7 @@
+{
+  "name": "@equimper/nodejs-api-boilerplate",
+  "description": "A boilerplate for kickstart your nodejs api project with JWT Auth and some new Techs :)",
+  "repository": "https://github.com/EQuimper/nodejs-api-boilerplate",
+  "license": "MIT",
+  "sourceCommit": "cc702d73f14aec7e3eb88547bdbb2837ec0d6d7a"
+}

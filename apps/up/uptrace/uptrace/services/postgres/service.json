@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1sovj7",
+  "port": 5432,
+  "image": "postgres:15-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "PGDATA": "/var/lib/postgresql/data/pgdata",
+    "POSTGRES_USER": "uptrace"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "extraPorts": [
+    {
+      "port": 5432,
+      "publish": "5432"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "pg_data",
+      "target": "/var/lib/postgresql/data/pgdata",
+      "name": "flisk-crawl-1sovj7_pg_data"
+    }
+  ]
+}

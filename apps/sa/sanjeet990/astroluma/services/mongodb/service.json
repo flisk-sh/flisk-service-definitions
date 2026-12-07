@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mongodb",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tteidq",
+  "port": 4001,
+  "image": "mongo:4.0",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 27017,
+      "publish": "27017"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "mongo_data",
+      "target": "/data/db",
+      "name": "flisk-crawl-tteidq_mongo_data"
+    }
+  ]
+}

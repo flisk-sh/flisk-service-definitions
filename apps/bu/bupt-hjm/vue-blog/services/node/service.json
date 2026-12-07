@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "node",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wbg4iv",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "node.dockerfile",
+  "dependsOn": [
+    "mongodb"
+  ],
+  "env": {
+    "MONGO_URL": "mongodb://mongodb/vue-blog",
+    "NODE_ENV": "development"
+  },
+  "container": {
+    "command": [
+      "npm",
+      "run",
+      "dev"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8889,
+      "publish": "8889"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/home/app/vue-blog"
+    }
+  ]
+}

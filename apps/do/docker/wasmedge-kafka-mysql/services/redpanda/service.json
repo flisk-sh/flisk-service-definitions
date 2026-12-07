@@ -1,0 +1,51 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redpanda",
+  "appType": "bring-your-own",
+  "stack": "wasmedge-kafka-mysql",
+  "port": 4000,
+  "image": "redpandadata/redpanda:v26.2.7",
+  "exposeViaProxy": false,
+  "container": {
+    "command": [
+      "redpanda start",
+      "--mode dev-container",
+      "--smp 1",
+      "--overprovisioned",
+      "--node-id 0",
+      "--kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092",
+      "--advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://redpanda:9092",
+      "--pandaproxy-addr 0.0.0.0:8082",
+      "--advertise-pandaproxy-addr localhost:8082"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8081,
+      "publish": "8081"
+    },
+    {
+      "port": 8082,
+      "publish": "8082"
+    },
+    {
+      "port": 9092,
+      "publish": "9092"
+    },
+    {
+      "port": 9644,
+      "publish": "9644"
+    },
+    {
+      "port": 29092,
+      "publish": "29092"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../kafka",
+      "target": "/app"
+    }
+  ]
+}

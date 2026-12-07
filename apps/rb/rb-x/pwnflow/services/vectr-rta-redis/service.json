@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vectr-rta-redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-29lzay",
+  "port": 4004,
+  "image": "redis:7.4-alpine",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "redis-server",
+      "--requirepass",
+      "$REDIS_PASSWORD"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "redis-db",
+      "target": "/data"
+    }
+  ]
+}

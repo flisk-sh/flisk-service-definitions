@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "dweebui",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-4lsijd",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "lllllllillllllillll/dweebui:v0.60",
+  "env": {
+    "PORT": "8000"
+  },
+  "secrets": {
+    "required": [
+      "SECRET"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "dweebui",
+      "target": "/app/config",
+      "name": "flisk-crawl-4lsijd_dweebui"
+    }
+  ]
+}

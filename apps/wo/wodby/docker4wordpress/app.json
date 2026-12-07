@@ -1,0 +1,7 @@
+{
+  "name": "@wodby/docker4wordpress",
+  "description": "Docker-based WordPress stack",
+  "repository": "https://github.com/wodby/docker4wordpress",
+  "license": "MIT",
+  "sourceCommit": "a026efd23a6ca69a8bd0c48e1420e71d66bec48d"
+}

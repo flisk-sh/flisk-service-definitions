@@ -1,0 +1,7 @@
+{
+  "name": "@dumbwareio/dumbassets",
+  "description": "A Stupid Simple Asset Tracker",
+  "repository": "https://github.com/DumbWareio/DumbAssets",
+  "license": "GPL-3.0",
+  "sourceCommit": "2bacca1e2c4ff8e60d562c8dc300a8dbe91083c3"
+}

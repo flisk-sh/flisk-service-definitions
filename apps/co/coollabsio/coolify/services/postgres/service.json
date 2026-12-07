@@ -1,0 +1,11 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qocpwd",
+  "port": 5432,
+  "image": "postgres:15-alpine",
+  "exposeViaProxy": false,
+  "restart": "always"
+}

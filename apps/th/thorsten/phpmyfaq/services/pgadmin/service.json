@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pgadmin",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4011,
+  "healthCheckPath": "/",
+  "image": "dpage/pgadmin4:8.14.0",
+  "env": {
+    "PGADMIN_CONFIG_SERVER_MODE": "False",
+    "PGADMIN_DEFAULT_EMAIL": "postgres@phpmyfaq.de"
+  },
+  "secrets": {
+    "required": [
+      "PGADMIN_DEFAULT_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "profiles": [
+    "pgadmin",
+    "tools"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8008"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../volumes/pgadmin",
+      "target": "/root/.pgadmin"
+    }
+  ]
+}

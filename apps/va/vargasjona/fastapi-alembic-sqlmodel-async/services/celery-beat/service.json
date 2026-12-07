@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "celery-beat",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bdpmvj",
+  "port": 4002,
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "redis-server"
+  ],
+  "buildArgs": {
+    "INSTALL_DEV": "${INSTALL_DEV-false}"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "celery",
+      "-A",
+      "app.core.celery",
+      "beat",
+      "-l",
+      "info",
+      "-S",
+      "celery_sqlalchemy_scheduler.schedulers:DatabaseScheduler",
+      "-l",
+      "info"
+    ],
+    "networkAliases": [
+      "celery_beat"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../backend/app",
+      "target": "/code"
+    }
+  ]
+}

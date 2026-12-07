@@ -1,0 +1,7 @@
+{
+  "name": "@balzack/databag",
+  "description": "fast & lightweight self-hosted messenger",
+  "repository": "https://github.com/balzack/databag",
+  "license": "Apache-2.0",
+  "sourceCommit": "45343338582b394f4f5fdb4b7e271ea1dc8dd5fd"
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-e9vbuv",
+  "port": 4000,
+  "healthCheckPath": "/settings",
+  "healthCheck": {
+    "command": [
+      "wget",
+      "--spider",
+      "-q",
+      "--tries=1",
+      "http://localhost:8080/settings"
+    ],
+    "interval": 300,
+    "timeout": 3
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "restart": "always",
+  "container": {
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "user": "nobody",
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

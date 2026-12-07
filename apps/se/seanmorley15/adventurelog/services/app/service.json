@@ -1,0 +1,52 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-07mmc1",
+  "port": 4001,
+  "healthCheckPath": "/health",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:80/health')\""
+    ],
+    "interval": 30,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 120
+  },
+  "image": "ghcr.io/seanmorley15/adventurelog:latest",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "PGHOST": "db-svc",
+    "PORT": "3000",
+    "POSTGRES_DB": "database",
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or your environment}",
+    "POSTGRES_USER": "adventure",
+    "SITE_URL": "${SITE_URL:-http://localhost:8015}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "stopGracePeriod": "70s"
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "${HOST_PORT:-8015}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "adventurelog_media",
+      "target": "/code/media/",
+      "name": "flisk-crawl-07mmc1_adventurelog_media"
+    }
+  ]
+}

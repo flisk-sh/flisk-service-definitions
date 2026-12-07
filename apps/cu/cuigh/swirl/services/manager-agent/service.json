@@ -1,0 +1,15 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "manager-agent",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ag4gym",
+  "port": 4000,
+  "image": "cuigh/socat",
+  "exposeViaProxy": false,
+  "container": {
+    "networkAliases": [
+      "manager_agent"
+    ]
+  }
+}

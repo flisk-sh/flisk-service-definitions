@@ -1,0 +1,7 @@
+{
+  "name": "@itskovacs/trip",
+  "description": "🗺️ Minimalist POI Map Tracker and Trip Planner. Self-hosted.",
+  "repository": "https://github.com/itskovacs/trip",
+  "license": "MIT",
+  "sourceCommit": "856b1edfe81a735fce4b544c2e16a6518cebf164"
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "grafana-agent",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "grafana/agent:latest",
+  "dependsOn": [
+    "gluetun",
+    "loki"
+  ],
+  "env": {
+    "AGENT_MODE": "flow",
+    "HOSTNAME": "grafana-agent",
+    "LOKI_HOST": "loki:3100",
+    "POSTGRES_HOST": "postgres:5432",
+    "REDIS_HOST": "redis:6379"
+  },
+  "container": {
+    "command": [
+      "run",
+      "/etc/agent-config/config.river",
+      "--server.http.listen-addr=0.0.0.0:12345"
+    ],
+    "extraHosts": [
+      "bitmagnet:192.168.55.10"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 12345,
+      "publish": "12345"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data/bitmagnet/logs",
+      "target": "/var/log/bitmagnet"
+    },
+    {
+      "source": "../../../observability/grafana-agent.config.river",
+      "target": "/etc/agent-config/config.river"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yra3vt",
+  "port": 5432,
+  "image": "postgres:16-alpine",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../pgdata",
+      "target": "/var/lib/postgresql/data"
+    }
+  ]
+}

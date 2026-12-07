@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "wasmedge-mysql-nginx",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "nginx:alpine",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8090"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../frontend",
+      "target": "/usr/share/nginx/html"
+    }
+  ]
+}

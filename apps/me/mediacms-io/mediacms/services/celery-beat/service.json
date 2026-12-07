@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "celery-beat",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-gjesfc",
+  "port": 4000,
+  "image": "mediacms/mediacms:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "redis"
+  ],
+  "env": {
+    "ENABLE_CELERY_LONG": "no",
+    "ENABLE_CELERY_SHORT": "no",
+    "ENABLE_MIGRATIONS": "no",
+    "ENABLE_NGINX": "no",
+    "ENABLE_UWSGI": "no"
+  },
+  "container": {
+    "networkAliases": [
+      "celery_beat"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/home/mediacms.io/mediacms/"
+    }
+  ]
+}

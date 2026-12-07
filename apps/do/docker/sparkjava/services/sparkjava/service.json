@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "sparkjava",
+  "appType": "bring-your-own",
+  "stack": "sparkjava",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../sparkjava",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

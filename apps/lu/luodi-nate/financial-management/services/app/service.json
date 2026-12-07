@@ -1,0 +1,51 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-noje3l",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "DB_HOST": "db-svc",
+    "DB_NAME": "${DB_NAME:-finance}",
+    "DB_PASS": "${DB_PASS:?}",
+    "DB_PORT": "3306",
+    "DB_USER": "${DB_USER:-finance}",
+    "REMEMBER_ME_KEY": "${REMEMBER_ME_KEY:?请在 .env 设置 REMEMBER_ME_KEY}",
+    "SERVER_ADDRESS": "0.0.0.0",
+    "SERVER_PORT": "20000",
+    "SPRING_PROFILES_ACTIVE": "prod",
+    "TZ": "${TZ:-Asia/Shanghai}",
+    "UPLOAD_ROOT": "/data/uploads"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 20000,
+      "publish": "127.0.0.1:${SERVER_PORT:-20000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "uploads",
+      "target": "/data/uploads",
+      "name": "flisk-crawl-noje3l_uploads"
+    },
+    {
+      "source": "backups",
+      "target": "/data/backups",
+      "name": "flisk-crawl-noje3l_backups"
+    },
+    {
+      "source": "futu-ctl",
+      "target": "/ctl",
+      "name": "flisk-crawl-noje3l_futu-ctl"
+    }
+  ]
+}

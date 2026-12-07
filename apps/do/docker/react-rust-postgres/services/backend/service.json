@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "react-rust-postgres",
+  "port": 4000,
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "ADDRESS": "0.0.0.0:8000",
+    "PG_DBNAME": "postgres",
+    "PG_HOST": "db-svc",
+    "PG_USER": "postgres",
+    "RUST_LOG": "debug"
+  },
+  "secrets": {
+    "required": [
+      "PG_PASSWORD"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../backend/src",
+      "target": "/code/src"
+    },
+    {
+      "source": "backend-cache",
+      "target": "/code/target",
+      "name": "react-rust-postgres_backend-cache"
+    }
+  ]
+}
