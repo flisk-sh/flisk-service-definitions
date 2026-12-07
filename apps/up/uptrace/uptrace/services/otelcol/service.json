@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "otelcol",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1sovj7",
+  "port": 4001,
+  "image": "otel/opentelemetry-collector-contrib:0.88.0",
+  "exposeViaProxy": false,
+  "restart": "on-failure",
+  "container": {
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 4317,
+      "publish": "4317"
+    },
+    {
+      "port": 4318,
+      "publish": "4318"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../config/otel-collector.yaml",
+      "target": "/etc/otelcol-contrib/config.yaml"
+    }
+  ]
+}

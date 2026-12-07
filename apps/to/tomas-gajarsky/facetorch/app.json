@@ -1,0 +1,7 @@
+{
+  "name": "@tomas-gajarsky/facetorch",
+  "description": "Python library for analysing faces using PyTorch",
+  "repository": "https://github.com/tomas-gajarsky/facetorch",
+  "license": "Apache-2.0",
+  "sourceCommit": "24e7718a0e8d0c3759ece6196a56e484a812f95d"
+}

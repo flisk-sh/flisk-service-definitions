@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "facetorch-gpu",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nh8qd7",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "./docker/Dockerfile.gpu",
+  "exposeViaProxy": false,
+  "env": {
+    "FACETORCH_CACHE_DIR": "/var/cache/facetorch"
+  },
+  "volumes": [
+    {
+      "source": "facetorch-cache-gpu",
+      "target": "/var/cache/facetorch",
+      "name": "flisk-crawl-nh8qd7_facetorch-cache-gpu"
+    },
+    {
+      "source": "../../../data/input",
+      "target": "/workspace/data/input",
+      "readOnly": true
+    },
+    {
+      "source": "facetorch-output",
+      "target": "/workspace/data/output",
+      "name": "flisk-crawl-nh8qd7_facetorch-output"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "palworld-dedicated-server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yesoup",
+  "port": 4000,
+  "image": "jammsen/palworld-dedicated-server:latest",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "local",
+    "options": {
+      "max-size": "10m",
+      "max-file": "3"
+    }
+  },
+  "env": {
+    "COMPANION_DATA_DIR": "/companion-data"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../default.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8211,
+      "publish": "8211",
+      "protocol": "udp"
+    },
+    {
+      "port": 8212,
+      "publish": "8212"
+    },
+    {
+      "port": 25575,
+      "publish": "25575"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../game",
+      "target": "/palworld"
+    },
+    {
+      "source": "../../../companion",
+      "target": "/companion-data",
+      "readOnly": true
+    }
+  ]
+}

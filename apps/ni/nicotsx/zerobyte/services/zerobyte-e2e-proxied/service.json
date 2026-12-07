@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "zerobyte-e2e-proxied",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zi0mu6",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "tinyauth"
+  ],
+  "env": {
+    "BASE_URL": "https://zerobyte.example.com:5558",
+    "DISABLE_RATE_LIMITING": "true",
+    "SSL_CERT_FILE": "/tinyauth-ca/caddy/pki/authorities/local/root.crt",
+    "TRUST_PROXY": "true",
+    "TRUSTED_ORIGINS": "https://tinyauth.example.com:5557"
+  },
+  "secrets": {
+    "required": [
+      "APP_SECRET",
+      "NODE_EXTRA_CA_CERTS"
+    ]
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "../../../playwright/tinyauth/caddy-data",
+      "target": "/tinyauth-ca",
+      "readOnly": true
+    }
+  ]
+}

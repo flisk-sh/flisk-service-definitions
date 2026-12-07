@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ch-server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-frmaon",
+  "port": 4001,
+  "image": "clickhouse/clickhouse-server:26.10.3.7-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT": "1"
+  },
+  "restart": "on-failure",
+  "volumes": [
+    {
+      "source": "../../../docker/clickhouse/local/config.xml",
+      "target": "/etc/clickhouse-server/config.xml"
+    },
+    {
+      "source": "../../../docker/clickhouse/local/users.xml",
+      "target": "/etc/clickhouse-server/users.xml"
+    },
+    {
+      "source": "../../../.volumes/ch_data",
+      "target": "/var/lib/clickhouse"
+    },
+    {
+      "source": "../../../.volumes/ch_logs",
+      "target": "/var/log/clickhouse-server"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4007,
+  "healthCheckPath": "/",
+  "image": "nginx:latest",
+  "dependsOn": [
+    "api"
+  ],
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../nginx_config.conf",
+      "target": "/etc/nginx/conf.d/default.conf"
+    }
+  ]
+}

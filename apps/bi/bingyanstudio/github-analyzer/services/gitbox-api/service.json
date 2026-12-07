@@ -1,0 +1,18 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "gitbox-api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-utmuky",
+  "port": 4000,
+  "buildContext": "../../../api",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "gitbox-redis"
+  ],
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ]
+}

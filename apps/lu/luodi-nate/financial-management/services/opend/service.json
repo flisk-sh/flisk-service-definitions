@@ -1,0 +1,34 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "opend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-noje3l",
+  "port": 4003,
+  "image": "${FUTU_OPEND_IMAGE:-ghcr.io/luodi-nate/financial-management-futu-opend:latest}",
+  "exposeViaProxy": false,
+  "env": {
+    "FUTU_ALLOW_UNVERIFIED": "${FUTU_ALLOW_UNVERIFIED:-0}",
+    "FUTU_API_RSA": "${FUTU_API_RSA:-1}",
+    "TZ": "${TZ:-Asia/Shanghai}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "stopGracePeriod": "15s"
+  },
+  "profiles": [
+    "futu"
+  ],
+  "volumes": [
+    {
+      "source": "futu-opend-home",
+      "target": "/home/futu",
+      "name": "flisk-crawl-noje3l_futu-opend-home"
+    },
+    {
+      "source": "futu-ctl",
+      "target": "/ctl",
+      "name": "flisk-crawl-noje3l_futu-ctl"
+    }
+  ]
+}

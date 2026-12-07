@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "init",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4002,
+  "image": "busybox:latest",
+  "exposeViaProxy": false,
+  "restart": "no",
+  "container": {
+    "command": [
+      "chown",
+      "-R",
+      "1000:1000",
+      "/prind/config"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/prind"
+    }
+  ]
+}

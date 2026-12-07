@@ -1,0 +1,7 @@
+{
+  "name": "@kittendevv/invio",
+  "description": "Self-hosted invoicing without the bloat.",
+  "repository": "https://github.com/kittendevv/Invio",
+  "license": "Unlicense",
+  "sourceCommit": "e5d805753e736d38db18fd3861d3434313d7fb37"
+}

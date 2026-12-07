@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "node",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xhnfaw",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "dockerfiles/3.Dockerfile",
+  "dependsOn": [
+    "db-svc"
+  ]
+}

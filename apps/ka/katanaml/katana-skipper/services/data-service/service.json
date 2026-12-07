@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "data-service",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4002,
+  "buildContext": "../../dataservice",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "rabbitmq"
+  ],
+  "env": {
+    "LOGGER_RECEIVER_URL": "http://logger:5001/api/v1/skipper/logger/log_receiver",
+    "QUEUE_NAME": "skipper_data",
+    "RABBITMQ_HOST": "rabbitmq",
+    "RABBITMQ_PORT": "5672",
+    "RABBITMQ_USER": "skipper",
+    "SERVICE_NAME": "data",
+    "STATS_FILE": "/usr/src/dataservice/models/train_stats.csv"
+  },
+  "secrets": {
+    "required": [
+      "RABBITMQ_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "volumes": [
+    {
+      "source": "../../models",
+      "target": "/usr/src/dataservice/models"
+    }
+  ]
+}

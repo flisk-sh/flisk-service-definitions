@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-safpkw",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../frontend",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "backend"
+  ],
+  "env": {
+    "BACKEND_URL": "http://backend:8000",
+    "EIDOLON_STAND_ASSETS_URL": "${EIDOLON_STAND_ASSETS_URL:-}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4007,
+  "image": "redis:7-alpine",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "container": {
+    "command": [
+      "/bin/sh",
+      "-c",
+      "if [ -n \"$REDIS_PASS\" ]; then redis-server --requirepass \"$REDIS_PASS\"; else redis-server; fi"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "redis-data",
+      "target": "/bitnami/redis/data",
+      "name": "flisk-crawl-dnwqtf_redis-data"
+    }
+  ]
+}

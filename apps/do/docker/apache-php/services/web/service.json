@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "apache-php",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../app",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../app",
+      "target": "/var/www/html/"
+    }
+  ]
+}

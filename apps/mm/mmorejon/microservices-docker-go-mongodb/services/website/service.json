@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "website",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qtqtb4",
+  "port": 4004,
+  "image": "ghcr.io/mmorejon/cinema-website:v2.2.2",
+  "exposeViaProxy": false,
+  "container": {
+    "command": [
+      "-usersAPI",
+      "http://users:4000/api/users/",
+      "-moviesAPI",
+      "http://movies:4000/api/movies/",
+      "-showtimesAPI",
+      "http://showtimes:4000/api/showtimes/",
+      "-bookingsAPI",
+      "http://bookings:4000/api/bookings/"
+    ]
+  }
+}

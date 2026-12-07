@@ -1,0 +1,18 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "rss-bridge",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jpsd9u",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../docker/rss-bridge",
+  "dockerfile": "Dockerfile",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8080"
+    }
+  ]
+}

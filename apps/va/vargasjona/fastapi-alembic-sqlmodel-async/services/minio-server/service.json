@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "minio-server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bdpmvj",
+  "port": 4001,
+  "image": "minio/minio:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "MINIO_BROWSER_REDIRECT_URL": "http://stash.localhost",
+    "MINIO_ROOT_PASSWORD": "${MINIO_ROOT_PASSWORD}",
+    "MINIO_ROOT_USER": "${MINIO_ROOT_USER}"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "server",
+      "/data",
+      "--console-address",
+      ":9090"
+    ],
+    "networkAliases": [
+      "minio_server"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../minio/data",
+      "target": "/data"
+    }
+  ]
+}

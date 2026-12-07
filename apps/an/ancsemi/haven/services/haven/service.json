@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "haven",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-pm15kg",
+  "port": 4000,
+  "image": "ghcr.io/ancsemi/haven:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "HOST": "0.0.0.0",
+    "PORT": "${PORT:-3000}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${PORT:-3000}"
+    },
+    {
+      "port": 3001,
+      "publish": "${REDIRECT_PORT:-3001}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "haven_data",
+      "target": "/data",
+      "name": "flisk-crawl-pm15kg_haven_data"
+    }
+  ]
+}

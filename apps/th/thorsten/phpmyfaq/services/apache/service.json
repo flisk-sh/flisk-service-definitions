@@ -1,0 +1,58 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "apache",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": ".docker/apache/Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "elasticsearch",
+    "mariadb",
+    "opensearch",
+    "pnpm",
+    "postgres",
+    "redis"
+  ],
+  "env": {
+    "ELASTICSEARCH_BASE_URI": "http://elasticsearch:9200",
+    "OPENSEARCH_BASE_URI": "http://opensearch:9201",
+    "PHP_ERROR_REPORTING": "E_ALL",
+    "PHP_LOG_ERRORS": "On",
+    "PMF_DB_HOST": "db",
+    "PMF_DB_NAME": "phpmyfaq",
+    "PMF_DB_USER": "phpmyfaq",
+    "PMF_DISABLE_HTACCESS": "",
+    "PMF_ENABLE_UPLOADS": "On",
+    "PMF_MEMORY_LIMIT": "2048M",
+    "PMF_TIMEZONE": "Europe/Berlin",
+    "SEARCH_WAIT_TIMEOUT": "30"
+  },
+  "secrets": {
+    "required": [
+      "PMF_DB_PASS"
+    ]
+  },
+  "restart": "always",
+  "profiles": [
+    "apache"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8080"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../phpmyfaq",
+      "target": "/var/www/html"
+    }
+  ]
+}

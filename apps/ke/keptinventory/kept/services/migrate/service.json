@@ -1,0 +1,84 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "migrate",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1qfap2",
+  "port": 4003,
+  "healthCheck": false,
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "bootstrap",
+    "db-svc"
+  ],
+  "env": {
+    "KEPT_ALLOW_DOWNGRADE": "${KEPT_ALLOW_DOWNGRADE:-}",
+    "KEPT_AUTH_SECRET": "${KEPT_AUTH_SECRET:-}",
+    "KEPT_BACKUP_DIR": "${KEPT_BACKUP_DIR:-}",
+    "KEPT_BACKUP_KEEP_DAILY": "${KEPT_BACKUP_KEEP_DAILY:-}",
+    "KEPT_BACKUP_KEEP_MONTHLY": "${KEPT_BACKUP_KEEP_MONTHLY:-}",
+    "KEPT_BACKUP_KEEP_WEEKLY": "${KEPT_BACKUP_KEEP_WEEKLY:-}",
+    "KEPT_BACKUP_PASSWORD": "${KEPT_BACKUP_PASSWORD:-}",
+    "KEPT_BACKUP_S3_ACCESS_KEY_ID": "${KEPT_BACKUP_S3_ACCESS_KEY_ID:-}",
+    "KEPT_BACKUP_S3_BUCKET": "${KEPT_BACKUP_S3_BUCKET:-}",
+    "KEPT_BACKUP_S3_ENDPOINT": "${KEPT_BACKUP_S3_ENDPOINT:-}",
+    "KEPT_BACKUP_S3_FORCE_PATH_STYLE": "${KEPT_BACKUP_S3_FORCE_PATH_STYLE:-}",
+    "KEPT_BACKUP_S3_PREFIX": "${KEPT_BACKUP_S3_PREFIX:-}",
+    "KEPT_BACKUP_S3_REGION": "${KEPT_BACKUP_S3_REGION:-}",
+    "KEPT_BACKUP_S3_SECRET_ACCESS_KEY": "${KEPT_BACKUP_S3_SECRET_ACCESS_KEY:-}",
+    "KEPT_BACKUP_SFTP": "${KEPT_BACKUP_SFTP:-}",
+    "KEPT_BACKUP_SFTP_KEY_FILE": "${KEPT_BACKUP_SFTP_KEY_FILE:-}",
+    "KEPT_BACKUP_SFTP_KNOWN_HOSTS": "${KEPT_BACKUP_SFTP_KNOWN_HOSTS:-}",
+    "KEPT_BACKUP_TIME": "${KEPT_BACKUP_TIME:-}",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
+    "KEPT_PUBLIC_URL": "${KEPT_PUBLIC_URL:-}",
+    "KEPT_SECRET_KEY": "${KEPT_SECRET_KEY:-}",
+    "KEPT_SMTP_FROM": "${KEPT_SMTP_FROM:-}",
+    "KEPT_SMTP_URL": "${KEPT_SMTP_URL:-}",
+    "KEPT_UPGRADE_SNAPSHOT": "${KEPT_UPGRADE_SNAPSHOT:-}"
+  },
+  "secrets": {
+    "required": [
+      "KEPT_OWNER_DATABASE_URL"
+    ]
+  },
+  "restart": "no",
+  "container": {
+    "entrypoint": [
+      "kept"
+    ],
+    "command": [
+      "migrate"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "kept-data",
+      "target": "/data",
+      "name": "kept_kept-data"
+    },
+    {
+      "source": "kept-config",
+      "target": "/config",
+      "readOnly": true,
+      "name": "kept_kept-config"
+    },
+    {
+      "source": "kept-owner",
+      "target": "/owner",
+      "readOnly": true,
+      "name": "kept_kept-owner"
+    }
+  ]
+}

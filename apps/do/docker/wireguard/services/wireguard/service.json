@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "wireguard",
+  "appType": "bring-your-own",
+  "stack": "wireguard",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "linuxserver/wireguard",
+  "env": {
+    "ALLOWEDIPS": "0.0.0.0/0",
+    "INTERNAL_SUBNET": "10.13.13.0",
+    "PEERDNS": "auto",
+    "PEERS": "1",
+    "PGID": "1000",
+    "PUID": "1000",
+    "SERVERPORT": "51820",
+    "SERVERURL": "${VPN_SERVER_URL}",
+    "TZ": "${TIMEZONE}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "NET_ADMIN",
+      "SYS_MODULE"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 51820,
+      "publish": "51820",
+      "protocol": "udp"
+    }
+  ]
+}

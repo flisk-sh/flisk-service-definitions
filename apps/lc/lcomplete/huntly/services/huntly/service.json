@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "huntly",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-g8ofef",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "lcomplete/huntly",
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8088"
+    }
+  ]
+}

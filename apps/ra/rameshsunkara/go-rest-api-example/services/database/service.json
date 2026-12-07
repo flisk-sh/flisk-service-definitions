@@ -1,0 +1,51 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "database",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-eozvlb",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "mongosh",
+      "--eval",
+      "db.adminCommand('ping')"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 30
+  },
+  "image": "mongodb/mongodb-community-server",
+  "exposeViaProxy": false,
+  "env": {
+    "MONGO_INITDB_DATABASE": "ecommerce",
+    "MONGO_INITDB_ROOT_USERNAME": "admin"
+  },
+  "secrets": {
+    "required": [
+      "MONGO_INITDB_ROOT_PASSWORD"
+    ]
+  },
+  "envFile": [
+    "../../../.flisk/.env.import"
+  ],
+  "extraPorts": [
+    {
+      "port": 27017,
+      "publish": "27022"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "data_store",
+      "target": "/data/db",
+      "name": "orders_data_store"
+    },
+    {
+      "source": "../../../localDevelopment/init-mongo.js",
+      "target": "/docker-entrypoint-initdb.d/init-mongo.js",
+      "readOnly": true
+    }
+  ]
+}

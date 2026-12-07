@@ -1,0 +1,7 @@
+{
+  "name": "@hypebeast/micro-auth",
+  "description": "A microservice that makes adding authentication with Google and Github to your application easy.",
+  "repository": "https://github.com/hypebeast/micro-auth",
+  "license": "MIT",
+  "sourceCommit": "bf4f729ab26a0df133f727d18d6a48f169ea6548"
+}

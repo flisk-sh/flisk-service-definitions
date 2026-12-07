@@ -1,0 +1,7 @@
+{
+  "name": "@jeffvli/feishin",
+  "description": "A modern self-hosted music player.",
+  "repository": "https://github.com/jeffvli/feishin",
+  "license": "GPL-3.0",
+  "sourceCommit": "1ebd61b3f72944feacb3b45892d4c66d874bc87a"
+}

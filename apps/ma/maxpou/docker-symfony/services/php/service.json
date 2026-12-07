@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "php",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-glar36",
+  "port": 4000,
+  "buildContext": "../../../php7-fpm",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "TIMEZONE": "${TIMEZONE}"
+  },
+  "volumes": [
+    {
+      "source": "../../../logs/symfony",
+      "target": "/var/www/symfony/app/logs"
+    }
+  ]
+}

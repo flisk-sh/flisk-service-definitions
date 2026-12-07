@@ -1,0 +1,7 @@
+{
+  "name": "@docker/nginx-flask-mongo",
+  "description": "Docker sample: nginx-flask-mongo. 3-service example from docker/awesome-compose.",
+  "repository": "https://github.com/docker/awesome-compose/tree/master/nginx-flask-mongo",
+  "license": "CC0-1.0",
+  "sourceCommit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959"
+}

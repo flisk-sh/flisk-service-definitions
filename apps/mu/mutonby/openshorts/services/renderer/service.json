@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "renderer",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mwokeg",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "render-service/Dockerfile",
+  "dependsOn": [
+    "backend"
+  ],
+  "env": {
+    "OUTPUT_DIR": "/output",
+    "PORT": "3100",
+    "REMOTION_BUNDLE_PATH": "/app/remotion"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3100,
+      "publish": "3100"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../output",
+      "target": "/output"
+    }
+  ]
+}

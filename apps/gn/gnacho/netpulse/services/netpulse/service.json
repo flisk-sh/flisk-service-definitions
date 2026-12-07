@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "netpulse",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1fmyvy",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "DATA_DIR": "/data",
+    "PORT": "3000",
+    "TZ": "${TZ:-UTC}"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${NETPULSE_PUBLISH_ADDR:-127.0.0.1}:${NETPULSE_PORT:-3000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "netpulse-data",
+      "target": "/data",
+      "name": "flisk-crawl-1fmyvy_netpulse-data"
+    }
+  ]
+}

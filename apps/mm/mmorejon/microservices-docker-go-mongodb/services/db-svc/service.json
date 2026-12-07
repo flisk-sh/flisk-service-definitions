@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qtqtb4",
+  "port": 4006,
+  "image": "mongo:4.2.23",
+  "exposeViaProxy": false,
+  "volumes": [
+    {
+      "source": "../../../backup",
+      "target": "/backup"
+    }
+  ]
+}

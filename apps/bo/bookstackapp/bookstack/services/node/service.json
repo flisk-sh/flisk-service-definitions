@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "node",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7z2fgn",
+  "port": 4000,
+  "image": "node:22-alpine",
+  "exposeViaProxy": false,
+  "container": {
+    "entrypoint": [
+      "/app/dev/docker/entrypoint.node.sh"
+    ],
+    "user": "node"
+  },
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    }
+  ]
+}

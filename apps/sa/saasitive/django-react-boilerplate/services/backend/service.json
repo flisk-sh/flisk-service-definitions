@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-rdkcko",
+  "port": 4002,
+  "buildContext": "../../..",
+  "dockerfile": "./docker/backend/Dockerfile",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "entrypoint": [
+      "/app/docker/backend/wsgi-entrypoint.sh"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "static_volume",
+      "target": "/app/backend/server/django_static",
+      "name": "flisk-crawl-rdkcko_static_volume"
+    }
+  ]
+}

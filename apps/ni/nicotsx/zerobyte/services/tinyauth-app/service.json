@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "tinyauth-app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zi0mu6",
+  "port": 4000,
+  "image": "ghcr.io/steveiliop56/tinyauth:v5",
+  "exposeViaProxy": false,
+  "secrets": {
+    "required": [
+      "TINYAUTH_APPURL",
+      "TINYAUTH_AUTH_USERSFILE",
+      "TINYAUTH_DATABASE_PATH",
+      "TINYAUTH_LOG_JSON",
+      "TINYAUTH_LOG_LEVEL",
+      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_CLIENTID",
+      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_CLIENTSECRET",
+      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_NAME",
+      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_TRUSTEDREDIRECTURIS",
+      "TINYAUTH_OIDC_PRIVATEKEYPATH",
+      "TINYAUTH_OIDC_PUBLICKEYPATH",
+      "TINYAUTH_SERVER_ADDRESS",
+      "TINYAUTH_SERVER_PORT"
+    ]
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "../../../playwright/tinyauth/users.txt",
+      "target": "/config/users.txt",
+      "readOnly": true
+    },
+    {
+      "source": "../../../playwright/tinyauth/app-data",
+      "target": "/data"
+    }
+  ]
+}

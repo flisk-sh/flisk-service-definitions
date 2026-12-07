@@ -1,0 +1,57 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "youtube-agent",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-rxyaca",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "ALLOW_UNAUTHENTICATED_NETWORK": "${ALLOW_UNAUTHENTICATED_NETWORK:-1}",
+    "API_KEY": "${API_KEY:-}",
+    "CHANNEL_NAME": "${CHANNEL_NAME:-Your Channel Name}",
+    "DEEPSEEK_API_KEY": "${DEEPSEEK_API_KEY:-}",
+    "DEMO_MODE": "${DEMO_MODE:-0}",
+    "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY:-}",
+    "ELEVENLABS_VOICE_ID": "${ELEVENLABS_VOICE_ID:-}",
+    "GEMINI_API_KEY": "${GEMINI_API_KEY:-}",
+    "HOST": "0.0.0.0",
+    "KOKORO_TTS_URL": "${KOKORO_TTS_URL:-}",
+    "OLLAMA_BASE_URL": "${OLLAMA_BASE_URL:-}",
+    "OLLAMA_MODEL": "${OLLAMA_MODEL:-}",
+    "OPENAI_API_KEY": "${OPENAI_API_KEY:-}",
+    "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY:-}",
+    "PEXELS_API_KEY": "${PEXELS_API_KEY:-}",
+    "PIXABAY_API_KEY": "${PIXABAY_API_KEY:-}",
+    "PORT": "3456",
+    "VIDEO_MOTION_EFFECT": "${VIDEO_MOTION_EFFECT:-kenburns}",
+    "VIDEO_PROVIDER": "${VIDEO_PROVIDER:-slideshow}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3456,
+      "publish": "${BIND_HOST:-127.0.0.1}:${PORT:-3456}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    },
+    {
+      "source": "../../../config",
+      "target": "/app/config"
+    },
+    {
+      "source": "../../../logs",
+      "target": "/app/logs"
+    },
+    {
+      "source": "../../../uploads",
+      "target": "/app/uploads"
+    }
+  ]
+}

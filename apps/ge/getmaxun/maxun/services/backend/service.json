@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ljiatf",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "getmaxun/maxun-backend:latest",
+  "dependsOn": [
+    "minio",
+    "postgres"
+  ],
+  "env": {
+    "BACKEND_URL": "${BACKEND_URL}",
+    "BROWSER_SERVICE_TOKEN": "${BROWSER_SERVICE_TOKEN:-}",
+    "CHROMIUM_FLAGS": "--disable-gpu --no-sandbox --headless=new",
+    "CI": "true",
+    "CONTAINER": "true",
+    "OLLAMA_BASE_URL": "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}",
+    "PLAYWRIGHT_BROWSERS_PATH": "/ms-playwright",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "0"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "securityOpt": [
+      "seccomp=unconfined"
+    ],
+    "shmSize": "2gb",
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "${BACKEND_PORT:-8080}"
+    }
+  ]
+}

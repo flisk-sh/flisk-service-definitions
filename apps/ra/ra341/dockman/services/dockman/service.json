@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "dockman",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-445oag",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "pkg/docker/Dockerfile",
+  "dependsOn": [
+    "pocket-id"
+  ],
+  "secrets": {
+    "required": [
+      "DOCKMAN_AUTH_ENABLE",
+      "DOCKMAN_AUTH_OIDC_CLIENT_ID",
+      "DOCKMAN_AUTH_OIDC_CLIENT_SECRET",
+      "DOCKMAN_AUTH_OIDC_ENABLE",
+      "DOCKMAN_AUTH_OIDC_ISSUER",
+      "DOCKMAN_AUTH_OIDC_REDIRECT_URL",
+      "DOCKMAN_COMPOSE_ROOT"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8866,
+      "publish": "8221"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../dockman/compose",
+      "target": "/home/ra341/Dev/Go/dockman/compose"
+    }
+  ]
+}

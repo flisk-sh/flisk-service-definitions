@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "composer",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4001,
+  "image": "composer:2.11.3",
+  "exposeViaProxy": false,
+  "restart": "no",
+  "container": {
+    "command": [
+      "composer",
+      "install",
+      "--verbose",
+      "--ignore-platform-reqs"
+    ]
+  },
+  "profiles": [
+    "build"
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    }
+  ]
+}

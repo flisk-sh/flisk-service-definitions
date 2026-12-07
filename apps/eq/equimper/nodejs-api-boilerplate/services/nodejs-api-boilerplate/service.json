@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nodejs-api-boilerplate",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dem4ig",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "MONGO_URL_DEV": "mongodb://mongo/nodejs-api-boilerplate-development"
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "awwesome",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-fpu7it",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "node",
+      "-e",
+      "fetch('http://localhost:3000/').then(r => process.exit(r.ok ? 0 : 1))"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "startPeriod": 120
+  },
+  "image": "mkitzmann/awwesome:main",
+  "exposeViaProxy": false,
+  "env": {
+    "PUBLIC_ANALYTICS_URL": "${PUBLIC_ANALYTICS_URL}",
+    "PUBLIC_ANALYTICS_WEBSITE_ID": "${PUBLIC_ANALYTICS_WEBSITE_ID}",
+    "TOKEN_GITHUB": "${TOKEN_GITHUB}"
+  },
+  "volumes": [
+    {
+      "source": "data",
+      "target": "/usr/src/app/data",
+      "name": "flisk-crawl-fpu7it_data"
+    }
+  ]
+}

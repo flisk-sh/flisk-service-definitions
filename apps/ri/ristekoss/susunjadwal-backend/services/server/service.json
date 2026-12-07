@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-3ewbzw",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "mongo",
+    "rmq"
+  ],
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8006,
+      "publish": "8006"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../.env",
+      "target": "/opt/app/.env",
+      "readOnly": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-pkonhb",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "listmonk/listmonk:latest",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "LISTMONK_ADMIN_PASSWORD": "${LISTMONK_ADMIN_PASSWORD:-}",
+    "LISTMONK_ADMIN_USER": "${LISTMONK_ADMIN_USER:-}",
+    "TZ": "Etc/UTC"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9000,
+      "publish": "9000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../uploads",
+      "target": "/listmonk/uploads"
+    }
+  ]
+}

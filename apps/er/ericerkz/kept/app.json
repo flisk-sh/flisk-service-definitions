@@ -1,0 +1,7 @@
+{
+  "name": "@ericerkz/kept",
+  "description": "Google Keep-style notes for iOS, Android, and self-hosting. Offline-first, with optional sync.",
+  "repository": "https://github.com/ericerkz/kept",
+  "license": "AGPL-3.0",
+  "sourceCommit": "1b83f0f00f9fb7c6ee548b48ba25cadfaa5f8c57"
+}

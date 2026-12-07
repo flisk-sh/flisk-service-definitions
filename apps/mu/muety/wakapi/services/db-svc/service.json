@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bb0uqu",
+  "port": 5432,
+  "image": "postgres:17",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "wakapi",
+    "POSTGRES_PASSWORD_FILE": "/run/secrets/db_password",
+    "POSTGRES_USER": "wakapi"
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "wakapi-db-data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-bb0uqu_wakapi-db-data"
+    }
+  ]
+}

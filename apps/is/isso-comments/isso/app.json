@@ -1,0 +1,7 @@
+{
+  "name": "@isso-comments/isso",
+  "description": "a Disqus alternative",
+  "repository": "https://github.com/isso-comments/isso",
+  "license": "MIT",
+  "sourceCommit": "5a93b7a98431752da40acb68cbe7f9d3efdae193"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "portainer",
+  "appType": "bring-your-own",
+  "stack": "portainer",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "portainer/portainer-ce:alpine",
+  "restart": "always",
+  "container": {
+    "command": [
+      "-H",
+      "unix:///var/run/docker.sock"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9000,
+      "publish": "9000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "portainer_data",
+      "target": "/data",
+      "name": "portainer_portainer_data"
+    }
+  ]
+}

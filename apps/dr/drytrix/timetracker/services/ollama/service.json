@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4003,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "ollama list >/dev/null 2>&1 || exit 1"
+    ],
+    "interval": 15,
+    "timeout": 5,
+    "retries": 10,
+    "startPeriod": 30
+  },
+  "image": "ollama/ollama:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "OLLAMA_HOST": "0.0.0.0:11434",
+    "OLLAMA_KEEP_ALIVE": "${OLLAMA_KEEP_ALIVE:-5m}"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "ai"
+  ],
+  "volumes": [
+    {
+      "source": "ollama_data",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-ilitcu_ollama_data"
+    }
+  ]
+}

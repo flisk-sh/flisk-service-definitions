@@ -1,0 +1,46 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "zerobyte-prod",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zi0mu6",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "buildArgs": {
+    "APP_VERSION": "0.20.0"
+  },
+  "env": {
+    "BASE_URL": "http://localhost:4096",
+    "LOG_LEVEL": "debug",
+    "PORT": "4096"
+  },
+  "secrets": {
+    "required": [
+      "APP_SECRET"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "SYS_ADMIN"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 4096,
+      "publish": "4096"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../tmp",
+      "target": "/test-data"
+    },
+    {
+      "source": "../../../data",
+      "target": "/var/lib/zerobyte"
+    }
+  ]
+}

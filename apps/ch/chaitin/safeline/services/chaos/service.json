@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "chaos",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-2xtuxz",
+  "port": 4000,
+  "image": "${IMAGE_PREFIX}/safeline-chaos${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG}",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "100m",
+      "max-file": "10"
+    }
+  },
+  "secrets": {
+    "required": [
+      "DB_ADDR"
+    ]
+  },
+  "restart": "always"
+}

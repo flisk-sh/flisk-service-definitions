@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-buezh2",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "DT_ENV": "prod"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "/donetick-core"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8085"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/usr/src/app/data"
+    }
+  ]
+}

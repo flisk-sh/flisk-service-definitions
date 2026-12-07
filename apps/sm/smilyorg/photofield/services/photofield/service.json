@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "photofield",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-olpowj",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "restart": "no",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../docs/assets",
+      "target": "/app/assets",
+      "readOnly": true
+    }
+  ]
+}

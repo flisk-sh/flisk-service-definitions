@@ -1,0 +1,7 @@
+{
+  "name": "@aeternalis-ingenium/fastapi-backend-template",
+  "description": "A backend project template with FastAPI, PostgreSQL with asynchronous SQLAlchemy 2.0, Alembic for asynchronous database migration, and Docker.",
+  "repository": "https://github.com/Aeternalis-Ingenium/FastAPI-Backend-Template",
+  "license": "GPL-3.0",
+  "sourceCommit": "d2e931b9639aa5fbca2a85c1711e47c8ee39b254"
+}

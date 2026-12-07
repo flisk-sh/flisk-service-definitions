@@ -1,0 +1,52 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "browser",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ljiatf",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:${BROWSER_HEALTH_PORT:-3002}/health"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 3,
+    "startPeriod": 10
+  },
+  "image": "getmaxun/maxun-browser:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "BROWSER_HEALTH_PORT": "${BROWSER_HEALTH_PORT:-3002}",
+    "BROWSER_SERVICE_TOKEN": "${BROWSER_SERVICE_TOKEN:-}",
+    "BROWSER_WS_HOST": "${BROWSER_WS_HOST:-browser}",
+    "BROWSER_WS_PORT": "${BROWSER_WS_PORT:-3001}",
+    "DEBUG": "pw:browser*",
+    "NODE_ENV": "production",
+    "PLAYWRIGHT_BROWSERS_PATH": "/ms-playwright"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "SYS_ADMIN"
+    ],
+    "securityOpt": [
+      "seccomp:unconfined"
+    ],
+    "shmSize": "2gb",
+    "cpus": "1.5",
+    "memory": "2G"
+  },
+  "extraPorts": [
+    {
+      "port": 3001,
+      "publish": "127.0.0.1:${BROWSER_WS_PORT:-3001}"
+    },
+    {
+      "port": 3002,
+      "publish": "127.0.0.1:${BROWSER_HEALTH_PORT:-3002}"
+    }
+  ]
+}

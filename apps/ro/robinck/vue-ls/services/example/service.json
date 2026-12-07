@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "example",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7vbl9k",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ]
+}

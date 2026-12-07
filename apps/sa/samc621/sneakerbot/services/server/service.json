@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-m4f2hq",
+  "port": 5900,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "NODE_ENV": "docker"
+  },
+  "envFile": [
+    "../../../.env.docker"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    },
+    {
+      "port": 5900,
+      "publish": "5900"
+    }
+  ]
+}

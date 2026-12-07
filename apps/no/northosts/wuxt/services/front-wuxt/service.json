@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "front-wuxt",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-igmn0y",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "node:11-slim",
+  "env": {
+    "HOST": "0.0.0.0",
+    "WUXT_PORT_BACKEND": "${WUXT_PORT_BACKEND:-3080}",
+    "WUXT_WP_CONTAINER": "${WUXT_WP_CONTAINER:-wp.wuxt}"
+  },
+  "container": {
+    "command": [
+      "bash",
+      "-c",
+      "yarn install && WUXT_PORT_BACKEND=${WUXT_PORT_BACKEND:-3080} yarn dev"
+    ],
+    "networkAliases": [
+      "front.wuxt"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${WUXT_PORT_FRONTEND-3000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../nuxt",
+      "target": "/var/www/app"
+    }
+  ]
+}

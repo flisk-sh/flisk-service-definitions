@@ -1,0 +1,7 @@
+{
+  "name": "@weebzone/telegram-stremio",
+  "description": "Self-hosted server that turns your Telegram channels into a multi-user Stremio & Nuvio addon: web panel, catalogs, tokens, subscriptions. Updates: t.me/TGMediaServer",
+  "repository": "https://github.com/weebzone/Telegram-Stremio",
+  "license": "GPL-3.0",
+  "sourceCommit": "43ec937ce791da9c2045d9b48e3a7f01e64a2af0"
+}

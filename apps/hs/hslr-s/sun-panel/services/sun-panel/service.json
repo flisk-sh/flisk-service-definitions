@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "sun-panel",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-n0jr52",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "hslr/sun-panel:latest",
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 3002,
+      "publish": "3002"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../conf",
+      "target": "/app/conf"
+    },
+    {
+      "source": "../../../uploads",
+      "target": "/app/uploads"
+    },
+    {
+      "source": "../../../database",
+      "target": "/app/database"
+    }
+  ]
+}

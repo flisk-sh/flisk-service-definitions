@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-clqv8b",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
+    ],
+    "interval": 5,
+    "timeout": 5,
+    "retries": 10
+  },
+  "image": "postgres:17-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "${POSTGRES_DB:-excaliself}",
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}",
+    "POSTGRES_USER": "${POSTGRES_USER:-excaliself}"
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "pgdata",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-clqv8b_pgdata"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "api",
+  "appType": "bring-your-own",
+  "stack": "fastapi",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "PORT": "8000"
+  },
+  "restart": "no",
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ]
+}

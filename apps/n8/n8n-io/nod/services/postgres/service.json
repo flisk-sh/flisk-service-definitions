@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qzohsr",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U nod"
+    ],
+    "interval": 2,
+    "timeout": 3,
+    "retries": 30
+  },
+  "image": "postgres:17-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "nod",
+    "POSTGRES_PASSWORD": "${NOD_POSTGRES_PASSWORD:?Run pnpm start from the repository root to set up and start Nod.}",
+    "POSTGRES_USER": "nod"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 5432,
+      "hostPort": 54329
+    }
+  ],
+  "volumes": [
+    {
+      "source": "postgres-data",
+      "target": "/var/lib/postgresql/data",
+      "name": "nod-local_postgres-data"
+    }
+  ]
+}

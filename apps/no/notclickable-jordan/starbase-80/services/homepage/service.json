@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "homepage",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qrf8as",
+  "port": 4173,
+  "healthCheckPath": "/",
+  "image": "jordanroher/starbase-80",
+  "extraPorts": [
+    {
+      "port": 4173,
+      "publish": "4173"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../config.json",
+      "target": "/app/src/config/config.json"
+    },
+    {
+      "source": "../../../icons",
+      "target": "/app/public/icons"
+    }
+  ]
+}

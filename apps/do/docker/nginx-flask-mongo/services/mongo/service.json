@@ -1,0 +1,10 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mongo",
+  "appType": "bring-your-own",
+  "stack": "nginx-flask-mongo",
+  "port": 4001,
+  "image": "mongo",
+  "exposeViaProxy": false
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@bibendi/dip",
+  "description": "The dip is a CLI dev–tool that provides native-like interaction with a Dockerized application.",
+  "repository": "https://github.com/bibendi/dip",
+  "license": "MIT",
+  "sourceCommit": "9e2cafbcb163fbc8ead4152868908e9241a20648"
+}

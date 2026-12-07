@@ -1,0 +1,7 @@
+{
+  "name": "@mediacms-io/mediacms",
+  "description": "MediaCMS is a modern, fully featured open source video and media CMS",
+  "repository": "https://github.com/mediacms-io/mediacms",
+  "license": "AGPL-3.0",
+  "sourceCommit": "b4c0f7fcaacda6952f3dcd09b2b1e6388c543865"
+}

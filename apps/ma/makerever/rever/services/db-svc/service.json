@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 5432,
+  "image": "postgres:16-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "PGDATA": "/var/lib/postgresql/data",
+    "POSTGRES_DB": "${DB_NAME}",
+    "POSTGRES_PASSWORD": "${DB_PASSWORD}",
+    "POSTGRES_USER": "${DB_USER}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "postgres",
+      "-c",
+      "max_connections=1000"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 5432,
+      "publish": "5432"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "pgdata",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-dec1ec_pgdata"
+    }
+  ]
+}

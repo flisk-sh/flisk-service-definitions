@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mainsail",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4006,
+  "image": "ghcr.io/mainsail-crew/mainsail:edge",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "mainsail"
+  ]
+}

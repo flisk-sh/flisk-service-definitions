@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "analytics",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-4zju42",
+  "port": 4000,
+  "buildContext": "../../../analytics",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "HASTIC_SERVER_URL": "ws://server:8002",
+    "HS_AN_LOGGING_LEVEL": "${HS_AN_LOGGING_LEVEL}"
+  },
+  "restart": "always"
+}

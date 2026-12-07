@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "feishin",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-8wziq3",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/jeffvli/feishin:latest",
+  "env": {
+    "ANALYTICS_DISABLED": "true",
+    "SERVER_LOCK": "false",
+    "SERVER_NAME": "jellyfin",
+    "SERVER_TYPE": "jellyfin",
+    "SERVER_URL": "http://localhost:8096"
+  },
+  "secrets": {
+    "required": [
+      "LEGACY_AUTHENTICATION"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 9180,
+      "publish": "9180"
+    }
+  ]
+}

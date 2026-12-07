@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "plex",
+  "appType": "bring-your-own",
+  "stack": "plex",
+  "port": 4000,
+  "image": "linuxserver/plex",
+  "exposeViaProxy": false,
+  "env": {
+    "VERSION": "docker"
+  },
+  "restart": "always"
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "excaliself",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-clqv8b",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/maciekzygmunt/excaliself:${EXCALISELF_VERSION:-latest}",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "BASE_URL": "${BASE_URL:-http://localhost:3000}",
+    "BETTER_AUTH_SECRET": "${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env}",
+    "DATABASE_URL": "postgresql://${POSTGRES_USER:-excaliself}:${POSTGRES_PASSWORD}@db-svc:5432/${POSTGRES_DB:-excaliself}",
+    "GOOGLE_CLIENT_ID": "${GOOGLE_CLIENT_ID:-}",
+    "GOOGLE_CLIENT_SECRET": "${GOOGLE_CLIENT_SECRET:-}",
+    "IMAGE_UPLOADS_PER_MINUTE": "${IMAGE_UPLOADS_PER_MINUTE:-}",
+    "MICROSOFT_CLIENT_ID": "${MICROSOFT_CLIENT_ID:-}",
+    "MICROSOFT_CLIENT_SECRET": "${MICROSOFT_CLIENT_SECRET:-}",
+    "MICROSOFT_TENANT_ID": "${MICROSOFT_TENANT_ID:-}",
+    "OIDC_CLIENT_ID": "${OIDC_CLIENT_ID:-}",
+    "OIDC_CLIENT_SECRET": "${OIDC_CLIENT_SECRET:-}",
+    "OIDC_ISSUER": "${OIDC_ISSUER:-}",
+    "OIDC_NAME": "${OIDC_NAME:-}",
+    "SSO_ALLOWED_DOMAINS": "${SSO_ALLOWED_DOMAINS:-}",
+    "TRUSTED_ORIGINS": "${TRUSTED_ORIGINS:-}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${EXCALISELF_PORT:-3000}"
+    }
+  ]
+}

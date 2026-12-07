@@ -1,0 +1,123 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wizj7b",
+  "port": 5000,
+  "healthCheckPath": "/api/health",
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:5000/api/health"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "buildContext": "../../../backend_api_python",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "migration"
+  ],
+  "buildArgs": {
+    "BASE_IMAGE": "${PYTHON_BASE_IMAGE:-docker.1ms.run/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016}",
+    "BUILD_REGION": "${BUILD_REGION:-global}",
+    "APP_VERSION": "${APP_VERSION:-}",
+    "GIT_TAG": "${GIT_TAG:-${IMAGE_TAG:-}}"
+  },
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "${CONTAINER_LOG_MAX_SIZE:-20m}",
+      "max-file": "${CONTAINER_LOG_MAX_FILES:-5}"
+    }
+  },
+  "env": {
+    "BACKTEST_KLINE_CACHE_MAX_BYTES": "${BACKTEST_KLINE_CACHE_MAX_BYTES:-134217728}",
+    "CACHE_ENABLED": "true",
+    "CELERY_BROKER_DB": "0",
+    "CELERY_BROKER_URL": "${CELERY_BROKER_URL:-}",
+    "CELERY_REDIS_HOST": "redis-jobs",
+    "CELERY_REDIS_PASSWORD": "${CELERY_REDIS_PASSWORD:-}",
+    "CELERY_REDIS_PORT": "6379",
+    "CELERY_RESULT_BACKEND": "${CELERY_RESULT_BACKEND:-}",
+    "CELERY_RESULT_DB": "1",
+    "CELERY_TASKS_ENABLED": "true",
+    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required; run the QuantDinger installer or scripts/bootstrap_env.py before docker compose}@postgres:5432/${POSTGRES_DB:-quantdinger}",
+    "DB_APPLICATION_NAME": "quantdinger-api",
+    "DB_IDLE_IN_TRANSACTION_TIMEOUT_MS": "${DB_IDLE_IN_TRANSACTION_TIMEOUT_MS:-60000}",
+    "DB_LOCK_TIMEOUT_MS": "${DB_LOCK_TIMEOUT_MS:-10000}",
+    "DB_POOL_ACQUIRE_TIMEOUT": "${DB_POOL_ACQUIRE_TIMEOUT:-10}",
+    "DB_POOL_HEALTH_CHECK": "${DB_POOL_HEALTH_CHECK:-true}",
+    "DB_POOL_MAX": "${DB_POOL_MAX:-12}",
+    "DB_POOL_MIN": "${DB_POOL_MIN:-2}",
+    "DB_TYPE": "postgresql",
+    "FRONTEND_URL": "${FRONTEND_URL:-http://localhost:8888,http://localhost:8889,http://localhost:8000}",
+    "GIT_TAG": "${GIT_TAG:-${IMAGE_TAG:-}}",
+    "GUNICORN_MAX_REQUESTS": "${GUNICORN_MAX_REQUESTS:-800}",
+    "GUNICORN_MAX_REQUESTS_JITTER": "${GUNICORN_MAX_REQUESTS_JITTER:-100}",
+    "GUNICORN_THREADS": "${GUNICORN_THREADS:-4}",
+    "GUNICORN_WORKERS": "${GUNICORN_WORKERS:-2}",
+    "INDICATOR_PREVIEW_DIR": "${INDICATOR_PREVIEW_DIR:-/app/data/indicator_previews}",
+    "LIVE_TRADING_WS_ORDER_CONNECT_TIMEOUT_SEC": "${LIVE_TRADING_WS_ORDER_CONNECT_TIMEOUT_SEC:-2.5}",
+    "LIVE_TRADING_WS_ORDER_ENTRY": "${LIVE_TRADING_WS_ORDER_ENTRY:-true}",
+    "LIVE_TRADING_WS_ORDER_IDLE_RECONNECT_SEC": "${LIVE_TRADING_WS_ORDER_IDLE_RECONNECT_SEC:-20}",
+    "LIVE_TRADING_WS_ORDER_MAX_CONNECTIONS": "${LIVE_TRADING_WS_ORDER_MAX_CONNECTIONS:-64}",
+    "LIVE_TRADING_WS_ORDER_RESPONSE_TIMEOUT_SEC": "${LIVE_TRADING_WS_ORDER_RESPONSE_TIMEOUT_SEC:-4}",
+    "LOG_FORMAT": "${LOG_FORMAT:-json}",
+    "MARKET_CATALOG_AUTO_SYNC": "${MARKET_CATALOG_AUTO_SYNC:-true}",
+    "MARKET_EXECUTOR_WORKERS": "${MARKET_EXECUTOR_WORKERS:-6}",
+    "PORTFOLIO_EXECUTOR_WORKERS": "${PORTFOLIO_EXECUTOR_WORKERS:-3}",
+    "PORTFOLIO_MONITOR_DUE_BATCH_LIMIT": "${PORTFOLIO_MONITOR_DUE_BATCH_LIMIT:-5}",
+    "PROMETHEUS_MULTIPROC_DIR": "/tmp/quantdinger-prometheus",
+    "PYTHON_API_HOST": "0.0.0.0",
+    "PYTHON_API_PORT": "5000",
+    "QD_PROCESS_ROLE": "api",
+    "REDIS_CACHE_NAMESPACE": "${REDIS_CACHE_NAMESPACE:-quantdinger:cache:v1}",
+    "REDIS_HOST": "redis",
+    "REDIS_PASSWORD": "${REDIS_PASSWORD:-}",
+    "REDIS_PORT": "6379",
+    "RESOURCE_FD_COOLDOWN_SEC": "${RESOURCE_FD_COOLDOWN_SEC:-180}",
+    "SKIP_AUTO_MIGRATE": "true",
+    "STRATEGY_COMMANDS_ENABLED": "true",
+    "STRATEGY_SHARED_FRAME_CACHE_MAX_BYTES": "${STRATEGY_SHARED_FRAME_CACHE_MAX_BYTES:-268435456}",
+    "TZ": "${TZ:-Asia/Shanghai}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "init": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "ulimits": {
+      "nofile": {
+        "soft": 65535,
+        "hard": 65535
+      }
+    }
+  },
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "${BACKEND_PORT:-127.0.0.1:5000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "backend_logs",
+      "target": "/app/logs",
+      "name": "flisk-crawl-wizj7b_backend_logs"
+    },
+    {
+      "source": "backend_data",
+      "target": "/app/data",
+      "name": "flisk-crawl-wizj7b_backend_data"
+    },
+    {
+      "source": "../../../.env",
+      "target": "/app/.env"
+    }
+  ]
+}

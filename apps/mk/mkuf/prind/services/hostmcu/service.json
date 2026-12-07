@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "hostmcu",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4001,
+  "image": "mkuf/klipper:latest-hostmcu",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "hostmcu"
+  ],
+  "volumes": [
+    {
+      "source": "run",
+      "target": "/opt/printer_data/run",
+      "name": "flisk-crawl-stu9mw_run"
+    }
+  ]
+}

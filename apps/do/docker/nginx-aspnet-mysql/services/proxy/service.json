@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "proxy",
+  "appType": "bring-your-own",
+  "stack": "nginx-aspnet-mysql",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../../proxy",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "backend"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ]
+}

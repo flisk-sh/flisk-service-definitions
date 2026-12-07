@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ownphotos-db",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-fs8ny4",
+  "port": 5432,
+  "image": "postgres",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "ownphotos"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "ownphotos-data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-fs8ny4_ownphotos-data"
+    }
+  ]
+}

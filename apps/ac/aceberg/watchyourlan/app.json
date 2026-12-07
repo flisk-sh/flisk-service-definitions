@@ -1,0 +1,7 @@
+{
+  "name": "@aceberg/watchyourlan",
+  "description": "Lightweight network IP scanner written in Go. With notifications, history, export to Grafana",
+  "repository": "https://github.com/aceberg/WatchYourLAN",
+  "license": "MIT",
+  "sourceCommit": "ca9f644bccba41cdb3db952b828137fa53c2f640"
+}

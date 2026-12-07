@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ytzero",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5bx7nw",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/pelski/ytzero:latest",
+  "env": {
+    "DB_PATH": "/data/db/ytzero.db",
+    "FULL_SYNC_INTERVAL_MINUTES": "15",
+    "IDLE_TIMEOUT_SECONDS": "120",
+    "IMG_CACHE_DIR": "/data/imgcache",
+    "REFRESH_INTERVAL_MINUTES": "5",
+    "VIDEO_MAINTENANCE_MAX_AGE_DAYS": "90"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3001,
+      "publish": "3001"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/data"
+    }
+  ]
+}

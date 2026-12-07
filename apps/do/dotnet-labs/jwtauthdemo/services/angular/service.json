@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "angular",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-gutpjd",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../angular",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "api"
+  ],
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8080"
+    }
+  ]
+}

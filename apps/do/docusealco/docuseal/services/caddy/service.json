@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "caddy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-glieo8",
+  "port": 4000,
+  "image": "caddy:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "HOST": "${HOST}"
+  },
+  "container": {
+    "command": [
+      "caddy",
+      "reverse-proxy",
+      "--from",
+      "$HOST",
+      "--to",
+      "app:3000"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    },
+    {
+      "port": 443,
+      "publish": "443",
+      "protocol": "udp"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../caddy",
+      "target": "/data/caddy"
+    }
+  ]
+}

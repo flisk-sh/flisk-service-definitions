@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "aspnet-mssql",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../app/aspnetapp",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "80"
+    }
+  ]
+}

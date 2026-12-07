@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7z2vj3",
+  "port": 4000,
+  "image": "ruby:${RUBY_IMAGE:-3.4}",
+  "exposeViaProxy": false,
+  "env": {
+    "BUNDLE_PATH": "/bundle",
+    "GEM_HOME": "/bundle",
+    "HISTFILE": "/app/tmp/.bash_history"
+  },
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    },
+    {
+      "source": "bundle",
+      "target": "/bundle",
+      "name": "flisk-crawl-7z2vj3_bundle"
+    }
+  ]
+}

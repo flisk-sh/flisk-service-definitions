@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-riqomu",
+  "port": 4001,
+  "healthCheck": {
+    "command": [
+      "node",
+      "-e",
+      "require('http').get('http://127.0.0.1:8000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "buildContext": "../../..",
+  "dockerfile": "backend/Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "AUTH_MODE": "${AUTH_MODE:-local}",
+    "CSRF_SECRET": "${CSRF_SECRET}",
+    "DATABASE_PROVIDER": "sqlite",
+    "DATABASE_URL": "file:/app/prisma/dev.db",
+    "FILE_UPLOAD_MAX_MB": "${FILE_UPLOAD_MAX_MB:-100}",
+    "JWT_SECRET": "${JWT_SECRET}",
+    "NODE_ENV": "production",
+    "PORT": "8000",
+    "TRUST_PROXY": "false"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "init": true
+  },
+  "volumes": [
+    {
+      "source": "backend-data",
+      "target": "/app/prisma",
+      "name": "flisk-crawl-riqomu_backend-data"
+    }
+  ]
+}

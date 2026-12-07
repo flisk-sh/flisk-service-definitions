@@ -1,0 +1,7 @@
+{
+  "name": "@rasadov/ecommerceapi",
+  "description": "Modular e-commerce backend with a GraphQL gateway and gRPC microservices for accounts, products, orders, payments, and recommendations.",
+  "repository": "https://github.com/rasadov/EcommerceAPI",
+  "license": "Apache-2.0",
+  "sourceCommit": "562e96a61347563c3a490aa5082bb6c94e4ffa77"
+}

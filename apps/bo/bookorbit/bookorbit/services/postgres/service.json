@@ -1,0 +1,34 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qx8dju",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 10,
+    "startPeriod": 20
+  },
+  "image": "pgvector/pgvector:pg18",
+  "exposeViaProxy": false,
+  "env": {
+    "PGDATA": "/var/lib/postgresql/data/pgdata",
+    "POSTGRES_DB": "${POSTGRES_DB?required}",
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD?required}",
+    "POSTGRES_USER": "${POSTGRES_USER?required}"
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "../../../data/postgres",
+      "target": "/var/lib/postgresql/data"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mysql",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ambrqg",
+  "port": 4002,
+  "image": "mysql:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "trashemail"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "restart": "always"
+}

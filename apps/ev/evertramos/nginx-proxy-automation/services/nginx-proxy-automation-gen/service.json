@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx-proxy-automation-gen",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zwyncq",
+  "port": 4000,
+  "image": "nginxproxy/docker-gen:${DOCKER_GEN_IMAGE_VERSION:-0.7.7}",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "container": {
+    "command": [
+      "-notify-sighup",
+      "${NGINX_WEB_SEVICE_NAME:-nginx-proxy-automation-web}",
+      "-watch",
+      "-wait",
+      "5s:30s",
+      "/etc/docker-gen/templates/nginx.tmpl",
+      "/etc/nginx/conf.d/default.conf"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../nginx.tmpl",
+      "target": "/etc/docker-gen/templates/nginx.tmpl",
+      "readOnly": true
+    }
+  ]
+}

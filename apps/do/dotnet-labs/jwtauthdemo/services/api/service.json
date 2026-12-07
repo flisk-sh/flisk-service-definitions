@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-gutpjd",
+  "port": 5001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../webapi",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "ASPNETCORE_ENVIRONMENT": "Development",
+    "ASPNETCORE_HTTPS_PORT": "5001",
+    "ASPNETCORE_URLS": "https://+:5001;http://+:5000"
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 5001,
+      "publish": "5001"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../webapi/https/aspnetapp.pfx",
+      "target": "/https/aspnetapp.pfx",
+      "readOnly": true
+    }
+  ]
+}

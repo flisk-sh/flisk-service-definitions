@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mysql",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jsyvoh",
+  "port": 4001,
+  "image": "mysql:8.0",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "phpepg",
+    "MYSQL_USER": "phpepg"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ]
+}

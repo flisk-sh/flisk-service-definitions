@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "booklogr-api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ipmlca",
+  "port": 5000,
+  "healthCheckPath": "/",
+  "image": "mozzo/booklogr:v1.12.0",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "5000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/instance"
+    }
+  ]
+}

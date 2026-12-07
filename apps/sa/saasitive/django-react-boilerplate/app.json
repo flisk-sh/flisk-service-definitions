@@ -1,0 +1,7 @@
+{
+  "name": "@saasitive/django-react-boilerplate",
+  "description": "DIY Django + React Boilerplate for starting your SaaS",
+  "repository": "https://github.com/saasitive/django-react-boilerplate",
+  "license": "MIT",
+  "sourceCommit": "f8d81b0ba6d72a2125a1e2aa985b636cf2c81c5c"
+}

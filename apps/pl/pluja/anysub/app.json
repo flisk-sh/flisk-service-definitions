@@ -1,0 +1,7 @@
+{
+  "name": "@pluja/anysub",
+  "description": "Turn audio and video into subtitles with an easy-to-use web UI. Everything runs on your own machine. Formerly Whishper.",
+  "repository": "https://github.com/pluja/anysub",
+  "license": "AGPL-3.0",
+  "sourceCommit": "db6ed6e480b293310ad82a98b7515b9b0a87d151"
+}

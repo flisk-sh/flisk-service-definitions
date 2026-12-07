@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "api-celery",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4000,
+  "buildContext": "../../../api",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "api"
+  ],
+  "env": {
+    "LOGGER_PRODUCER_URL": "http://logger:5001/api/v1/skipper/logger/log_producer",
+    "RABBITMQ_HOST": "rabbitmq",
+    "RABBITMQ_PORT": "5672",
+    "RABBITMQ_USER": "skipper",
+    "WORKFLOW_URL": "http://workflow:5000/api/v1/skipper/workflow/"
+  },
+  "secrets": {
+    "required": [
+      "RABBITMQ_BROKER",
+      "RABBITMQ_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "celery",
+      "-A",
+      "api.worker",
+      "worker",
+      "--loglevel=INFO"
+    ]
+  }
+}

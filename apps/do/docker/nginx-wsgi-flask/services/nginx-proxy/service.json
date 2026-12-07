@@ -1,0 +1,45 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx-proxy",
+  "appType": "bring-your-own",
+  "stack": "nginx-wsgi-flask",
+  "port": 4001,
+  "healthCheckPath": "/health-check",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "curl --silent --fail localhost:80/health-check || exit 1"
+    ],
+    "interval": 10,
+    "timeout": 10,
+    "retries": 3
+  },
+  "buildContext": "../../../nginx",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "flask-app"
+  ],
+  "env": {
+    "FLASK_SERVER_ADDR": "flask-app:8000"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "/app/start.sh"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../nginx/default.conf",
+      "target": "/tmp/default.conf"
+    }
+  ]
+}

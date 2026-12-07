@@ -1,0 +1,7 @@
+{
+  "name": "@oijkn/docker-raspberry-pi-monitoring",
+  "description": "A docker-compose stack solution for monitoring host and containers with Prometheus, Grafana, cAdvisor and NodeExporter.",
+  "repository": "https://github.com/oijkn/Docker-Raspberry-PI-Monitoring",
+  "license": "MIT",
+  "sourceCommit": "63e65968745f1222b44f562f7d578394c0e7f832"
+}

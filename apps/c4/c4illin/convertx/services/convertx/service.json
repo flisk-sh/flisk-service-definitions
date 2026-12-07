@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "convertx",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ycimno",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "ACCOUNT_REGISTRATION": "true",
+    "AUTO_DELETE_EVERY_N_HOURS": "1",
+    "HTTP_ALLOWED": "false",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Europe/Stockholm",
+    "UMASK": "002"
+  },
+  "secrets": {
+    "required": [
+      "ALLOW_UNAUTHENTICATED",
+      "JWT_SECRET"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    }
+  ]
+}

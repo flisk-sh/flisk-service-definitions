@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "celery-worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bdpmvj",
+  "port": 4003,
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "redis-server"
+  ],
+  "buildArgs": {
+    "INSTALL_DEV": "${INSTALL_DEV-false}"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "watchfiles",
+      "celery -A app.core.celery worker -l info"
+    ],
+    "networkAliases": [
+      "celery_worker"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../backend/app",
+      "target": "/code"
+    }
+  ]
+}

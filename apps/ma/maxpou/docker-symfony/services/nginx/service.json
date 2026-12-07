@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-glar36",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../../nginx",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../logs/nginx",
+      "target": "/var/log/nginx"
+    }
+  ]
+}

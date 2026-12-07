@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "streamlit",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-n50op8",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../streamlit",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "fastapi"
+  ],
+  "extraPorts": [
+    {
+      "port": 8501,
+      "publish": "8501"
+    }
+  ]
+}

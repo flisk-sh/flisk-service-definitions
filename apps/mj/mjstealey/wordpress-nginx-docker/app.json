@@ -1,0 +1,7 @@
+{
+  "name": "@mjstealey/wordpress-nginx-docker",
+  "description": "WordPress FPM / MySQL / Nginx - Orchestrated with Docker Compose",
+  "repository": "https://github.com/mjstealey/wordpress-nginx-docker",
+  "license": "MIT",
+  "sourceCommit": "1f648915a674bfd0197e754b59412889401c194c"
+}

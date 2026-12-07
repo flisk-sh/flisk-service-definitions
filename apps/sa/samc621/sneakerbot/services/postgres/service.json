@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-m4f2hq",
+  "port": 5432,
+  "image": "postgres:alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "sneakerbot",
+    "POSTGRES_USER": "sneakerbot"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 5432,
+      "publish": "5432"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "db-data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-m4f2hq_db-data"
+    }
+  ]
+}

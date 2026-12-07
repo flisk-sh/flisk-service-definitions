@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "php",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-f8oc4k",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "./resources/docker/dockerfiles/development.Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc",
+    "meilisearch"
+  ],
+  "volumes": [
+    {
+      "source": "../../../resources/docker/php/php-dev.ini",
+      "target": "/usr/local/etc/php/conf.d/php.ini",
+      "readOnly": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tebxnn",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U postgres -d retroboard"
+    ],
+    "interval": 5,
+    "timeout": 5,
+    "retries": 20
+  },
+  "image": "postgres:16",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "50m"
+    }
+  },
+  "env": {
+    "POSTGRES_DB": "retroboard",
+    "POSTGRES_USER": "postgres"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "database",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-tebxnn_database"
+    }
+  ]
+}

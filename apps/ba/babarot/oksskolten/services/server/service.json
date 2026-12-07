@@ -1,0 +1,77 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jpsd9u",
+  "port": 4001,
+  "healthCheckPath": "/api/health",
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:3000/api/health"
+    ],
+    "interval": 5,
+    "timeout": 3,
+    "retries": 10,
+    "startPeriod": 10
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "flaresolverr",
+    "meilisearch",
+    "rss-bridge"
+  ],
+  "buildArgs": {
+    "GIT_COMMIT": "${GIT_COMMIT:-unknown}",
+    "GIT_TAG": "${GIT_TAG:-unknown}",
+    "BUILD_DATE": "${BUILD_DATE:-unknown}"
+  },
+  "env": {
+    "CRON_SCHEDULE": "*/5 * * * *",
+    "DATABASE_URL": "file:/data/rss.db",
+    "FETCH_CONCURRENCY": "5",
+    "FLARESOLVERR_CONCURRENCY": "0",
+    "FLARESOLVERR_URL": "http://flaresolverr:8191",
+    "MEILI_URL": "http://meilisearch:7700",
+    "NODE_ENV": "development",
+    "OLLAMA_BASE_URL": "http://host.docker.internal:11434",
+    "PARSE_MAX_THREADS": "2",
+    "PORT": "3000",
+    "RSS_BRIDGE_URL": "http://rss-bridge:80",
+    "VLLM_BASE_URL": "http://host.docker.internal:8000"
+  },
+  "container": {
+    "command": [
+      "npm",
+      "run",
+      "dev:server"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    },
+    {
+      "source": "server_node_modules",
+      "target": "/app/node_modules",
+      "name": "flisk-crawl-jpsd9u_server_node_modules"
+    },
+    {
+      "source": "${DATA_DIR:-../../../data}",
+      "target": "/data"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "trash-email-service",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ambrqg",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../TrashEmailService",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "mysql"
+  ],
+  "secrets": {
+    "required": [
+      "SPRING_PROFILES_ACTIVE"
+    ]
+  },
+  "restart": "on-failure",
+  "extraPorts": [
+    {
+      "port": 9090,
+      "publish": "9090"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../DB",
+      "target": "/opt/TrashEmailService/DB"
+    }
+  ]
+}

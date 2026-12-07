@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 30
+  },
+  "image": "postgres:16-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "${POSTGRES_DB:-timetracker}",
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a strong password}",
+    "POSTGRES_USER": "${POSTGRES_USER:-timetracker}",
+    "TZ": "${TZ:-Europe/Brussels}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "cpus": 1,
+    "memory": "1G"
+  },
+  "volumes": [
+    {
+      "source": "db_data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-ilitcu_db_data"
+    }
+  ]
+}

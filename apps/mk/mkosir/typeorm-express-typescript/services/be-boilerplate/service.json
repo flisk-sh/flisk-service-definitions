@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "be-boilerplate",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-vhaqq0",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "container": {
+    "networkAliases": [
+      "be_boilerplate"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app/"
+    }
+  ]
+}

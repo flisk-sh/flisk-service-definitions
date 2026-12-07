@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "webserver",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-airjrn",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "nginx:alpine",
+  "dependsOn": [
+    "wordpress-chmod"
+  ],
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../config/nginx/nginx.conf",
+      "target": "/etc/nginx/conf.d/nginx.conf",
+      "readOnly": true
+    },
+    {
+      "source": "../../../build/wordpress",
+      "target": "/var/www/html"
+    }
+  ]
+}

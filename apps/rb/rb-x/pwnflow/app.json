@@ -1,0 +1,7 @@
+{
+  "name": "@rb-x/pwnflow",
+  "description": "A visual methodology tracking platform tailored for offensive security assessments",
+  "repository": "https://github.com/rb-x/pwnflow",
+  "license": "AGPL-3.0",
+  "sourceCommit": "70862b3f0c4c18fb2270d4e810134e09d641af23"
+}

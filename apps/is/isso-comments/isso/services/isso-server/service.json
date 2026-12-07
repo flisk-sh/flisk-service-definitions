@@ -1,0 +1,48 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "isso-server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hqn6k1",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "wget --no-verbose --tries=1 --spider $$ISSO_ENDPOINT/info || exit 1"
+    ],
+    "interval": 1,
+    "timeout": 10,
+    "retries": 10,
+    "startPeriod": 10
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "ISSO_ENDPOINT": "http://isso-dev.local:8080",
+    "ISSO_SETTINGS": "/config/isso-dev.cfg"
+  },
+  "container": {
+    "networkAliases": [
+      "isso-dev.local",
+      "localhost"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8080
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../db",
+      "target": "/db/"
+    },
+    {
+      "source": "../../../contrib/isso-dev.cfg",
+      "target": "/config/isso-dev.cfg",
+      "readOnly": true
+    }
+  ]
+}

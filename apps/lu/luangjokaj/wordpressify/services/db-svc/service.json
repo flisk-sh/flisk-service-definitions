@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-airjrn",
+  "port": 4004,
+  "image": "mariadb",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "wordpress"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "persistent_db",
+      "target": "/var/lib/mysql",
+      "name": "flisk-crawl-airjrn_persistent_db"
+    }
+  ]
+}

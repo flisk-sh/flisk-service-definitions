@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-gjesfc",
+  "port": 4004,
+  "healthCheckPath": "/",
+  "image": "mediacms/mediacms:latest",
+  "dependsOn": [
+    "migrations"
+  ],
+  "env": {
+    "ENABLE_CELERY_BEAT": "no",
+    "ENABLE_CELERY_LONG": "no",
+    "ENABLE_CELERY_SHORT": "no",
+    "ENABLE_MIGRATIONS": "no"
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/home/mediacms.io/mediacms/"
+    }
+  ]
+}

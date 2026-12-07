@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "remark",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dfu5ca",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "10m",
+      "max-file": "5"
+    }
+  },
+  "secrets": {
+    "required": [
+      "AUTH_FACEBOOK_CID",
+      "AUTH_FACEBOOK_CSEC",
+      "AUTH_GITHUB_CID",
+      "AUTH_GITHUB_CSEC",
+      "AUTH_GOOGLE_CID",
+      "AUTH_GOOGLE_CSEC",
+      "REMARK_URL",
+      "SECRET"
+    ]
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "../../../var",
+      "target": "/srv/var"
+    }
+  ]
+}

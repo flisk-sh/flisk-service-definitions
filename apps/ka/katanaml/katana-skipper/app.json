@@ -1,0 +1,7 @@
+{
+  "name": "@katanaml/katana-skipper",
+  "description": "Simple and flexible ML workflow engine",
+  "repository": "https://github.com/katanaml/katana-skipper",
+  "license": "Apache-2.0",
+  "sourceCommit": "053ef083ef4248a96a99078bf5d3543eba742447"
+}

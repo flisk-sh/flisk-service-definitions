@@ -1,0 +1,66 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nxw9oe",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/danielbrendel/hortusfox-web:latest",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "APP_ADMIN_EMAIL": "admin@example.com",
+    "APP_TIMEZONE": "UTC",
+    "DB_CHARSET": "utf8mb4",
+    "DB_DATABASE": "hortusfox",
+    "DB_HOST": "db-svc",
+    "DB_PORT": "3306",
+    "DB_USERNAME": "user"
+  },
+  "secrets": {
+    "required": [
+      "APP_ADMIN_PASSWORD",
+      "DB_PASSWORD"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "app_images",
+      "target": "/var/www/html/public/img",
+      "name": "flisk-crawl-nxw9oe_app_images"
+    },
+    {
+      "source": "app_attachments",
+      "target": "/var/www/html/public/attachments",
+      "name": "flisk-crawl-nxw9oe_app_attachments"
+    },
+    {
+      "source": "app_logs",
+      "target": "/var/www/html/app/logs",
+      "name": "flisk-crawl-nxw9oe_app_logs"
+    },
+    {
+      "source": "app_backup",
+      "target": "/var/www/html/public/backup",
+      "name": "flisk-crawl-nxw9oe_app_backup"
+    },
+    {
+      "source": "app_themes",
+      "target": "/var/www/html/public/themes",
+      "name": "flisk-crawl-nxw9oe_app_themes"
+    },
+    {
+      "source": "app_migrate",
+      "target": "/var/www/html/app/migrations",
+      "name": "flisk-crawl-nxw9oe_app_migrate"
+    }
+  ]
+}

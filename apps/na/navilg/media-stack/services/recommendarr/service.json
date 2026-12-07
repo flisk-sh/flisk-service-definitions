@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "recommendarr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hce4rg",
+  "port": 4004,
+  "healthCheckPath": "/",
+  "image": "tannermiddleton/recommendarr:v1.4.4",
+  "env": {
+    "DOCKER_ENV": "true",
+    "NODE_ENV": "production",
+    "PORT": "3000",
+    "PUBLIC_URL": "https://localhost:3000"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "recommendarr"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "recommendarr-data",
+      "target": "/app/server/data",
+      "name": "media-stack_recommendarr-data"
+    }
+  ]
+}

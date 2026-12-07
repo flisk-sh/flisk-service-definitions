@@ -1,0 +1,46 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tkqac5",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "node",
+      "scripts/healthcheck.mjs"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 6,
+    "startPeriod": 15
+  },
+  "image": "ghcr.io/pluja/anysub:4.4.0",
+  "env": {
+    "ADDRESS_HEADER": "${ANYSUB_ADDRESS_HEADER:-}",
+    "ANYSUB_DATABASE_FILE": "/database/anysub.db",
+    "BETTER_AUTH_URL": "${BETTER_AUTH_URL:-http://localhost:5173}",
+    "BODY_SIZE_LIMIT": "${ANYSUB_BODY_SIZE_LIMIT:-64M}",
+    "DATA_ROOT": "/data"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${ANYSUB_PORT:-5173}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "database",
+      "target": "/database",
+      "name": "anysub_database"
+    },
+    {
+      "source": "app-data",
+      "target": "/data",
+      "name": "anysub_app-data"
+    }
+  ]
+}

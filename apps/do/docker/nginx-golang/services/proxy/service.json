@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "proxy",
+  "appType": "bring-your-own",
+  "stack": "nginx-golang",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "nginx:alpine",
+  "dependsOn": [
+    "backend"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../proxy/nginx.conf",
+      "target": "/etc/nginx/conf.d/default.conf",
+      "readOnly": true
+    }
+  ]
+}

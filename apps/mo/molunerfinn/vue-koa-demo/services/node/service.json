@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "node",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-0srnpl",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "mysql"
+  ],
+  "env": {
+    "DB_URL": "mysql"
+  },
+  "container": {
+    "command": [
+      "npm",
+      "run",
+      "start"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/www"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "subtrackr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-o2jwys",
+  "port": 4000,
+  "healthCheckPath": "/health",
+  "healthCheck": {
+    "command": [
+      "wget",
+      "--quiet",
+      "--tries=1",
+      "--spider",
+      "http://localhost:8080/health"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "startPeriod": 40
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "DATABASE_PATH": "/app/data/subtrackr.db",
+    "GIN_MODE": "release",
+    "PORT": "8080"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    },
+    {
+      "source": "../../../web",
+      "target": "/app/web"
+    },
+    {
+      "source": "../../../templates",
+      "target": "/app/templates"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@hastic-zzz/hastic-server",
+  "description": "Hastic data management server for analyzing patterns and anomalies from Grafana ",
+  "repository": "https://github.com/hastic-zzz/hastic-server",
+  "license": "GPL-3.0",
+  "sourceCommit": "98e45d5670150f9d285658b8d5fec3e388c544fa"
+}

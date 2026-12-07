@@ -1,0 +1,7 @@
+{
+  "name": "@kyhsa93/nestjs-rest-cqrs-example",
+  "description": "Example for Nest.js, MySQL, REST api, CQRS, DDD, Outbox with SQS (LocalStack)",
+  "repository": "https://github.com/kyhsa93/nestjs-rest-cqrs-example",
+  "license": "MIT",
+  "sourceCommit": "da66be5d5868b88f631df354e5d26af310618bcb"
+}

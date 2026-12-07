@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "node-exporter",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-62sw2s",
+  "port": 4003,
+  "healthCheck": {
+    "command": [
+      "wget",
+      "-O",
+      "/dev/null",
+      "http://localhost:9100/metrics"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3
+  },
+  "image": "prom/node-exporter:latest",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "10m",
+      "max-file": "3"
+    }
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--path.procfs=/host/proc",
+      "--path.sysfs=/host/sys",
+      "--path.rootfs=/host",
+      "--collector.filesystem.ignored-mount-points",
+      "^/(sys|proc|dev|host|etc|rootfs/var/lib/docker/containers|rootfs/var/lib/docker/overlay2|rootfs/run/docker/netns|rootfs/var/lib/docker/aufs)($$|/)"
+    ]
+  }
+}

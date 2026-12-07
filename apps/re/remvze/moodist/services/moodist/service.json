@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "moodist",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-musjmg",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/remvze/moodist",
+  "logging": {
+    "options": {
+      "max-size": "1g"
+    }
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

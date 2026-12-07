@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prismarr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wopasi",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "docker/frankenphp/Dockerfile",
+  "env": {
+    "APP_ENV": "${APP_ENV:-prod}",
+    "PRISMARR_PORT": "${PRISMARR_PORT:-7070}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "stopGracePeriod": "30s"
+  },
+  "extraPorts": [
+    {
+      "port": 7070,
+      "publish": "${PRISMARR_PORT:-7070}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "prismarr_data",
+      "target": "/var/www/html/var/data",
+      "name": "flisk-crawl-wopasi_prismarr_data"
+    }
+  ]
+}

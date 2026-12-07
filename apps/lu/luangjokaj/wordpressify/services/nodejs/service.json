@@ -1,0 +1,53 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nodejs",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-airjrn",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "./Dockerfile-nodejs",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "webserver"
+  ],
+  "env": {
+    "PROXY_PORT": "${PROXY_PORT:-3010}",
+    "THEME_NAME": "${THEME_NAME:-wordpressify}"
+  },
+  "container": {
+    "command": [
+      "npm",
+      "run",
+      "dev"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3001,
+      "publish": "3001"
+    },
+    {
+      "port": 3010,
+      "publish": "${PROXY_PORT:-3010}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../src",
+      "target": "/usr/src/app/src"
+    },
+    {
+      "source": "../../../dist",
+      "target": "/usr/src/app/dist"
+    },
+    {
+      "source": "../../../build",
+      "target": "/usr/src/app/build"
+    },
+    {
+      "source": "../../../backups",
+      "target": "/usr/src/app/backups"
+    }
+  ]
+}

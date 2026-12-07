@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "livekit-redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xbpb43",
+  "port": 4003,
+  "image": "valkey/valkey:8.1.11-alpine",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "calls"
+  ]
+}

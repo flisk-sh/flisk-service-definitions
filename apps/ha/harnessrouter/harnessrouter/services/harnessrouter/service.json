@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "harnessrouter",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ppplsp",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "harnessrouter/harnessrouter:latest",
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000
+    }
+  ],
+  "volumes": [
+    {
+      "source": "harnessrouter-data",
+      "target": "/data",
+      "name": "flisk-crawl-ppplsp_harnessrouter-data"
+    }
+  ]
+}

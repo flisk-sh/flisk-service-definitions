@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web-server",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hhi4xd",
+  "port": 4003,
+  "buildContext": "../../../${WEB_SERVER_TYPE}",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "php"
+  ],
+  "env": {
+    "TZ": "Europe/Moscow"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "extraHosts": [
+      "push-server-sub:172.18.0.10",
+      "push-server-pub:172.18.0.11"
+    ],
+    "networkAliases": [
+      "web_server"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80
+    },
+    {
+      "port": 443
+    }
+  ]
+}

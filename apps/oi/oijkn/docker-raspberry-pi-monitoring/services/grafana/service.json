@@ -1,0 +1,56 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "grafana",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-62sw2s",
+  "port": 4000,
+  "healthCheckPath": "/api/health",
+  "healthCheck": {
+    "command": [
+      "wget",
+      "-O",
+      "/dev/null",
+      "http://localhost:3000/api/health"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "startPeriod": 30
+  },
+  "image": "grafana/grafana:latest",
+  "dependsOn": [
+    "prometheus"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "10m",
+      "max-file": "3"
+    }
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "user": "472"
+  },
+  "envFile": [
+    "../../../grafana/.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "grafana-data",
+      "target": "/var/lib/grafana",
+      "name": "flisk-crawl-62sw2s_grafana-data"
+    },
+    {
+      "source": "../../../grafana/provisioning",
+      "target": "/etc/grafana/provisioning"
+    }
+  ]
+}

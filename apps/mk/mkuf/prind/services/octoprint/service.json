@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "octoprint",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4010,
+  "image": "octoprint/octoprint:minimal",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "klipper"
+  ],
+  "restart": "unless-stopped",
+  "profiles": [
+    "octoprint"
+  ],
+  "volumes": [
+    {
+      "source": "run",
+      "target": "/opt/printer_data/run",
+      "name": "flisk-crawl-stu9mw_run"
+    },
+    {
+      "source": "octoprint",
+      "target": "/octoprint",
+      "name": "flisk-crawl-stu9mw_octoprint"
+    },
+    {
+      "source": "../../../config/octoprint.yaml",
+      "target": "/octoprint/octoprint/config.yaml"
+    }
+  ]
+}

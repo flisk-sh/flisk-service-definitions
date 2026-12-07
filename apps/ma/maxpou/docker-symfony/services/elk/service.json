@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "elk",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-glar36",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "willdurand/elk",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "81"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../elk/logstash",
+      "target": "/etc/logstash"
+    },
+    {
+      "source": "../../../elk/logstash/patterns",
+      "target": "/opt/logstash/patterns"
+    }
+  ]
+}

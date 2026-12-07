@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "php",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hhi4xd",
+  "port": 4004,
+  "buildContext": "../../../php/${PHP_VERSION}",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "TZ": "Europe/Moscow"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp"
+    ],
+    "extraHosts": [
+      "bitrix.local:172.18.0.9"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../logs/php",
+      "target": "/var/log/php"
+    }
+  ]
+}

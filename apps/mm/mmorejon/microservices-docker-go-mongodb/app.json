@@ -1,0 +1,7 @@
+{
+  "name": "@mmorejon/microservices-docker-go-mongodb",
+  "description": "Example of Microservices in Go with Docker, Kubernetes and MongoDB",
+  "repository": "https://github.com/mmorejon/microservices-docker-go-mongodb",
+  "license": "Apache-2.0",
+  "sourceCommit": "44dc85ee7569e0ca538ff463c37e0e1973537b7d"
+}

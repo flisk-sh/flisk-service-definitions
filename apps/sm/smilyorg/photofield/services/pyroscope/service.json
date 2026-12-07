@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pyroscope",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-olpowj",
+  "port": 4040,
+  "healthCheckPath": "/",
+  "image": "pyroscope/pyroscope:latest",
+  "container": {
+    "command": [
+      "server"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 4040,
+      "publish": "4040"
+    }
+  ]
+}

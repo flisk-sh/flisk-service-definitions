@@ -1,0 +1,52 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "panel",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-r1fiku",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "APP_DEBUG": "false",
+    "APP_ENV": "production",
+    "APP_URL": "http://localhost",
+    "LE_EMAIL": "USEYOUROWNEMAILHERE@example.com",
+    "MAIL_DRIVER": "log",
+    "XDG_DATA_HOME": "/pelican-data"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "pelican-data",
+      "target": "/pelican-data",
+      "name": "flisk-crawl-r1fiku_pelican-data"
+    },
+    {
+      "source": "pelican-logs",
+      "target": "/var/www/html/storage/logs",
+      "name": "flisk-crawl-r1fiku_pelican-logs"
+    },
+    {
+      "source": "pelican-plugins",
+      "target": "/var/www/html/plugins",
+      "name": "flisk-crawl-r1fiku_pelican-plugins"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "fireshare",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-l7wmj5",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "shaneisrael/fireshare:latest",
+  "env": {
+    "ADMIN_USERNAME": "admin",
+    "DOMAIN": "",
+    "ENABLE_TRANSCODING": "false",
+    "MINUTES_BETWEEN_VIDEO_SCANS": "5",
+    "PGID": "1000",
+    "PUID": "1000",
+    "THUMBNAIL_VIDEO_LOCATION": "0",
+    "TRANSCODE_GPU": "false"
+  },
+  "secrets": {
+    "required": [
+      "ADMIN_PASSWORD"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../dev_root/fireshare/data",
+      "target": "/data"
+    },
+    {
+      "source": "../../../dev_root/fireshare/processed",
+      "target": "/processed"
+    },
+    {
+      "source": "../../../dev_root/fireshare/videos",
+      "target": "/videos"
+    },
+    {
+      "source": "../../../dev_root/fireshare/images",
+      "target": "/images"
+    }
+  ]
+}

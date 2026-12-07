@@ -1,0 +1,7 @@
+{
+  "name": "@knadh/listmonk",
+  "description": "High performance, self-hosted, newsletter and mailing list manager with a modern dashboard. Single binary app.",
+  "repository": "https://github.com/knadh/listmonk",
+  "license": "AGPL-3.0",
+  "sourceCommit": "185b0a6fd2a939bb8590900f16f2e3aa7b2e0e48"
+}

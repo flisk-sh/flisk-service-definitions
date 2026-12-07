@@ -1,0 +1,7 @@
+{
+  "name": "@maxpou/docker-symfony",
+  "description": ":whale: A docker multicontainer with NGINX, PHP7-FPM, MySQL and ELK (Elasticsearch Logstash and Kibana)",
+  "repository": "https://github.com/maxpou/docker-symfony",
+  "license": "MIT",
+  "sourceCommit": "0850b15fe31fdd29626d338e5125c44802c26196"
+}

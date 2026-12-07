@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bwuf9u",
+  "port": 4000,
+  "image": "ghcr.io/kimdre/doco-cd:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "GIT_ACCESS_TOKEN": "${GIT_ACCESS_TOKEN:-}",
+    "GIT_AUTH_DOMAINS": "${GIT_AUTH_DOMAINS:-- domains: [github.com]}",
+    "TZ": "Europe/Berlin"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capDrop": [
+      "ALL"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "data",
+      "target": "/data",
+      "name": "flisk-crawl-bwuf9u_data"
+    }
+  ]
+}

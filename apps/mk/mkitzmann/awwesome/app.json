@@ -1,0 +1,7 @@
+{
+  "name": "@mkitzmann/awwesome",
+  "description": "Enhanced user interface for Awesome Selfhosted",
+  "repository": "https://github.com/mkitzmann/awwesome",
+  "license": "BSD-3-Clause",
+  "sourceCommit": "775b12fc160516e98c1e3872cf76bb127a8d12b7"
+}

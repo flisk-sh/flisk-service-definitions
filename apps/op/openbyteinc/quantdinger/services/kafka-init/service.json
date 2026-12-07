@@ -1,0 +1,54 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kafka-init",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wizj7b",
+  "port": 4005,
+  "buildContext": "../../../backend_api_python",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "env-sync",
+    "kafka"
+  ],
+  "buildArgs": {
+    "BASE_IMAGE": "${PYTHON_BASE_IMAGE:-docker.1ms.run/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016}",
+    "BUILD_REGION": "${BUILD_REGION:-global}",
+    "APP_VERSION": "${APP_VERSION:-}",
+    "GIT_TAG": "${GIT_TAG:-${IMAGE_TAG:-}}"
+  },
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "${CONTAINER_LOG_MAX_SIZE:-20m}",
+      "max-file": "${CONTAINER_LOG_MAX_FILES:-5}"
+    }
+  },
+  "env": {
+    "KAFKA_BOOTSTRAP_SERVERS": "kafka:9092",
+    "KAFKA_DLQ_PARTITIONS": "${KAFKA_DLQ_PARTITIONS:-3}",
+    "KAFKA_MARKET_PARTITIONS": "${KAFKA_MARKET_PARTITIONS:-6}",
+    "KAFKA_ORDER_PARTITIONS": "${KAFKA_ORDER_PARTITIONS:-12}",
+    "KAFKA_REPLICATION_FACTOR": "${KAFKA_REPLICATION_FACTOR:-1}",
+    "KAFKA_STRATEGY_PARTITIONS": "${KAFKA_STRATEGY_PARTITIONS:-12}"
+  },
+  "restart": "no",
+  "container": {
+    "command": [
+      "python",
+      "-m",
+      "app.commands.kafka_topics"
+    ],
+    "init": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../.env",
+      "target": "/app/.env"
+    }
+  ]
+}

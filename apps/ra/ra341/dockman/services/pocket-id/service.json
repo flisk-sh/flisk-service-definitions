@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pocket-id",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-445oag",
+  "port": 4001,
+  "image": "ghcr.io/pocket-id/pocket-id:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "APP_URL": "https://localhost",
+    "TRUST_PROXY": "true"
+  },
+  "secrets": {
+    "required": [
+      "ENCRYPTION_KEY"
+    ]
+  },
+  "restart": "unless-stopped",
+  "volumes": [
+    {
+      "source": "../../../.build/pocket_id",
+      "target": "/app/backend/data"
+    }
+  ]
+}

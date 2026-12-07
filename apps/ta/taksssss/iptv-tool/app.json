@@ -1,0 +1,7 @@
+{
+  "name": "@taksssss/iptv-tool",
+  "description": "IPTV工具箱， Docker🐳部署，支持EPG管理、直播源管理、台标管理，兼容DIYP/百川、超级直播及xmltv格式。",
+  "repository": "https://github.com/taksssss/iptv-tool",
+  "license": "GPL-2.0",
+  "sourceCommit": "e869430007520e4bd28d8e0791767addeea7429d"
+}

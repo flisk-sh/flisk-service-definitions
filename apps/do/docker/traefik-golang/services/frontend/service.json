@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "traefik-golang",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "traefik:v3.7",
+  "dependsOn": [
+    "backend"
+  ],
+  "container": {
+    "command": [
+      "--providers.docker",
+      "--entrypoints.web.address=:80",
+      "--providers.docker.exposedbydefault=false"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ]
+}

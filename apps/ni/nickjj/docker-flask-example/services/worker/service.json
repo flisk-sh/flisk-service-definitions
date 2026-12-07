@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-6ceau6",
+  "port": 4002,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "postgres",
+    "redis"
+  ],
+  "buildArgs": {
+    "APP_UID": "${UID:-1000}",
+    "APP_GID": "${GID:-1000}",
+    "FLASK_DEBUG": "${FLASK_DEBUG:-false}",
+    "NODE_ENV": "${NODE_ENV:-production}"
+  },
+  "container": {
+    "entrypoint": [],
+    "command": [
+      "celery",
+      "-A",
+      "hello.app.celery_app",
+      "worker"
+    ],
+    "stopGracePeriod": "3s"
+  },
+  "profiles": [
+    "worker"
+  ],
+  "envFile": [
+    "../../../.env"
+  ]
+}

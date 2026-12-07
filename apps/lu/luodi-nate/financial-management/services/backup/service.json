@@ -1,0 +1,48 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backup",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-noje3l",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "find /data/backups/.last-ok -mmin -1560 2>/dev/null | grep -q ."
+    ],
+    "interval": 120,
+    "timeout": 10,
+    "retries": 1,
+    "startPeriod": 4200
+  },
+  "image": "ghcr.io/luodi-nate/financial-management:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "BACKUP_DIR": "/data/backups",
+    "DB_HOST": "db-svc",
+    "DB_NAME": "${DB_NAME:-finance}",
+    "DB_PASS": "${DB_PASS:?}",
+    "DB_PORT": "3306",
+    "DB_USER": "${DB_USER:-finance}",
+    "RETENTION_DAYS": "${RETENTION_DAYS:-56}",
+    "TZ": "${TZ:-Asia/Shanghai}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "entrypoint": [
+      "bash",
+      "/app/backup.sh"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "backups",
+      "target": "/data/backups",
+      "name": "flisk-crawl-noje3l_backups"
+    }
+  ]
+}

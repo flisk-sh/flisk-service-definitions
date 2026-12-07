@@ -1,0 +1,51 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "caddy-reverse-proxy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bdpmvj",
+  "port": 4000,
+  "image": "caddy:alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "EXT_ENDPOINT1": "${EXT_ENDPOINT1}",
+    "LOCAL_1": "${LOCAL_1}",
+    "LOCAL_2": "${LOCAL_2}"
+  },
+  "restart": "always",
+  "container": {
+    "networkAliases": [
+      "caddy_reverse_proxy"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../caddy/Caddyfile",
+      "target": "/etc/caddy/Caddyfile"
+    },
+    {
+      "source": "../../../static",
+      "target": "/code/static"
+    },
+    {
+      "source": "caddy_data",
+      "target": "/data",
+      "name": "flisk-crawl-bdpmvj_caddy_data"
+    },
+    {
+      "source": "caddy_config",
+      "target": "/config",
+      "name": "flisk-crawl-bdpmvj_caddy_config"
+    }
+  ]
+}

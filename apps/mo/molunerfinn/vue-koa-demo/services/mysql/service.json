@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mysql",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-0srnpl",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "mysql.dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "MYSQL_ROOT_PASSWORD": "${DB_PASSWORD}"
+  },
+  "env": {
+    "MYSQL_ROOT_PASSWORD": "${DB_PASSWORD}",
+    "MYSQL_USER": "${DB_USER}"
+  },
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "mysqlstorage",
+      "target": "/data/db",
+      "name": "flisk-crawl-0srnpl_mysqlstorage"
+    }
+  ]
+}

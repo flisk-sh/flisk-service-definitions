@@ -1,0 +1,7 @@
+{
+  "name": "@qzq1111/flask-restful-example",
+  "description": "flask后端开发接口示例，利用Flask开发后端API接口。包含基本的项目配置、统一响应、MySQL和Redis数据库操作、定时任务、图片生成、项目部署、用户权限认证、报表输出、无限层级生成目录树、阿里云手机验证码验证、微信授权、Celery、单元测试、Drone等模块。",
+  "repository": "https://github.com/qzq1111/flask-restful-example",
+  "license": "MIT",
+  "sourceCommit": "2793c33d018c860ca99d389d8134cde864937417"
+}

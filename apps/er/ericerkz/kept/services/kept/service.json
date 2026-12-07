@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kept",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zbwvzi",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/ericerkz/kept:latest",
+  "env": {
+    "KEPT_CORS_ALLOW_ALL": "1",
+    "NODE_ENV": "production",
+    "PGID": "${GID:-1000}",
+    "PORT": "6767",
+    "PUID": "${UID:-1000}",
+    "SQLITE_PATH": "/app/data/kept.sqlite"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 6767,
+      "publish": "6767"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    }
+  ]
+}

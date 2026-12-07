@@ -1,0 +1,55 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "database",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7zljma",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "mysqladmin",
+      "ping",
+      "-h",
+      "localhost",
+      "-uroot",
+      "-ptest"
+    ],
+    "interval": 5,
+    "timeout": 5,
+    "retries": 20
+  },
+  "image": "mysql:8.4",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "nest"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "mysqld",
+      "--character-set-server=utf8mb4",
+      "--collation-server=utf8mb4_unicode_ci"
+    ],
+    "capAdd": [
+      "SYS_NICE"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "mysql-data",
+      "target": "/var/lib/mysql",
+      "name": "flisk-crawl-7zljma_mysql-data"
+    }
+  ]
+}

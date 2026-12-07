@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-49zwp4",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "pg_isready",
+      "-U",
+      "postgres",
+      "-d",
+      "postgres"
+    ],
+    "interval": 5,
+    "timeout": 10,
+    "retries": 5
+  },
+  "image": "postgres:14",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_USER": "postgres"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "always"
+}

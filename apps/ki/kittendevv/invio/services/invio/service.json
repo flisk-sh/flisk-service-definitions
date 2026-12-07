@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "invio",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mbz3ki",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/kittendevv/invio:latest",
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "invio_data",
+      "target": "/app/data",
+      "name": "invio_invio_data"
+    }
+  ]
+}

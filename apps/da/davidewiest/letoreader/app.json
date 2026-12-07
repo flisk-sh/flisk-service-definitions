@@ -1,0 +1,7 @@
+{
+  "name": "@davidewiest/letoreader",
+  "description": "A free self-hostable speed reader. Highly customizable. Implements chunking (RSVP), pacing and highlighting. Modern UI and local-storage only.",
+  "repository": "https://github.com/DavideWiest/LetoReader",
+  "license": "GPL-3.0",
+  "sourceCommit": "3e6cf200f217642fa6332fd2ea139f35e6a46fa1"
+}

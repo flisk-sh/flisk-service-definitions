@@ -1,0 +1,65 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend-app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ekgi5i",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../backend",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "API_TOKEN": "${API_TOKEN}",
+    "AUTH_TOKEN": "${AUTH_TOKEN}",
+    "BACKEND_SERVER_HOST": "${BACKEND_SERVER_HOST}",
+    "BACKEND_SERVER_PORT": "${BACKEND_SERVER_PORT}",
+    "BACKEND_SERVER_WORKERS": "${BACKEND_SERVER_WORKERS}",
+    "DB_MAX_POOL_CON": "${DB_MAX_POOL_CON}",
+    "DB_POOL_OVERFLOW": "${DB_POOL_OVERFLOW}",
+    "DB_POOL_SIZE": "${DB_POOL_SIZE}",
+    "DB_TIMEOUT": "${DB_TIMEOUT}",
+    "DEBUG": "${DEBUG}",
+    "ENVIRONMENT": "${ENVIRONMENT}",
+    "HASHING_ALGORITHM_LAYER_1": "${HASHING_ALGORITHM_LAYER_1}",
+    "HASHING_ALGORITHM_LAYER_2": "${HASHING_ALGORITHM_LAYER_2}",
+    "HASHING_SALT": "${HASHING_SALT}",
+    "IS_ALLOWED_CREDENTIALS": "${IS_ALLOWED_CREDENTIALS}",
+    "IS_DB_ECHO_LOG": "${IS_DB_ECHO_LOG}",
+    "IS_DB_EXPIRE_ON_COMMIT": "${IS_DB_EXPIRE_ON_COMMIT}",
+    "IS_DB_FORCE_ROLLBACK": "${IS_DB_FORCE_ROLLBACK}",
+    "JWT_ALGORITHM": "${JWT_ALGORITHM}",
+    "JWT_DAY": "${JWT_DAY}",
+    "JWT_HOUR": "${JWT_HOUR}",
+    "JWT_MIN": "${JWT_MIN}",
+    "JWT_SECRET_KEY": "${JWT_SECRET_KEY}",
+    "JWT_SUBJECT": "${JWT_SUBJECT}",
+    "JWT_TOKEN_PREFIX": "${JWT_TOKEN_PREFIX}",
+    "POSTGRES_DB": "${POSTGRES_DB}",
+    "POSTGRES_HOST": "${POSTGRES_HOST}",
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD}",
+    "POSTGRES_PORT": "${POSTGRES_PORT}",
+    "POSTGRES_SCHEMA": "${POSTGRES_SCHEMA}",
+    "POSTGRES_USERNAME": "${POSTGRES_USERNAME}"
+  },
+  "restart": "always",
+  "container": {
+    "networkAliases": [
+      "backend_app"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8001"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../backend",
+      "target": "/usr/backend/"
+    }
+  ]
+}

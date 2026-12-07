@@ -1,0 +1,15 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "wyl",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-9ogrbw",
+  "port": 4000,
+  "image": "aceberg/watchyourlan",
+  "exposeViaProxy": false,
+  "env": {
+    "IFACES": "enp4s0 wlxf4ec3892dd51",
+    "TZ": "Asia/Novosibirsk"
+  },
+  "restart": "unless-stopped"
+}

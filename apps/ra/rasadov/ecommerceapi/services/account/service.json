@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "account",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "docker/services/account.dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "account-db"
+  ],
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "on-failure"
+}

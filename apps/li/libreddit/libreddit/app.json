@@ -1,0 +1,7 @@
+{
+  "name": "@libreddit/libreddit",
+  "description": "Private front-end for Reddit",
+  "repository": "https://github.com/libreddit/libreddit",
+  "license": "AGPL-3.0",
+  "sourceCommit": "9b7ee5034ed0ea80fa29a63677f4b3507fe5d59f"
+}

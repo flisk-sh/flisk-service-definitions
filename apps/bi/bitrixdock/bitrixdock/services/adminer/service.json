@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "adminer",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hhi4xd",
+  "port": 4006,
+  "healthCheckPath": "/",
+  "image": "dockette/adminer:full",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "TZ": "Europe/Moscow",
+    "UPLOAD": "1024M"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "admin"
+  ],
+  "extraPorts": [
+    {
+      "port": 80
+    }
+  ]
+}

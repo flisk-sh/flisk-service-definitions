@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "peppol-bridge",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4005,
+  "buildContext": "../../..",
+  "dockerfile": "peppol_bridge/Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "EINVOICE_API_KEY": "${EINVOICE_API_KEY:-}",
+    "EINVOICE_BASE_URL": "${EINVOICE_BASE_URL:-https://api.e-invoice.be}",
+    "GENERIC_FORWARD_TOKEN": "${GENERIC_FORWARD_TOKEN:-}",
+    "GENERIC_FORWARD_URL": "${GENERIC_FORWARD_URL:-}",
+    "GETPEPPR_API_KEY": "${GETPEPPR_API_KEY:-}",
+    "GETPEPPR_BASE_URL": "${GETPEPPR_BASE_URL:-https://api.getpeppr.dev/v1}",
+    "LETSPEPPOL_BASE_URL": "${LETSPEPPOL_BASE_URL:-https://be.letspeppol.org}",
+    "LETSPEPPOL_CLIENT_ID": "${LETSPEPPOL_CLIENT_ID:-}",
+    "LETSPEPPOL_CLIENT_SECRET": "${LETSPEPPOL_CLIENT_SECRET:-}",
+    "LETSPEPPOL_PEPPOL_ID": "${LETSPEPPOL_PEPPOL_ID:-}",
+    "PEPPOL_BRIDGE_AUTH_TOKEN": "${PEPPOL_BRIDGE_AUTH_TOKEN:-}",
+    "PEPPOL_BRIDGE_PROVIDER": "${PEPPOL_BRIDGE_PROVIDER:-einvoice}",
+    "PEPPOL_BRIDGE_TIMEOUT_S": "30",
+    "PEPPYRUS_API_KEY": "${PEPPYRUS_API_KEY:-}",
+    "PEPPYRUS_BASE_URL": "${PEPPYRUS_BASE_URL:-https://api.peppyrus.be/v1}"
+  },
+  "restart": "unless-stopped"
+}

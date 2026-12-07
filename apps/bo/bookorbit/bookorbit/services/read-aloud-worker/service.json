@@ -1,0 +1,61 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "read-aloud-worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qx8dju",
+  "port": 4001,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "node -e \"const fs=require('node:fs');const token=process.env.READ_ALOUD_WORKER_TOKEN||fs.readFileSync(process.env.READ_ALOUD_WORKER_TOKEN_FILE,'utf8').trim();fetch('http://127.0.0.1:8787/health',{headers:{authorization:'Bearer '+token}}).then(r=>{if(!r.ok)process.exit(1)})\""
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 5,
+    "startPeriod": 60
+  },
+  "image": "${READ_ALOUD_WORKER_IMAGE:-ghcr.io/bookorbit/bookorbit-read-aloud-worker:latest}",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "app"
+  ],
+  "env": {
+    "READ_ALOUD_CTC_BATCH_SIZE": "${READ_ALOUD_CTC_BATCH_SIZE:-}",
+    "READ_ALOUD_CTC_DEVICE": "${READ_ALOUD_CTC_DEVICE:-auto}",
+    "READ_ALOUD_CTC_DTYPE": "${READ_ALOUD_CTC_DTYPE:-auto}",
+    "READ_ALOUD_CTC_SERVER_API_KEY": "${READ_ALOUD_CTC_SERVER_API_KEY:-}",
+    "READ_ALOUD_CTC_SERVER_API_KEY_FILE": "${READ_ALOUD_CTC_SERVER_API_KEY_FILE:-}",
+    "READ_ALOUD_CTC_SERVER_URL": "${READ_ALOUD_CTC_SERVER_URL:-}",
+    "READ_ALOUD_LIBRARY_ROOTS": "${READ_ALOUD_LIBRARY_ROOTS:-/books}",
+    "READ_ALOUD_WORK_ROOT": "/data/read-aloud/jobs",
+    "READ_ALOUD_WORKER_TOKEN": "${READ_ALOUD_WORKER_TOKEN:-}",
+    "READ_ALOUD_WORKER_TOKEN_FILE": "${READ_ALOUD_WORKER_TOKEN_FILE:-}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "stopGracePeriod": "60s"
+  },
+  "profiles": [
+    "read-aloud"
+  ],
+  "volumes": [
+    {
+      "source": "${BOOKS_HOST_PATH:-../../../books}",
+      "target": "/books",
+      "readOnly": true
+    },
+    {
+      "source": "../../../data/app/read-aloud",
+      "target": "/data/read-aloud"
+    }
+  ]
+}

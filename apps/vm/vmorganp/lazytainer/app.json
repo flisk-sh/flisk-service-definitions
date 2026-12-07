@@ -1,0 +1,7 @@
+{
+  "name": "@vmorganp/lazytainer",
+  "description": "Docker container lazy loading ",
+  "repository": "https://github.com/vmorganp/Lazytainer",
+  "license": "MIT",
+  "sourceCommit": "53bb16ae7e47e9b358bb1692f3f15f0202f4a808"
+}

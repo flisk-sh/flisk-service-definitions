@@ -1,0 +1,7 @@
+{
+  "name": "@docker/nginx-aspnet-mysql",
+  "description": "Docker sample: nginx-aspnet-mysql. 3-service example from docker/awesome-compose.",
+  "repository": "https://github.com/docker/awesome-compose/tree/master/nginx-aspnet-mysql",
+  "license": "CC0-1.0",
+  "sourceCommit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959"
+}

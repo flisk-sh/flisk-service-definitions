@@ -1,0 +1,7 @@
+{
+  "name": "@bookstackapp/bookstack",
+  "description": "NOW MANAGED ON CODEBERG",
+  "repository": "https://github.com/BookStackApp/BookStack",
+  "license": "MIT",
+  "sourceCommit": "673cceaadee65ddb6ef9c609c7cc44d7bd944f6e"
+}

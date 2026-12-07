@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kokoro",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qx8dju",
+  "port": 4003,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:8880/v1/audio/voices')\""
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 5,
+    "startPeriod": 60
+  },
+  "image": "${KOKORO_IMAGE:-ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0}",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "init": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "stopGracePeriod": "30s"
+  },
+  "profiles": [
+    "tts"
+  ]
+}

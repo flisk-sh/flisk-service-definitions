@@ -1,0 +1,40 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "minio",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ljiatf",
+  "port": 4001,
+  "image": "pgsty/silo:RELEASE.2026-11-12T00-00-00Z",
+  "exposeViaProxy": false,
+  "env": {
+    "MINIO_ROOT_PASSWORD": "${MINIO_SECRET_KEY}",
+    "MINIO_ROOT_USER": "${MINIO_ACCESS_KEY}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "server",
+      "/data",
+      "--console-address",
+      ":${MINIO_CONSOLE_PORT:-9001}"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9000,
+      "publish": "${MINIO_PORT:-9000}"
+    },
+    {
+      "port": 9001,
+      "publish": "${MINIO_CONSOLE_PORT:-9001}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "minio_data",
+      "target": "/data",
+      "name": "flisk-crawl-ljiatf_minio_data"
+    }
+  ]
+}

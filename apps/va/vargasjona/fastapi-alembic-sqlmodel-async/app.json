@@ -1,0 +1,7 @@
+{
+  "name": "@vargasjona/fastapi-alembic-sqlmodel-async",
+  "description": "This is a project template which uses FastAPI, Pydantic 2.0, Alembic and async SQLModel as ORM. It shows a complete async CRUD using authentication and role base access control.",
+  "repository": "https://github.com/vargasjona/fastapi-alembic-sqlmodel-async",
+  "license": "MIT",
+  "sourceCommit": "96f10870e7a9cd0fb7fcc678674d7b409545b942"
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "gpt-load",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7n3ewm",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "wget -q --spider -T 10 -O /dev/null http://localhost:${PORT:-3001}/health"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "startPeriod": 40
+  },
+  "image": "ghcr.io/tbphp/gpt-load:2",
+  "exposeViaProxy": false,
+  "env": {
+    "DATA_DIR": "/app/data",
+    "HOST": "0.0.0.0",
+    "PORT": "${PORT:-3001}"
+  },
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3001
+    },
+    {
+      "port": 1455
+    },
+    {
+      "port": 54545
+    },
+    {
+      "port": 51121
+    }
+  ],
+  "volumes": [
+    {
+      "source": "gpt-load-data",
+      "target": "/app/data",
+      "name": "flisk-crawl-7n3ewm_gpt-load-data"
+    }
+  ]
+}

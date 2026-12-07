@@ -1,0 +1,7 @@
+{
+  "name": "@vas3k/taxhacker",
+  "description": "Self-hosted AI accounting app. LLM analyzer for receipts, invoices, transactions with custom prompts and categories",
+  "repository": "https://github.com/vas3k/TaxHacker",
+  "license": "MIT",
+  "sourceCommit": "97f8a59af4361b8e772752204617098e17f299e2"
+}

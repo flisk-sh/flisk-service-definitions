@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "exdiary",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zh200q",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "aceberg/exercisediary",
+  "env": {
+    "COLOR": "light",
+    "HOST": "0.0.0.0",
+    "PORT": "8851",
+    "THEME": "grass",
+    "TZ": "Asia/Novosibirsk"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8851,
+      "publish": "8851"
+    }
+  ]
+}

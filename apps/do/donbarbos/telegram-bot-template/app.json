@@ -1,0 +1,7 @@
+{
+  "name": "@donbarbos/telegram-bot-template",
+  "description": "🤖 Template for telegram bot using postgres, pgbouncer, redis, docker, amplitude, prometheus, grafana, CI with admin panel",
+  "repository": "https://github.com/donbarbos/telegram-bot-template",
+  "license": "MIT",
+  "sourceCommit": "cb027eb17e9812cf0411e1e8fc6492900a87ca93"
+}

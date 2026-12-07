@@ -1,0 +1,7 @@
+{
+  "name": "@nickjj/docker-django-example",
+  "description": "A production ready example Django app that's using Docker and Docker Compose.",
+  "repository": "https://github.com/nickjj/docker-django-example",
+  "license": "MIT",
+  "sourceCommit": "da55035564eb42d6e267b9c0974e6358839c8f05"
+}

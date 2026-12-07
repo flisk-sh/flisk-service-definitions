@@ -1,0 +1,7 @@
+{
+  "name": "@aceberg/miniboard",
+  "description": "Lightweight dashboard with tabs, uptime monitoring and notifications",
+  "repository": "https://github.com/aceberg/miniboard",
+  "license": "MIT",
+  "sourceCommit": "8f456977beb7620a8e25b17a52705b2f873be4a6"
+}

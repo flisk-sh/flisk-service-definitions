@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mysql-wuxt",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-igmn0y",
+  "port": 4000,
+  "image": "mysql:5.7",
+  "exposeViaProxy": false,
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "container": {
+    "networkAliases": [
+      "mysql.wuxt"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../_db",
+      "target": "/var/lib/mysql"
+    }
+  ]
+}

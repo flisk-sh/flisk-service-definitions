@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ljiatf",
+  "port": 5173,
+  "healthCheckPath": "/",
+  "image": "getmaxun/maxun-frontend:latest",
+  "dependsOn": [
+    "backend"
+  ],
+  "env": {
+    "BACKEND_URL": "${BACKEND_URL}",
+    "PUBLIC_URL": "${PUBLIC_URL}"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 5173,
+      "publish": "${FRONTEND_PORT:-5173}"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@evertramos/nginx-proxy-automation",
+  "description": "Automated docker nginx proxy integrated with letsencrypt.",
+  "repository": "https://github.com/evertramos/nginx-proxy-automation",
+  "license": "MIT",
+  "sourceCommit": "c68d4308562a204a18a9cdf4beefbefe4e2e686d"
+}

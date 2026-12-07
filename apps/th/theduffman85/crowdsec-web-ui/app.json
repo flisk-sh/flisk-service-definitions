@@ -1,0 +1,7 @@
+{
+  "name": "@theduffman85/crowdsec-web-ui",
+  "description": "A self-hosted dashboard for CrowdSec: investigate alerts, manage decisions, monitor runtime metrics, and send notifications from one responsive UI.",
+  "repository": "https://github.com/TheDuffman85/crowdsec-web-ui",
+  "license": "AGPL-3.0",
+  "sourceCommit": "e7a0e2f64dbd45f66f0f3a7891dd974287bec68d"
+}

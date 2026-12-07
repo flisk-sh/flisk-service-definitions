@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "calibre-web-automated",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jfvaox",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "crocodilestick/calibre-web-automated:latest",
+  "env": {
+    "NETWORK_SHARE_MODE": "false",
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "Europe/London"
+  },
+  "secrets": {
+    "required": [
+      "HARDCOVER_TOKEN"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8083,
+      "publish": "8083"
+    }
+  ]
+}

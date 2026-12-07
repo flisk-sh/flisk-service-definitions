@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mailpit",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1sovj7",
+  "port": 4006,
+  "healthCheckPath": "/",
+  "image": "axllent/mailpit",
+  "env": {
+    "MP_DATA_FILE": "/data/mailpit.db",
+    "MP_MAX_MESSAGES": "5000"
+  },
+  "secrets": {
+    "required": [
+      "MP_SMTP_AUTH_ACCEPT_ANY",
+      "MP_SMTP_AUTH_ALLOW_INSECURE"
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 1025,
+      "publish": "1025"
+    },
+    {
+      "port": 8025,
+      "publish": "8025"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "mailpit_data",
+      "target": "/data",
+      "name": "flisk-crawl-1sovj7_mailpit_data"
+    }
+  ]
+}

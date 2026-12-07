@@ -1,0 +1,34 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mcp",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wizj7b",
+  "port": 4011,
+  "healthCheckPath": "/",
+  "buildContext": "../../../mcp_server",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "backend"
+  ],
+  "env": {
+    "QUANTDINGER_AGENT_TOKEN": "${QUANTDINGER_AGENT_TOKEN:-}",
+    "QUANTDINGER_BASE_URL": "http://backend:5000",
+    "QUANTDINGER_MCP_ALLOW_HTTP": "${QUANTDINGER_MCP_ALLOW_HTTP:-true}",
+    "QUANTDINGER_MCP_AUTH_TOKEN": "${QUANTDINGER_MCP_AUTH_TOKEN:-}",
+    "QUANTDINGER_MCP_HOST": "0.0.0.0",
+    "QUANTDINGER_MCP_PORT": "7800",
+    "QUANTDINGER_MCP_PUBLIC_URL": "${QUANTDINGER_MCP_PUBLIC_URL:-http://localhost:7800}",
+    "QUANTDINGER_MCP_TRANSPORT": "streamable-http"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "mcp"
+  ],
+  "extraPorts": [
+    {
+      "port": 7800,
+      "publish": "${MCP_HOST_BIND:-127.0.0.1}:${MCP_PORT:-7800}"
+    }
+  ]
+}

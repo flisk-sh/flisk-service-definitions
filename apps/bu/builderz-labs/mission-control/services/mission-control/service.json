@@ -1,0 +1,54 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "mission-control",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zdyiev",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "OPENCLAW_GATEWAY_HOST": "${OPENCLAW_GATEWAY_HOST:-host.docker.internal}",
+    "OPENCLAW_GATEWAY_PORT": "${OPENCLAW_GATEWAY_PORT:-18789}",
+    "PORT": "${PORT:-3000}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "NET_BIND_SERVICE"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp",
+      "/app/.next/cache:uid=1001,gid=1001,mode=0755"
+    ],
+    "cpus": 1,
+    "memory": "512M",
+    "extraHosts": [
+      "host.docker.internal:host-gateway"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${MC_BIND:-127.0.0.1}:${MC_PORT:-3000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "mc-data",
+      "target": "/app/.data",
+      "name": "flisk-crawl-zdyiev_mc-data"
+    }
+  ]
+}

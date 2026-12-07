@@ -1,0 +1,7 @@
+{
+  "name": "@jeremiahm37/librarr",
+  "description": "Self-hosted book, audiobook, and manga search + download manager. 13 search sources, Torznab API, OPDS feed, request workflow, 4 download clients. The missing *arr for books.",
+  "repository": "https://github.com/JeremiahM37/librarr",
+  "license": "MIT",
+  "sourceCommit": "f4c20454ba3584815f7d2b248251687768790774"
+}

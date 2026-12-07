@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-f8oc4k",
+  "port": 4004,
+  "image": "docker.io/library/mariadb:12.0",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "${DB_DATABASE}",
+    "MYSQL_PASSWORD": "${DB_PASSWORD}",
+    "MYSQL_ROOT_PASSWORD": "${DB_PASSWORD}",
+    "MYSQL_USER": "${DB_USERNAME}"
+  },
+  "extraPorts": [
+    {
+      "port": 3306
+    }
+  ],
+  "volumes": [
+    {
+      "source": "linkace-db",
+      "target": "/var/lib/mysql",
+      "name": "linkace_dev_linkace-db"
+    }
+  ]
+}

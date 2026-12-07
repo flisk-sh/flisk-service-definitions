@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "order",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4003,
+  "buildContext": "../../..",
+  "dockerfile": "docker/services/order.dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "account",
+    "kafka",
+    "order-db",
+    "product"
+  ],
+  "env": {
+    "ACCOUNT_SERVICE_URL": "account:8080",
+    "KAFKA_BOOTSTRAP_SERVERS": "kafka:9092",
+    "PRODUCT_SERVICE_URL": "product:8080"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "on-failure"
+}

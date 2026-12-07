@@ -1,0 +1,7 @@
+{
+  "name": "@pocket-id/pocket-id",
+  "description": "The most user-friendly OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.",
+  "repository": "https://github.com/pocket-id/pocket-id",
+  "license": "BSD-2-Clause",
+  "sourceCommit": "35881c539b29259206c4bf82213c840cb8b5a79b"
+}

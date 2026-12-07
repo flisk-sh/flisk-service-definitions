@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "flask-redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-g18tqk",
+  "port": 4000,
+  "image": "redis:alpine",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "container": {
+    "networkAliases": [
+      "flask_redis"
+    ]
+  }
+}

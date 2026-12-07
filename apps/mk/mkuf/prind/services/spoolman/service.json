@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "spoolman",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4011,
+  "image": "ghcr.io/donkie/spoolman:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "SPOOLMAN_BASE_PATH": "/spoolman"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "spoolman"
+  ],
+  "volumes": [
+    {
+      "source": "spoolman-db",
+      "target": "/home/app/.local/share/spoolman",
+      "name": "flisk-crawl-stu9mw_spoolman-db"
+    }
+  ]
+}

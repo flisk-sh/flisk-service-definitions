@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prometheus",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4006,
+  "image": "prom/prometheus:v2.43.0",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "bot",
+    "node-exporter"
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--config.file=/etc/prometheus/prometheus.yml",
+      "--storage.tsdb.path=/prometheus",
+      "--web.console.libraries=/etc/prometheus/console_libraries",
+      "--web.console.templates=/etc/prometheus/consoles",
+      "--web.enable-lifecycle"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../configs/prometheus/prometheus.yml",
+      "target": "/etc/prometheus/prometheus.yml"
+    },
+    {
+      "source": "prometheus-data",
+      "target": "/prometheus",
+      "name": "flisk-crawl-dnwqtf_prometheus-data"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4009,
+  "healthCheck": {
+    "command": [
+      "redis-cli",
+      "ping"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5,
+    "startPeriod": 10
+  },
+  "image": "redis:8.10.3-alpine",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "container": {
+    "command": [
+      "redis-server",
+      "--appendonly",
+      "yes"
+    ]
+  },
+  "profiles": [
+    "redis"
+  ],
+  "extraPorts": [
+    {
+      "port": 6379,
+      "publish": "6379"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../volumes/redis",
+      "target": "/data"
+    }
+  ]
+}

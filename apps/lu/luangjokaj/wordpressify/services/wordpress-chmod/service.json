@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "wordpress-chmod",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-airjrn",
+  "port": 4001,
+  "image": "wordpress:6.9-php8.5-fpm",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "wordpress"
+  ],
+  "container": {
+    "entrypoint": [
+      "/bin/sh",
+      "-c",
+      " chmod -R 777 wp-content/themes && chmod -R 777 wp-content/plugins "
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../build/wordpress",
+      "target": "/var/www/html"
+    }
+  ]
+}

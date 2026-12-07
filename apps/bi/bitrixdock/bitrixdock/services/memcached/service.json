@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "memcached",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hhi4xd",
+  "port": 4000,
+  "image": "memcached:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "TZ": "Europe/Moscow"
+  },
+  "restart": "unless-stopped"
+}

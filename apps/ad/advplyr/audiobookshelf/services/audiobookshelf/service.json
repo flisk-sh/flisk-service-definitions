@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "audiobookshelf",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lh35fc",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/advplyr/audiobookshelf:latest",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "13378"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../audiobooks",
+      "target": "/audiobooks"
+    },
+    {
+      "source": "../../../podcasts",
+      "target": "/podcasts"
+    },
+    {
+      "source": "../../../metadata",
+      "target": "/metadata"
+    },
+    {
+      "source": "../../../config",
+      "target": "/config"
+    }
+  ]
+}

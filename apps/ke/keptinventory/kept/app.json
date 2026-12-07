@@ -1,0 +1,7 @@
+{
+  "name": "@keptinventory/kept",
+  "description": "Self-hosted, open-source inventory of everything you own and where it is. AI assistant and MCP server built in.",
+  "repository": "https://github.com/keptinventory/kept",
+  "license": "AGPL-3.0",
+  "sourceCommit": "435cbc45b32488e51f6edb77cd6eafcfe34c5956"
+}

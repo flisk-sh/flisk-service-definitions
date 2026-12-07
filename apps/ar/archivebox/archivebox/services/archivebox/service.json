@@ -1,0 +1,46 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "archivebox",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jifqqf",
+  "port": 5797,
+  "healthCheckPath": "/",
+  "image": "${ARCHIVEBOX_IMAGE:-archivebox/archivebox:latest}",
+  "env": {
+    "ARCHIVEDOTORG_ENABLED": "True",
+    "PUBLIC_ADD_VIEW": "False"
+  },
+  "secrets": {
+    "required": [
+      "BASE_URL",
+      "PGID",
+      "PUID",
+      "SERVER_SECURITY_MODE"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "shmSize": "1gb",
+    "ulimits": {
+      "nofile": 8192
+    }
+  },
+  "extraPorts": [
+    {
+      "port": 5797,
+      "publish": "${ARCHIVEBOX_PORT:-5797}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/data"
+    },
+    {
+      "source": "tmp",
+      "target": "/tmp/archivebox",
+      "name": "flisk-crawl-jifqqf_tmp"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "llama-gpt-ui",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-e89d8p",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../../ui",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "DEFAULT_MODEL": "/models/${MODEL_NAME:-llama-2-7b-chat.bin}",
+    "NEXT_PUBLIC_DEFAULT_SYSTEM_PROMPT": "${DEFAULT_SYSTEM_PROMPT:-\"You are a helpful and friendly AI assistant. Respond very concisely.\"}",
+    "OPENAI_API_HOST": "http://llama-gpt-api:8000",
+    "WAIT_HOSTS": "llama-gpt-api:8000",
+    "WAIT_TIMEOUT": "${WAIT_TIMEOUT:-3600}"
+  },
+  "secrets": {
+    "required": [
+      "OPENAI_API_KEY"
+    ]
+  },
+  "restart": "on-failure",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ]
+}

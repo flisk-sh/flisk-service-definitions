@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "crowdsec-web-ui",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jdeduk",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "CONFIG_INSTANCE_LAPI_URL": "http://crowdsec:8080"
+  },
+  "secrets": {
+    "required": [
+      "CONFIG_INSTANCE_LAPI_AUTH_PASSWORD",
+      "CONFIG_INSTANCE_LAPI_AUTH_USERNAME"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    }
+  ]
+}

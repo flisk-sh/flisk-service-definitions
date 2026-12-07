@@ -1,0 +1,63 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "elasticsearch",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4002,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "curl -fs http://localhost:9200/_cluster/health || exit 1"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 20,
+    "startPeriod": 60
+  },
+  "image": "elasticsearch:8.16.5",
+  "exposeViaProxy": false,
+  "env": {
+    "_JAVA_OPTIONS": "-XX:UseSVE=0",
+    "ES_JAVA_OPTS": "-Xint"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "./bin/elasticsearch-plugin list | grep -q analysis-icu || ./bin/elasticsearch-plugin install analysis-icu && ./bin/elasticsearch"
+    ],
+    "user": "elasticsearch",
+    "ulimits": {
+      "memlock": {
+        "soft": -1,
+        "hard": -1
+      },
+      "nofile": {
+        "soft": 65536,
+        "hard": 65536
+      }
+    }
+  },
+  "profiles": [
+    "elasticsearch"
+  ],
+  "extraPorts": [
+    {
+      "port": 9200,
+      "publish": "9200"
+    },
+    {
+      "port": 9300,
+      "publish": "9300"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../volumes/esdata",
+      "target": "/usr/share/elasticsearch/data"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "minecraft",
+  "appType": "bring-your-own",
+  "stack": "minecraft",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "itzg/minecraft-server:java25-alpine",
+  "env": {
+    "EULA": "TRUE"
+  },
+  "extraPorts": [
+    {
+      "port": 25565,
+      "publish": "25565"
+    }
+  ]
+}

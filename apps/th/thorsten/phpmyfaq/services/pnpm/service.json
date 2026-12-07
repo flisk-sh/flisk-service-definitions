@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pnpm",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4005,
+  "image": "node:26.13.1-alpine",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "composer"
+  ],
+  "env": {
+    "CI": "true"
+  },
+  "restart": "no",
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "npm install -g pnpm@12.21.0 && pnpm install && pnpm build"
+    ]
+  },
+  "profiles": [
+    "build"
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    }
+  ]
+}

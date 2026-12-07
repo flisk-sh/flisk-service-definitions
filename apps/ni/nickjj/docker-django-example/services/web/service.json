@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "web",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-15v6np",
+  "port": 4004,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "${DOCKER_WEB_HEALTHCHECK_TEST:-curl localhost:8000/up}"
+    ],
+    "interval": 60,
+    "timeout": 3,
+    "retries": 3,
+    "startPeriod": 5
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "postgres",
+    "redis"
+  ],
+  "buildArgs": {
+    "APP_UID": "${UID:-1000}",
+    "APP_GID": "${GID:-1000}",
+    "DEBUG": "${DEBUG:-false}",
+    "NODE_ENV": "${NODE_ENV:-production}"
+  },
+  "container": {
+    "stopGracePeriod": "3s"
+  },
+  "profiles": [
+    "web"
+  ],
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "${DOCKER_WEB_PORT_FORWARD:-127.0.0.1:8000}"
+    }
+  ]
+}

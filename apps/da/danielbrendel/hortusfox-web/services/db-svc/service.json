@@ -1,0 +1,34 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nxw9oe",
+  "port": 4001,
+  "image": "mariadb",
+  "exposeViaProxy": false,
+  "env": {
+    "MARIADB_DATABASE": "hortusfox",
+    "MARIADB_USER": "user"
+  },
+  "secrets": {
+    "required": [
+      "MARIADB_PASSWORD",
+      "MARIADB_ROOT_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "db_data",
+      "target": "/var/lib/mysql",
+      "name": "flisk-crawl-nxw9oe_db_data"
+    }
+  ]
+}

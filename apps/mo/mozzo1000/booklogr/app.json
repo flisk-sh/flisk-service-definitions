@@ -1,0 +1,7 @@
+{
+  "name": "@mozzo1000/booklogr",
+  "description": " A simple, self-hosted service to keep track of your personal library 📚",
+  "repository": "https://github.com/Mozzo1000/booklogr",
+  "license": "Apache-2.0",
+  "sourceCommit": "af82e44c220f02ba6d7bfb89b8c4b040ea554550"
+}

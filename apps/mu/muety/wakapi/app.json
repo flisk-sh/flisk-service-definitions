@@ -1,0 +1,7 @@
+{
+  "name": "@muety/wakapi",
+  "description": "📊 A minimalist, self-hosted WakaTime-compatible backend for coding statistics",
+  "repository": "https://github.com/muety/wakapi",
+  "license": "MIT",
+  "sourceCommit": "3466e6d1c2aebfbb26d2ccedf18a38cdb024ba08"
+}

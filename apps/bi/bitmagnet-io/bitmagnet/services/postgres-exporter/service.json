@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres-exporter",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 4006,
+  "healthCheckPath": "/",
+  "image": "prometheuscommunity/postgres-exporter:latest",
+  "secrets": {
+    "required": [
+      "DATA_SOURCE_NAME"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9187,
+      "publish": "9187"
+    }
+  ]
+}

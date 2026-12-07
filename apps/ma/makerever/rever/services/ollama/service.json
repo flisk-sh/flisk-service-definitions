@@ -1,0 +1,40 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4007,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "ollama list || exit 1"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 5,
+    "startPeriod": 60
+  },
+  "image": "ollama/ollama:latest",
+  "env": {
+    "NVIDIA_DRIVER_CAPABILITIES": "compute,utility",
+    "NVIDIA_VISIBLE_DEVICES": "all",
+    "OLLAMA_HOST": "0.0.0.0:11434"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 11434,
+      "publish": "11434"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "ollama_data",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-dec1ec_ollama_data"
+    }
+  ]
+}

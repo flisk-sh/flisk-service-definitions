@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "laserweb",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4005,
+  "image": "mkuf/laserweb:latest",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "laserweb"
+  ]
+}

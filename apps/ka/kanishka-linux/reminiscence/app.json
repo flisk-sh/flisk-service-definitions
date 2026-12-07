@@ -1,0 +1,7 @@
+{
+  "name": "@kanishka-linux/reminiscence",
+  "description": "Self-Hosted Bookmark And Archive Manager",
+  "repository": "https://github.com/kanishka-linux/reminiscence",
+  "license": "AGPL-3.0",
+  "sourceCommit": "bd52d1641a819b5054d384be7a4a9cba42e16781"
+}

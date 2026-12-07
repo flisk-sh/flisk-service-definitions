@@ -1,0 +1,7 @@
+{
+  "name": "@shyamsitaula/samarium",
+  "description": "Open-source business management system with ERP, POS, invoicing, and CMS features. Laravel-based, Docker-ready. Still in active development.",
+  "repository": "https://github.com/shyamsitaula/samarium",
+  "license": "MIT",
+  "sourceCommit": "9514fcadb867e83f271a7d2dfb2f7f940ba9724c"
+}

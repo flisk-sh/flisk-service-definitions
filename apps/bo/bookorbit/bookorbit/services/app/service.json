@@ -1,0 +1,79 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qx8dju",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "${APP_IMAGE?required}",
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "APP_URL": "${APP_URL?required}",
+    "BOOK_DOCK_PATH": "${BOOK_DOCK_PATH:-}",
+    "CLIENT_URL": "${CLIENT_URL:-${APP_URL?required}}",
+    "DATABASE_URL": "${DATABASE_URL:-}",
+    "DISABLE_LOCAL_AUTH": "${DISABLE_LOCAL_AUTH:-false}",
+    "JWT_SECRET": "${JWT_SECRET?required}",
+    "LIBRARY_BROWSE_ROOT": "${LIBRARY_BROWSE_ROOT:-}",
+    "NODE_ENV": "production",
+    "NODE_MAX_OLD_SPACE_SIZE": "${NODE_MAX_OLD_SPACE_SIZE:-auto}",
+    "PGID": "${PGID:-1000}",
+    "PORT": "${PORT:-3000}",
+    "POSTGRES_DB": "${POSTGRES_DB?required}",
+    "POSTGRES_HOST": "${POSTGRES_HOST:-postgres}",
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD?required}",
+    "POSTGRES_PORT": "${POSTGRES_PORT:-5432}",
+    "POSTGRES_USER": "${POSTGRES_USER?required}",
+    "PUID": "${PUID:-1000}",
+    "READ_ALOUD_MAX_OUTPUT_BYTES": "${READ_ALOUD_MAX_OUTPUT_BYTES:-21474836480}",
+    "READ_ALOUD_WORKER_TOKEN": "${READ_ALOUD_WORKER_TOKEN:-}",
+    "READ_ALOUD_WORKER_TOKEN_FILE": "${READ_ALOUD_WORKER_TOKEN_FILE:-}",
+    "READ_ALOUD_WORKER_URL": "${READ_ALOUD_WORKER_URL:-}",
+    "SETUP_BOOTSTRAP_TOKEN": "${SETUP_BOOTSTRAP_TOKEN?required}",
+    "TZ": "${TZ:-UTC}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "CHOWN",
+      "DAC_OVERRIDE",
+      "FOWNER",
+      "SETGID",
+      "SETUID"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "init": true,
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp"
+    ],
+    "stopGracePeriod": "30s"
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${APP_PORT:-3000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "${BOOKS_HOST_PATH:-../../../books}",
+      "target": "/books"
+    },
+    {
+      "source": "../../../data/app",
+      "target": "/data"
+    }
+  ]
+}

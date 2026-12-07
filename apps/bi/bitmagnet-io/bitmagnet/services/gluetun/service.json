@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "gluetun",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 4001,
+  "image": "qmcgaw/gluetun:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "VPN_SERVICE_PROVIDER": "your_vpn_provider"
+  },
+  "restart": "always",
+  "container": {
+    "capAdd": [
+      "NET_ADMIN"
+    ],
+    "extraHosts": [
+      "postgres:192.168.55.11"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 3333,
+      "publish": "3333"
+    },
+    {
+      "port": 3334,
+      "publish": "3334"
+    },
+    {
+      "port": 3334,
+      "publish": "3334",
+      "protocol": "udp"
+    }
+  ]
+}

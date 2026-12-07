@@ -1,0 +1,42 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pocket-id",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-jh5klt",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "healthCheck": {
+    "command": [
+      "/app/pocket-id",
+      "healthcheck"
+    ],
+    "interval": 90,
+    "timeout": 5,
+    "retries": 2,
+    "startPeriod": 10
+  },
+  "image": "pocketid/pocket-id:v3",
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 1411,
+      "publish": "1411"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "pocket-id-data",
+      "target": "/app/data",
+      "name": "flisk-crawl-jh5klt_pocket-id-data"
+    },
+    {
+      "source": "pocket-id-cache",
+      "target": "/app/cache",
+      "name": "flisk-crawl-jh5klt_pocket-id-cache"
+    }
+  ]
+}

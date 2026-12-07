@@ -1,0 +1,7 @@
+{
+  "name": "@igorkha/grafana-mikrotik",
+  "description": "🔰 Grafana dashboard for Mikrotik/routerOS [Prometheus, SNMP]",
+  "repository": "https://github.com/IgorKha/Grafana-Mikrotik",
+  "license": "GPL-3.0",
+  "sourceCommit": "da35426cfddf3ce0a664fe6adc79d9d2e6766a4e"
+}

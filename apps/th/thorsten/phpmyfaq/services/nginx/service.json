@@ -1,0 +1,45 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4003,
+  "image": "nginx:1.31.9",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "php-fpm"
+  ],
+  "restart": "always",
+  "profiles": [
+    "nginx"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../phpmyfaq",
+      "target": "/var/www/html"
+    },
+    {
+      "source": "../../../.docker/nginx/default.conf",
+      "target": "/etc/nginx/conf.d/default.conf"
+    },
+    {
+      "source": "../../../.docker/cert.pem",
+      "target": "/etc/ssl/cert.pem"
+    },
+    {
+      "source": "../../../.docker/cert-key.pem",
+      "target": "/etc/ssl/cert-key.pem"
+    }
+  ]
+}

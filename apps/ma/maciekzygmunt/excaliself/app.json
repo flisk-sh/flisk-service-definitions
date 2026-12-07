@@ -1,0 +1,7 @@
+{
+  "name": "@maciekzygmunt/excaliself",
+  "description": "Your team's whiteboard, on your server. Self-hosted Excalidraw with accounts, folders, and search.",
+  "repository": "https://github.com/maciekzygmunt/excaliself",
+  "license": "MIT",
+  "sourceCommit": "75ec99a7292a56aba447ed701bc3f816742b02f4"
+}

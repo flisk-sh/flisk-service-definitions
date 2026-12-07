@@ -1,0 +1,7 @@
+{
+  "name": "@degoog-org/degoog",
+  "description": "Search engine aggregator with a comprehensive plugin/extension system",
+  "repository": "https://github.com/degoog-org/degoog",
+  "license": "AGPL-3.0",
+  "sourceCommit": "3a2854a02549c7879bea976b41ab3666bebd33e2"
+}

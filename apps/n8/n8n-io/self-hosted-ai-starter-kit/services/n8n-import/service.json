@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "n8n-import",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qkfquh",
+  "port": 4000,
+  "image": "n8nio/n8n:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "DB_POSTGRESDB_HOST": "postgres",
+    "DB_POSTGRESDB_PASSWORD": "${POSTGRES_PASSWORD}",
+    "DB_POSTGRESDB_USER": "${POSTGRES_USER}",
+    "DB_TYPE": "postgresdb",
+    "N8N_DIAGNOSTICS_ENABLED": "false",
+    "N8N_PERSONALIZATION_ENABLED": "false",
+    "OLLAMA_HOST": "${OLLAMA_HOST:-ollama:11434}"
+  },
+  "secrets": {
+    "required": [
+      "N8N_ENCRYPTION_KEY",
+      "N8N_USER_MANAGEMENT_JWT_SECRET"
+    ]
+  },
+  "restart": "no",
+  "container": {
+    "entrypoint": [
+      "/bin/sh"
+    ],
+    "command": [
+      "-c",
+      "if [ -z \"$(n8n list:workflow --onlyId)\" ]; then\n  n8n import:credentials --separate --input=/demo-data/credentials && \\\n  n8n import:workflow --separate --input=/demo-data/workflows\nelse\n  echo \"Workflows exist, skipping import\"\nfi\n"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../n8n/demo-data",
+      "target": "/demo-data"
+    }
+  ]
+}

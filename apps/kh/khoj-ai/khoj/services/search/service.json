@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "search",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-v87o1i",
+  "port": 4001,
+  "image": "docker.io/searxng/searxng:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "SEARXNG_BASE_URL": "http://localhost:8080/"
+  },
+  "volumes": [
+    {
+      "source": "khoj_search",
+      "target": "/etc/searxng",
+      "name": "flisk-crawl-v87o1i_khoj_search"
+    }
+  ]
+}

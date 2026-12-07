@@ -1,0 +1,28 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dec1ec",
+  "port": 4002,
+  "image": "reverfin/rever-api:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc",
+    "minio",
+    "redis"
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "celery",
+      "-A",
+      "rever",
+      "worker",
+      "--loglevel=info"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ]
+}

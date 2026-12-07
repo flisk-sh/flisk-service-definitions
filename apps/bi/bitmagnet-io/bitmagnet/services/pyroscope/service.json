@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pyroscope",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-5nwifn",
+  "port": 4040,
+  "healthCheckPath": "/",
+  "image": "grafana/pyroscope:latest",
+  "container": {
+    "command": [
+      "server"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 4040,
+      "publish": "4040"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../observability/pyroscope.config.yaml",
+      "target": "/etc/pyroscope/server.yaml"
+    },
+    {
+      "source": "../../../data/pyroscope",
+      "target": "/var/lib/pyroscope"
+    }
+  ]
+}

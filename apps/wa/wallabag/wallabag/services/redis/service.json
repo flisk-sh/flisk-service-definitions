@@ -1,0 +1,19 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dscdso",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "redis-cli",
+      "ping"
+    ],
+    "interval": 10,
+    "timeout": 3,
+    "retries": 3
+  },
+  "image": "redis:6-alpine",
+  "exposeViaProxy": false
+}

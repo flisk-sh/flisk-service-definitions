@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "snmp-exporter",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mvn8mv",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "prom/snmp-exporter",
+  "dependsOn": [
+    "prometheus"
+  ],
+  "restart": "always",
+  "container": {
+    "networkAliases": [
+      "snmp_exporter"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9116,
+      "publish": "9116"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../snmp",
+      "target": "/etc/snmp_exporter/"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-glieo8",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -U postgres"
+    ],
+    "interval": 5,
+    "timeout": 5,
+    "retries": 5
+  },
+  "image": "postgres:18",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "docuseal",
+    "POSTGRES_USER": "postgres"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../pg_data",
+      "target": "/var/lib/postgresql/18/docker"
+    }
+  ]
+}

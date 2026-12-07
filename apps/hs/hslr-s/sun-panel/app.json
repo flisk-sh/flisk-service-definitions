@@ -1,0 +1,7 @@
+{
+  "name": "@hslr-s/sun-panel",
+  "description": "A server, NAS navigation panel, Homepage, browser homepage. | 一个服务器、NAS导航面板、Homepage、浏览器首页。",
+  "repository": "https://github.com/hslr-s/sun-panel",
+  "license": "MIT",
+  "sourceCommit": "f3513c6992ebeadca666df240750d555f51b3763"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@rosehgal/trashemail",
+  "description": "A hosted disposable email telegram bot; Extremely privacy friendly; Proudly hosted for community.",
+  "repository": "https://github.com/rosehgal/TrashEmail",
+  "license": "Apache-2.0",
+  "sourceCommit": "c2783b85746249eb6b9e6e3a2623461b64367aaa"
+}

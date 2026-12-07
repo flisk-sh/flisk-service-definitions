@@ -1,0 +1,7 @@
+{
+  "name": "@navilg/media-stack",
+  "description": "A self-hosted stack for media management and streaming, with AI-powered movie and show recommendations. Includes Sonarr, Radarr, qBitTorrent, Prowlarr, Jellyfin, Seerr, Recommendarr, and VPN support.",
+  "repository": "https://github.com/navilg/media-stack",
+  "license": "GPL-3.0",
+  "sourceCommit": "2b26a06588784b391b0fb9b97be71bc3d5f7ef48"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "iptv-proxy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-3p6u1f",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "PORT": "8080",
+    "PROXY_HOSTNAME": "192.168.1.10",
+    "PROXY_USER": "family",
+    "XTREAM_BASE_URL": "http://provider.example:8080",
+    "XTREAM_USER": "xtream_user"
+  },
+  "secrets": {
+    "required": [
+      "PROXY_PASSWORD",
+      "XTREAM_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
+}

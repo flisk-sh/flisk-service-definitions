@@ -1,0 +1,45 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "api",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mataig",
+  "port": 4008,
+  "healthCheckPath": "/",
+  "buildContext": "../../../api",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "rabbitmq"
+  ],
+  "env": {
+    "BOSTON_ENABLED": "y",
+    "LOGGER_PRODUCER_URL": "http://logger:5001/api/v1/skipper/logger/log_producer",
+    "MOBILENET_ENABLED": "y",
+    "RABBITMQ_HOST": "rabbitmq",
+    "RABBITMQ_PORT": "5672",
+    "RABBITMQ_USER": "skipper",
+    "WORKFLOW_URL": "http://workflow:5000/api/v1/skipper/workflow/"
+  },
+  "secrets": {
+    "required": [
+      "RABBITMQ_BROKER",
+      "RABBITMQ_PASSWORD"
+    ]
+  },
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "uvicorn",
+      "endpoint:app",
+      "--port=8000",
+      "--host",
+      "0.0.0.0"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ]
+}

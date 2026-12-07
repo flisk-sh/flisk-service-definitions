@@ -1,0 +1,7 @@
+{
+  "name": "@chaitin/safeline",
+  "description": "SafeLine is a self-hosted WAF(Web Application Firewall) / reverse proxy to protect your web apps from attacks and exploits.",
+  "repository": "https://github.com/chaitin/SafeLine",
+  "license": "GPL-3.0",
+  "sourceCommit": "9b72ba6ad4d7e042e7a79ee2e062305179312c98"
+}

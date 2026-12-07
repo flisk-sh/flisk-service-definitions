@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "imgpush",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-w3usej",
+  "port": 5000,
+  "healthCheckPath": "/liveness",
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "curl localhost:5000/liveness -s -f -o /dev/null || exit 1"
+    ],
+    "interval": 30
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "5000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../app",
+      "target": "/app"
+    },
+    {
+      "source": "../../../images",
+      "target": "/images"
+    },
+    {
+      "source": "../../../cache",
+      "target": "/cache"
+    },
+    {
+      "source": "../../../local_cache",
+      "target": "/local_cache"
+    }
+  ]
+}

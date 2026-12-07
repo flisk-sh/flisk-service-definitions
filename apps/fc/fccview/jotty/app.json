@@ -1,0 +1,7 @@
+{
+  "name": "@fccview/jotty",
+  "description": "Lightweight but powerful alternative for managing your personal, file based, notes and checklists. ",
+  "repository": "https://github.com/fccview/jotty",
+  "license": "AGPL-3.0",
+  "sourceCommit": "76ac6b1bc28c4d951e8bd8ff22793834e6fbd621"
+}

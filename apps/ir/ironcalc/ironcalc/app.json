@@ -1,0 +1,7 @@
+{
+  "name": "@ironcalc/ironcalc",
+  "description": "Main engine of the IronCalc ecosystem",
+  "repository": "https://github.com/ironcalc/IronCalc",
+  "license": "Apache-2.0",
+  "sourceCommit": "b0b2b17e4f8e9e0bcd23470bd6b29275a7f8099b"
+}

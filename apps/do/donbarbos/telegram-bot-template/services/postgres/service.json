@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 5432,
+  "image": "postgres:14-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "PGDATA": "'/var/lib/postgresql/data/pgdata'",
+    "POSTGRES_DB": "${DB_NAME}",
+    "POSTGRES_PASSWORD": "${DB_PASS}",
+    "POSTGRES_USER": "${DB_USER}"
+  },
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "postgres-data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-dnwqtf_postgres-data"
+    }
+  ]
+}

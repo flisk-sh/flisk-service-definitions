@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "detect",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-2xtuxz",
+  "port": 4001,
+  "image": "${IMAGE_PREFIX}/safeline-detector${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG}",
+  "exposeViaProxy": false,
+  "env": {
+    "LOG_DIR": "/logs/detector"
+  },
+  "restart": "always"
+}

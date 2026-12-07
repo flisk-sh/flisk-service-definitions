@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "swirl",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ag4gym",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "cuigh/swirl",
+  "env": {
+    "AGENTS": "swirl_manager_agent,swirl_worker_agent",
+    "DB_ADDRESS": "mongodb://<database_address>",
+    "DOCKER_ENDPOINT": "tcp://swirl_manager_agent:2375"
+  },
+  "extraPorts": [
+    {
+      "port": 8001,
+      "publish": "8001"
+    }
+  ]
+}

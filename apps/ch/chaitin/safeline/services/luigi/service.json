@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "luigi",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-2xtuxz",
+  "port": 4003,
+  "image": "${IMAGE_PREFIX}/safeline-luigi${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG}",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "detect",
+    "mgt"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "100m",
+      "max-file": "5"
+    }
+  },
+  "env": {
+    "MGT_IP": "${SUBNET_PREFIX}.4"
+  },
+  "secrets": {
+    "required": [
+      "LUIGI_PG"
+    ]
+  },
+  "restart": "always"
+}

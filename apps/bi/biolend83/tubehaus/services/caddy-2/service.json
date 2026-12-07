@@ -1,0 +1,46 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "caddy-2",
+  "appType": "bring-your-own",
+  "stack": "tubehaus",
+  "port": 4004,
+  "image": "caddy:2",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "tubehaus-2"
+  ],
+  "env": {
+    "TUBEHAUS_SITE": "${TUBEHAUS_SITE}",
+    "TUBEHAUS_AUTH": "${TUBEHAUS_AUTH:-none}",
+    "TUBEHAUS_USER": "${TUBEHAUS_USER:-}",
+    "TUBEHAUS_PASSWORD_HASH": "${TUBEHAUS_PASSWORD_HASH:-}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "${TUBEHAUS_HTTP_BIND:-80}"
+    },
+    {
+      "port": 443,
+      "publish": "${TUBEHAUS_HTTPS_BIND:-443}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../deploy/Caddyfile.docker",
+      "target": "/etc/caddy/Caddyfile",
+      "readOnly": true
+    },
+    {
+      "source": "../../../web",
+      "target": "/srv/web",
+      "readOnly": true
+    },
+    {
+      "source": "caddy-data",
+      "target": "/data"
+    }
+  ]
+}

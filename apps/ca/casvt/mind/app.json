@@ -1,0 +1,7 @@
+{
+  "name": "@casvt/mind",
+  "description": "A simple self hosted reminder application that can send push notifications to your device. Set the reminder and forget about it!",
+  "repository": "https://github.com/Casvt/MIND",
+  "license": "GPL-3.0",
+  "sourceCommit": "866dfa24dc73fb384df19214c0865b01ec982376"
+}

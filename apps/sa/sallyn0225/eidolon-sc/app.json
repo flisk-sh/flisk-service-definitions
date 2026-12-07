@@ -1,0 +1,7 @@
+{
+  "name": "@sallyn0225/eidolon-sc",
+  "description": "和《偶像大师 闪耀色彩》偶像实时语音/文字对话的 AI 分身：日语原声 + 中文字幕、回忆原作剧情、跨角色共享记忆；支持 Google/GitHub 登录与自带密钥，Docker Compose 一键部署（参考 LAPLACE Eidolon）",
+  "repository": "https://github.com/Sallyn0225/eidolon-sc",
+  "license": "AGPL-3.0",
+  "sourceCommit": "46924bbbf8fbcf8c5fb966320e5edc852e3a33c6"
+}

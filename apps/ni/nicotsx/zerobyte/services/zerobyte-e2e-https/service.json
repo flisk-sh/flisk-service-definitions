@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "zerobyte-e2e-https",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zi0mu6",
+  "port": 5558,
+  "healthCheckPath": "/",
+  "image": "caddy:2-alpine",
+  "dependsOn": [
+    "zerobyte-e2e-proxied"
+  ],
+  "extraPorts": [
+    {
+      "port": 5558,
+      "publish": "5558"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../playwright/reverse-proxy/Caddyfile",
+      "target": "/etc/caddy/Caddyfile",
+      "readOnly": true
+    }
+  ]
+}

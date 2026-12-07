@@ -1,0 +1,20 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vectr-postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-29lzay",
+  "port": 5432,
+  "image": "postgres:15-alpine",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "vectr-rdb",
+      "target": "/var/lib/postgresql/data/"
+    }
+  ]
+}

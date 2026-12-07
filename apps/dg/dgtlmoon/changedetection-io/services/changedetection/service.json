@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "changedetection",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-q5fw8c",
+  "port": 5000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/dgtlmoon/changedetection.io",
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 5000
+    }
+  ],
+  "volumes": [
+    {
+      "source": "changedetection-data",
+      "target": "/datastore",
+      "name": "flisk-crawl-q5fw8c_changedetection-data"
+    }
+  ]
+}

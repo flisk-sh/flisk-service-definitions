@@ -1,0 +1,7 @@
+{
+  "name": "@smilyorg/photofield",
+  "description": " A self-hosted non-invasive single-binary photo gallery with a focus on speed and simplicity.",
+  "repository": "https://github.com/SmilyOrg/photofield",
+  "license": "MIT",
+  "sourceCommit": "a0e647a0fa15ee235a29762b5d6678236142f101"
+}

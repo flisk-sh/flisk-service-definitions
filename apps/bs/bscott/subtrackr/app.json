@@ -1,0 +1,7 @@
+{
+  "name": "@bscott/subtrackr",
+  "description": "Self-hosted Subscription Tracker",
+  "repository": "https://github.com/bscott/subtrackr",
+  "license": "AGPL-3.0",
+  "sourceCommit": "9ad5b43bdfcd3cc392dce9894f5d64830ccf0dc8"
+}

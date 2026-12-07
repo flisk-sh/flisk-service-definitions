@@ -1,0 +1,69 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ph-intercept",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qk78rr",
+  "port": 4653,
+  "healthCheckPath": "/api/2p/status",
+  "healthCheck": {
+    "command": [
+      "wget",
+      "--spider",
+      "-q",
+      "-T",
+      "2",
+      "http://127.0.0.1:4653/api/2p/status"
+    ],
+    "interval": 30,
+    "timeout": 3,
+    "retries": 3,
+    "startPeriod": 20
+  },
+  "image": "ghcr.io/m00grin/ph-intercept:latest",
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "10m",
+      "max-file": "3"
+    }
+  },
+  "env": {
+    "BG_IMAGE": "",
+    "BG_MODE": "starfield",
+    "BLOCKER_PASSWORD": "${BLOCKER_PASSWORD}",
+    "BLOCKER_URL": "http://CHANGE.ME",
+    "BLOCKER_VERIFY_SSL": "true",
+    "RETURN_URL": "",
+    "SKY_PRESET": "summer_triangle"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "cpus": 1,
+    "memory": "128m"
+  },
+  "extraPorts": [
+    {
+      "port": 4653,
+      "publish": "4653"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../bg",
+      "target": "/app/static/bg"
+    },
+    {
+      "source": "data",
+      "target": "/app/data",
+      "name": "flisk-crawl-qk78rr_data"
+    }
+  ]
+}

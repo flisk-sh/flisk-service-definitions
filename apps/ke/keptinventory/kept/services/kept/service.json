@@ -1,0 +1,124 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kept",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1qfap2",
+  "port": 4004,
+  "healthCheckPath": "/",
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "dependsOn": [
+    "db-svc",
+    "migrate"
+  ],
+  "env": {
+    "KEPT_ALLOW_DOWNGRADE": "${KEPT_ALLOW_DOWNGRADE:-}",
+    "KEPT_AUTH_SECRET": "${KEPT_AUTH_SECRET:-}",
+    "KEPT_BACKUP_DIR": "${KEPT_BACKUP_DIR:-}",
+    "KEPT_BACKUP_KEEP_DAILY": "${KEPT_BACKUP_KEEP_DAILY:-}",
+    "KEPT_BACKUP_KEEP_MONTHLY": "${KEPT_BACKUP_KEEP_MONTHLY:-}",
+    "KEPT_BACKUP_KEEP_WEEKLY": "${KEPT_BACKUP_KEEP_WEEKLY:-}",
+    "KEPT_BACKUP_PASSWORD": "${KEPT_BACKUP_PASSWORD:-}",
+    "KEPT_BACKUP_S3_ACCESS_KEY_ID": "${KEPT_BACKUP_S3_ACCESS_KEY_ID:-}",
+    "KEPT_BACKUP_S3_BUCKET": "${KEPT_BACKUP_S3_BUCKET:-}",
+    "KEPT_BACKUP_S3_ENDPOINT": "${KEPT_BACKUP_S3_ENDPOINT:-}",
+    "KEPT_BACKUP_S3_FORCE_PATH_STYLE": "${KEPT_BACKUP_S3_FORCE_PATH_STYLE:-}",
+    "KEPT_BACKUP_S3_PREFIX": "${KEPT_BACKUP_S3_PREFIX:-}",
+    "KEPT_BACKUP_S3_REGION": "${KEPT_BACKUP_S3_REGION:-}",
+    "KEPT_BACKUP_S3_SECRET_ACCESS_KEY": "${KEPT_BACKUP_S3_SECRET_ACCESS_KEY:-}",
+    "KEPT_BACKUP_SFTP": "${KEPT_BACKUP_SFTP:-}",
+    "KEPT_BACKUP_SFTP_KEY_FILE": "${KEPT_BACKUP_SFTP_KEY_FILE:-}",
+    "KEPT_BACKUP_SFTP_KNOWN_HOSTS": "${KEPT_BACKUP_SFTP_KNOWN_HOSTS:-}",
+    "KEPT_BACKUP_TIME": "${KEPT_BACKUP_TIME:-}",
+    "KEPT_BARCODE_CONTACT": "${KEPT_BARCODE_CONTACT:-}",
+    "KEPT_BARCODE_LOOKUP": "${KEPT_BARCODE_LOOKUP:-}",
+    "KEPT_DB_APP_PASSWORD_FILE": "/config/database/kept_app",
+    "KEPT_DB_AUTH_PASSWORD_FILE": "/config/database/kept_auth",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
+    "KEPT_DB_SYSTEM_PASSWORD_FILE": "/config/database/kept_system",
+    "KEPT_EMBEDDINGS": "${KEPT_EMBEDDINGS:-}",
+    "KEPT_EXTRA_ADDRESSES": "${KEPT_EXTRA_ADDRESSES:-}",
+    "KEPT_GOOGLE_CLIENT_ID": "${KEPT_GOOGLE_CLIENT_ID:-}",
+    "KEPT_GOOGLE_CLIENT_SECRET": "${KEPT_GOOGLE_CLIENT_SECRET:-}",
+    "KEPT_HSTS": "${KEPT_HSTS:-}",
+    "KEPT_HTTP_SIGN_IN_DAYS": "${KEPT_HTTP_SIGN_IN_DAYS:-}",
+    "KEPT_IMAGE_CONCURRENCY": "${KEPT_IMAGE_CONCURRENCY:-}",
+    "KEPT_LOG_FORMAT": "${KEPT_LOG_FORMAT:-json}",
+    "KEPT_LOG_LEVEL": "${KEPT_LOG_LEVEL:-info}",
+    "KEPT_MAX_FILE_MB": "${KEPT_MAX_FILE_MB:-}",
+    "KEPT_METRICS_TOKEN": "${KEPT_METRICS_TOKEN:-}",
+    "KEPT_OIDC_AUTOPROVISION_DOMAINS": "${KEPT_OIDC_AUTOPROVISION_DOMAINS:-}",
+    "KEPT_OIDC_AUTOPROVISION_GROUPS": "${KEPT_OIDC_AUTOPROVISION_GROUPS:-}",
+    "KEPT_OIDC_CLIENT_ID": "${KEPT_OIDC_CLIENT_ID:-}",
+    "KEPT_OIDC_CLIENT_SECRET": "${KEPT_OIDC_CLIENT_SECRET:-}",
+    "KEPT_OIDC_GROUPS_CLAIM": "${KEPT_OIDC_GROUPS_CLAIM:-}",
+    "KEPT_OIDC_ISSUER": "${KEPT_OIDC_ISSUER:-}",
+    "KEPT_OIDC_NAME": "${KEPT_OIDC_NAME:-}",
+    "KEPT_OIDC_SCOPES": "${KEPT_OIDC_SCOPES:-}",
+    "KEPT_PUBLIC_URL": "${KEPT_PUBLIC_URL:-}",
+    "KEPT_S3_ACCESS_KEY_ID": "${KEPT_S3_ACCESS_KEY_ID:-}",
+    "KEPT_S3_BUCKET": "${KEPT_S3_BUCKET:-}",
+    "KEPT_S3_ENDPOINT": "${KEPT_S3_ENDPOINT:-}",
+    "KEPT_S3_FORCE_PATH_STYLE": "${KEPT_S3_FORCE_PATH_STYLE:-}",
+    "KEPT_S3_PUBLIC_ENDPOINT": "${KEPT_S3_PUBLIC_ENDPOINT:-}",
+    "KEPT_S3_REGION": "${KEPT_S3_REGION:-}",
+    "KEPT_S3_SECRET_ACCESS_KEY": "${KEPT_S3_SECRET_ACCESS_KEY:-}",
+    "KEPT_SECRET_KEY": "${KEPT_SECRET_KEY:-}",
+    "KEPT_SETUP_CODE": "${KEPT_SETUP_CODE:-}",
+    "KEPT_SIGNUP_OPEN": "${KEPT_SIGNUP_OPEN:-}",
+    "KEPT_SMTP_FROM": "${KEPT_SMTP_FROM:-}",
+    "KEPT_SMTP_URL": "${KEPT_SMTP_URL:-}",
+    "KEPT_STORAGE": "${KEPT_STORAGE:-local}",
+    "KEPT_TRUSTED_PROXIES": "${KEPT_TRUSTED_PROXIES:-}",
+    "KEPT_UPDATE_CHECK": "${KEPT_UPDATE_CHECK:-}",
+    "KEPT_VAPID_PRIVATE_KEY": "${KEPT_VAPID_PRIVATE_KEY:-}",
+    "KEPT_VAPID_PUBLIC_KEY": "${KEPT_VAPID_PUBLIC_KEY:-}",
+    "KEPT_VAPID_SUBJECT": "${KEPT_VAPID_SUBJECT:-}",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "${OTEL_EXPORTER_OTLP_ENDPOINT:-}"
+  },
+  "secrets": {
+    "required": [
+      "KEPT_AUTH_DATABASE_URL",
+      "KEPT_DATABASE_URL",
+      "KEPT_OWNER_DATABASE_URL",
+      "KEPT_SYSTEM_DATABASE_URL"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "${KEPT_HTTP_PORT:-8080}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "kept-data",
+      "target": "/data",
+      "name": "kept_kept-data"
+    },
+    {
+      "source": "kept-config",
+      "target": "/config",
+      "name": "kept_kept-config"
+    },
+    {
+      "source": "kept-owner",
+      "target": "/owner",
+      "readOnly": true,
+      "name": "kept_kept-owner"
+    }
+  ]
+}

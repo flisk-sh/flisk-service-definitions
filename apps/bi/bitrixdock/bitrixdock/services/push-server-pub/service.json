@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "push-server-pub",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hhi4xd",
+  "port": 4001,
+  "image": "ikarpovich/bitrix-push-server",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "redis"
+  ],
+  "env": {
+    "LISTEN_HOSTNAME": "0.0.0.0",
+    "LISTEN_PORT": "8010",
+    "MODE": "pub",
+    "REDIS_HOST": "redis"
+  },
+  "secrets": {
+    "required": [
+      "SECURITY_KEY"
+    ]
+  },
+  "profiles": [
+    "push"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pgadmin",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tebxnn",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "dpage/pgadmin4:latest",
+  "dependsOn": [
+    "postgres"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "50m"
+    }
+  },
+  "env": {
+    "PGADMIN_DEFAULT_EMAIL": "admin@admin.com"
+  },
+  "secrets": {
+    "required": [
+      "PGADMIN_DEFAULT_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "1801"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "pgadmin",
+      "target": "/var/lib/pgadmin",
+      "name": "flisk-crawl-tebxnn_pgadmin"
+    }
+  ]
+}

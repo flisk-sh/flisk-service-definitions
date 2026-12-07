@@ -1,0 +1,17 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "proxy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-fs8ny4",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "guysoft/ownphotos-proxy",
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "3000"
+    }
+  ]
+}

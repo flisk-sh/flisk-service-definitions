@@ -1,0 +1,42 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "init",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-1qfap2",
+  "port": 4002,
+  "healthCheck": false,
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "exposeViaProxy": false,
+  "restart": "no",
+  "container": {
+    "entrypoint": [
+      "kept",
+      "init"
+    ],
+    "capAdd": [
+      "CHOWN",
+      "DAC_OVERRIDE"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "user": "0:0",
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp"
+    ]
+  },
+  "profiles": [
+    "init"
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/install"
+    }
+  ]
+}

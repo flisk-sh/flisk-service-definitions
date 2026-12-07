@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "caddy",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bbkwzi",
+  "port": 4001,
+  "image": "caddy:2",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "tubehaus-2"
+  ],
+  "env": {
+    "TUBEHAUS_AUTH": "${TUBEHAUS_AUTH:-auto}",
+    "TUBEHAUS_PASSWORD_HASH": "${TUBEHAUS_PASSWORD_HASH:-}",
+    "TUBEHAUS_SITE": "${TUBEHAUS_SITE}",
+    "TUBEHAUS_USER": "${TUBEHAUS_USER:-}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "${TUBEHAUS_HTTP_BIND:-80}"
+    },
+    {
+      "port": 443,
+      "publish": "${TUBEHAUS_HTTPS_BIND:-443}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "caddy-data",
+      "target": "/data",
+      "name": "flisk-crawl-bbkwzi_caddy-data"
+    }
+  ]
+}

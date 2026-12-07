@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "nginx-aspnet-mysql",
+  "port": 4001,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "healthcheck.sh --connect --innodb_initialized || mysqladmin ping -h 127.0.0.1 --password=\"$$(cat /run/secrets/db-password)\" --silent"
+    ],
+    "interval": 3,
+    "retries": 5,
+    "startPeriod": 30
+  },
+  "image": "mariadb:11.8",
+  "exposeViaProxy": false,
+  "env": {
+    "MARIADB_AUTO_UPGRADE": "1",
+    "MYSQL_DATABASE": "example",
+    "MYSQL_ROOT_PASSWORD_FILE": "/run/secrets/db-password"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "--default-authentication-plugin=mysql_native_password"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "db-data",
+      "target": "/var/lib/mysql",
+      "name": "nginx-aspnet-mysql_db-data"
+    }
+  ]
+}

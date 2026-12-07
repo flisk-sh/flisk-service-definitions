@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "dockerify-android",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-a5ik0t",
+  "port": 5555,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "ARM_TRANSLATION": "1",
+    "DNS": "one.one.one.one",
+    "GAPPS_SETUP": "0",
+    "ROOT_SETUP": "0"
+  },
+  "extraPorts": [
+    {
+      "port": 5555,
+      "publish": "5555"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/data"
+    },
+    {
+      "source": "../../../extras",
+      "target": "/extras"
+    }
+  ]
+}

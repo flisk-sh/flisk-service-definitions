@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "linkwarden",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yra3vt",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/linkwarden/linkwarden:latest",
+  "dependsOn": [
+    "meilisearch",
+    "postgres"
+  ],
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/data/data"
+    }
+  ]
+}

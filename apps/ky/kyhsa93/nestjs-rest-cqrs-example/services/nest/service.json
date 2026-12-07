@@ -1,0 +1,59 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nest",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-7zljma",
+  "port": 5000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile.dev",
+  "dependsOn": [
+    "database",
+    "localstack"
+  ],
+  "env": {
+    "AWS_ENDPOINT": "http://localstack:4566",
+    "AWS_REGION": "ap-northeast-2",
+    "AWS_SQS_QUEUE_URL": "http://localstack:4566/000000000000/example",
+    "DATABASE_HOST": "database",
+    "DATABASE_LOGGING": "true",
+    "DATABASE_NAME": "nest",
+    "DATABASE_PORT": "3306",
+    "DATABASE_SYNC": "true",
+    "EMAIL": "no-reply@example.com",
+    "NODE_ENV": "development",
+    "PORT": "5000",
+    "SQS_DOMAIN_EVENT_QUEUE_URL": "http://localstack:4566/000000000000/domain-events"
+  },
+  "secrets": {
+    "required": [
+      "AWS_ACCESS_KEY_ID",
+      "AWS_SECRET_ACCESS_KEY",
+      "DATABASE_SECRET_ID"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "5000"
+    },
+    {
+      "port": 9229,
+      "publish": "9229"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../src",
+      "target": "/app/src",
+      "readOnly": true
+    },
+    {
+      "source": "../../../libs",
+      "target": "/app/libs",
+      "readOnly": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "base",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "docker/base.dockerfile",
+  "exposeViaProxy": false,
+  "profiles": [
+    "build-only"
+  ]
+}

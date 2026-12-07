@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "account-db",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4010,
+  "image": "postgres:14.0",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "rasadov",
+    "POSTGRES_USER": "rasadov"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "networkAliases": [
+      "account_db"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "account_db_data",
+      "target": "/var/lib/postgresql/data",
+      "name": "flisk-crawl-wnr3j8_account_db_data"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "flowplan",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xbpb43",
+  "port": 4006,
+  "healthCheckPath": "/api/health",
+  "healthCheck": {
+    "command": [
+      "node",
+      "-e",
+      "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+    ],
+    "interval": 30,
+    "timeout": 5,
+    "retries": 3,
+    "startPeriod": 20
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "FLOWPLAN_DATA_DIR": "/app/data",
+    "FLOWPLAN_INSTALL_METHOD": "${FLOWPLAN_INSTALL_METHOD:-docker-compose}"
+  },
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000
+    }
+  ],
+  "volumes": [
+    {
+      "source": "flowplan-data",
+      "target": "/app/data",
+      "name": "flisk-crawl-xbpb43_flowplan-data"
+    },
+    {
+      "source": "call-recordings",
+      "target": "/app/call-recordings",
+      "name": "flisk-crawl-xbpb43_call-recordings"
+    }
+  ]
+}

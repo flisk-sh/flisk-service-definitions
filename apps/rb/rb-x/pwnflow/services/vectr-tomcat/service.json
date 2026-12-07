@@ -1,0 +1,47 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vectr-tomcat",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-29lzay",
+  "port": 4002,
+  "image": "securityriskadvisors/vectr_tomcat:9.9.0",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "vectr-postgres"
+  ],
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "vectr-resources",
+      "target": "/opt/vectr/resources"
+    },
+    {
+      "source": "vectr-cert",
+      "target": "/opt/vectr/cert"
+    },
+    {
+      "source": "../../../user",
+      "target": "/opt/vectr/user"
+    },
+    {
+      "source": "vectr-logs",
+      "target": "/opt/vectr/logs"
+    },
+    {
+      "source": "builder-runtimes",
+      "target": "/opt/vectr/rta"
+    },
+    {
+      "source": "vectr-static",
+      "target": "/opt/vectr/static"
+    },
+    {
+      "source": "vectr-icon-uploads",
+      "target": "/opt/vectr/icons"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@aceberg/exercisediary",
+  "description": "Workout diary with GitHub-style year visualization",
+  "repository": "https://github.com/aceberg/ExerciseDiary",
+  "license": "MIT",
+  "sourceCommit": "02b382a71aadf78083f4789640cac5e3054ab45c"
+}

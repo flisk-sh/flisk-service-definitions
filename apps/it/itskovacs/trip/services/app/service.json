@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zrvav4",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/itskovacs/trip:1",
+  "container": {
+    "command": [
+      "fastapi",
+      "run",
+      "/app/trip/main.py",
+      "--host",
+      "0.0.0.0"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 8000,
+      "hostPort": 8080
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../storage",
+      "target": "/app/storage"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nanobot-gateway",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-brxg6m",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "NANOBOT_CHANNELS": "${NANOBOT_CHANNELS:-whatsapp}"
+  },
+  "env": {
+    "NANOBOT_DOCKER_BOOTSTRAP": "1",
+    "NANOBOT_WEB_TOKEN": "${NANOBOT_WEB_TOKEN:-}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "gateway"
+    ],
+    "capAdd": [
+      "CHOWN",
+      "SETGID",
+      "SETUID"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "cpus": 1,
+    "memory": "1G"
+  },
+  "extraPorts": [
+    {
+      "port": 18790
+    },
+    {
+      "port": 8765,
+      "publish": "8765"
+    }
+  ]
+}

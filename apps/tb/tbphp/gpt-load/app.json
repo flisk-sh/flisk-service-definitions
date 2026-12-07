@@ -1,0 +1,7 @@
+{
+  "name": "@tbphp/gpt-load",
+  "description": "Self-hosted AI gateway for multi-channel, multi-credential setups — API keys and subscription accounts, scheduling, failover, request logs and usage. 自托管 AI 网关：多渠道多凭据统一接入，含密钥与订阅账号、调度容错、日志与用量。",
+  "repository": "https://github.com/tbphp/gpt-load",
+  "license": "MIT",
+  "sourceCommit": "24c1812da823e7aabf9f690730a070cef34282eb"
+}

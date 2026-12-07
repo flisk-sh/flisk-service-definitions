@@ -1,0 +1,7 @@
+{
+  "name": "@jammsen/docker-palworld-dedicated-server",
+  "description": "Docker container to easily provision and manage Palworld Dedicated Server",
+  "repository": "https://github.com/jammsen/docker-palworld-dedicated-server",
+  "license": "MIT",
+  "sourceCommit": "5d4db7d4b64db4b5895ed26b4d7326058f29ce42"
+}

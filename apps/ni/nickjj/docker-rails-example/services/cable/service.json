@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "cable",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-n68pxp",
+  "port": 4005,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "postgres",
+    "redis"
+  ],
+  "buildArgs": {
+    "APP_UID": "${UID:-1000}",
+    "APP_GID": "${GID:-1000}",
+    "RAILS_ENV": "${RAILS_ENV:-production}",
+    "NODE_ENV": "${NODE_ENV:-production}"
+  },
+  "container": {
+    "entrypoint": [],
+    "command": [
+      "puma",
+      "-p",
+      "28080",
+      "cable/config.ru"
+    ],
+    "stopGracePeriod": "3s"
+  },
+  "profiles": [
+    "cable"
+  ],
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 28080,
+      "publish": "${DOCKER_CABLE_PORT_FORWARD:-127.0.0.1:28080}"
+    }
+  ]
+}

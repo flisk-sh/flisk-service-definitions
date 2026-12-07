@@ -1,0 +1,39 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "zerobyte-dev",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-zi0mu6",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "capAdd": [
+      "SYS_ADMIN"
+    ]
+  },
+  "envFile": [
+    "../../../.env.local"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "${PORT:-3000}"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../app",
+      "target": "/app/app"
+    },
+    {
+      "source": "../../../tmp",
+      "target": "/test-data"
+    }
+  ]
+}

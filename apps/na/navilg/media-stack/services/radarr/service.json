@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "radarr",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-hce4rg",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "linuxserver/radarr:6.4.4",
+  "env": {
+    "PGID": "1000",
+    "PUID": "1000",
+    "TZ": "UTC"
+  },
+  "restart": "unless-stopped",
+  "profiles": [
+    "vpn",
+    "no-vpn"
+  ],
+  "extraPorts": [
+    {
+      "port": 7878,
+      "publish": "7878"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "radarr-config",
+      "target": "/config",
+      "name": "media-stack_radarr-config"
+    },
+    {
+      "source": "torrent-downloads",
+      "target": "/downloads",
+      "name": "media-stack_torrent-downloads"
+    }
+  ]
+}

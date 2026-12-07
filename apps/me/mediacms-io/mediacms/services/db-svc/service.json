@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-gjesfc",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5
+  },
+  "image": "postgres:17.2-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "mediacms",
+    "POSTGRES_USER": "mediacms",
+    "TZ": "Europe/London"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "always"
+}

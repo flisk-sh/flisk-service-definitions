@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "admin",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-dnwqtf",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "./admin/Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "bot"
+  ],
+  "restart": "always",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../../admin",
+      "target": "/usr/src/app/admin"
+    }
+  ]
+}

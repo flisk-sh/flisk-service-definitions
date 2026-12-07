@@ -1,0 +1,80 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frankenphp",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4006,
+  "buildContext": "../../../.docker/frankenphp",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "elasticsearch",
+    "mariadb",
+    "opensearch",
+    "pnpm",
+    "postgres",
+    "redis"
+  ],
+  "env": {
+    "ELASTICSEARCH_BASE_URI": "http://elasticsearch:9200",
+    "FRANKENPHP_WORKER_MODE": "${FRANKENPHP_WORKER_MODE:-false}",
+    "OPENSEARCH_BASE_URI": "http://opensearch:9201",
+    "PHP_ERROR_REPORTING": "E_ALL",
+    "PHP_LOG_ERRORS": "On",
+    "PMF_DB_HOST": "db",
+    "PMF_DB_NAME": "phpmyfaq",
+    "PMF_DB_USER": "phpmyfaq",
+    "PMF_DISABLE_HTACCESS": "",
+    "PMF_ENABLE_UPLOADS": "On",
+    "PMF_MEMORY_LIMIT": "2048M",
+    "PMF_TIMEZONE": "Europe/Berlin",
+    "SEARCH_WAIT_TIMEOUT": "30"
+  },
+  "secrets": {
+    "required": [
+      "PMF_DB_PASS"
+    ]
+  },
+  "restart": "always",
+  "profiles": [
+    "frankenphp"
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    },
+    {
+      "port": 443,
+      "publish": "443",
+      "protocol": "udp"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../phpmyfaq",
+      "target": "/var/www/html"
+    },
+    {
+      "source": "../../../.docker/cert.pem",
+      "target": "/etc/ssl/cert.pem"
+    },
+    {
+      "source": "../../../.docker/cert-key.pem",
+      "target": "/etc/ssl/cert-key.pem"
+    },
+    {
+      "source": "../../../volumes/caddy_data",
+      "target": "/data"
+    },
+    {
+      "source": "../../../volumes/caddy_config",
+      "target": "/config"
+    }
+  ]
+}

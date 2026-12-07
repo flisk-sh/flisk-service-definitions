@@ -1,0 +1,37 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-tteidq",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "mongodb"
+  ],
+  "env": {
+    "MONGODB_URI": "mongodb://127.0.0.1:27017/astroluma",
+    "NODE_ENV": "production",
+    "PORT": "8000"
+  },
+  "secrets": {
+    "required": [
+      "SECRET_KEY"
+    ]
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "uploads_data",
+      "target": "/app/storage/uploads",
+      "name": "flisk-crawl-tteidq_uploads_data"
+    },
+    {
+      "source": "uploads_app",
+      "target": "/app/storage/apps",
+      "name": "flisk-crawl-tteidq_uploads_app"
+    }
+  ]
+}

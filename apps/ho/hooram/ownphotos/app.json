@@ -1,0 +1,7 @@
+{
+  "name": "@hooram/ownphotos",
+  "description": "Self hosted alternative to Google Photos ",
+  "repository": "https://github.com/hooram/ownphotos",
+  "license": "MIT",
+  "sourceCommit": "180de5746468ec64b725723e03657dc21317f3a9"
+}

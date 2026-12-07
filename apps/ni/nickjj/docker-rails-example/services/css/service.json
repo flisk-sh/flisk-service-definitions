@@ -1,0 +1,36 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "css",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-n68pxp",
+  "port": 4000,
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "APP_UID": "${UID:-1000}",
+    "APP_GID": "${GID:-1000}",
+    "RAILS_ENV": "${RAILS_ENV:-production}",
+    "NODE_ENV": "${NODE_ENV:-production}"
+  },
+  "container": {
+    "command": [
+      "yarn",
+      "build:css"
+    ],
+    "stopGracePeriod": "3s"
+  },
+  "profiles": [
+    "assets"
+  ],
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    }
+  ]
+}

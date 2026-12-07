@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "etl",
+  "appType": "bring-your-own",
+  "stack": "wasmedge-kafka-mysql",
+  "port": 4001,
+  "buildContext": "../../../etl",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "env": {
+    "KAFKA_URL": "kafka://redpanda:9092/order",
+    "RUST_BACKTRACE": "full",
+    "RUST_LOG": "info"
+  },
+  "secrets": {
+    "required": [
+      "DATABASE_URL"
+    ]
+  },
+  "restart": "unless-stopped"
+}

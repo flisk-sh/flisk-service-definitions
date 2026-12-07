@@ -1,0 +1,21 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "ollama",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-xbpb43",
+  "port": 4004,
+  "image": "ollama/ollama:latest",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "ai"
+  ],
+  "volumes": [
+    {
+      "source": "ollama-models",
+      "target": "/root/.ollama",
+      "name": "flisk-crawl-xbpb43_ollama-models"
+    }
+  ]
+}

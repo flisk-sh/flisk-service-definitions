@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "product-db",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-wnr3j8",
+  "port": 4006,
+  "image": "docker.elastic.co/elasticsearch/elasticsearch-oss:6.2.4",
+  "exposeViaProxy": false,
+  "env": {
+    "ES_JAVA_OPTS": "-Xms1g -Xmx1g"
+  },
+  "container": {
+    "networkAliases": [
+      "product_db"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "product_db_data",
+      "target": "/usr/share/elasticsearch/data",
+      "name": "flisk-crawl-wnr3j8_product_db_data"
+    }
+  ]
+}

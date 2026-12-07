@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "computer",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-v87o1i",
+  "port": 5900,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/khoj-ai/khoj-computer:latest",
+  "extraPorts": [
+    {
+      "port": 5900,
+      "publish": "5900"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "khoj_computer",
+      "target": "/home/operator",
+      "name": "flisk-crawl-v87o1i_khoj_computer"
+    }
+  ]
+}

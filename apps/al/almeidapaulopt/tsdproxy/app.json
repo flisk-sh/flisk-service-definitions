@@ -1,0 +1,7 @@
+{
+  "name": "@almeidapaulopt/tsdproxy",
+  "description": "Automatic Tailscale reverse proxy for Docker containers. Zero sidecars. Label-based config. Automatic HTTPS.",
+  "repository": "https://github.com/almeidapaulopt/tsdproxy",
+  "license": "MIT",
+  "sourceCommit": "cc0c124946d2a76b172fb9cd97cea1458f7a93a8"
+}

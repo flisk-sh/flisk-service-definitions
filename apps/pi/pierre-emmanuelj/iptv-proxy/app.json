@@ -1,0 +1,7 @@
+{
+  "name": "@pierre-emmanuelj/iptv-proxy",
+  "description": "IPTV reverse proxy for M3U/M3U8 playlists and Xtream Codes accounts, with HLS. One binary or Docker container.",
+  "repository": "https://github.com/pierre-emmanuelJ/iptv-proxy",
+  "license": "GPL-3.0",
+  "sourceCommit": "5be8deb39ab492a852e7fc8fd0958a137c753d58"
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-nflh5d",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "db-svc"
+  ],
+  "env": {
+    "APP_ENV": "local",
+    "DB_DATABASE": "samarium",
+    "DB_HOST": "db-svc",
+    "DB_USERNAME": "samarium_user"
+  },
+  "secrets": {
+    "required": [
+      "DB_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "laravel-storage",
+      "target": "/var/www/html/storage",
+      "name": "flisk-crawl-nflh5d_laravel-storage"
+    },
+    {
+      "source": "laravel-cache",
+      "target": "/var/www/html/bootstrap/cache",
+      "name": "flisk-crawl-nflh5d_laravel-cache"
+    },
+    {
+      "source": "../../..",
+      "target": "/var/www/html"
+    }
+  ]
+}

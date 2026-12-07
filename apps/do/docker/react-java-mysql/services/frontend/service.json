@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "react-java-mysql",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "buildContext": "../../../frontend",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    "backend"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../frontend/src",
+      "target": "/code/src"
+    }
+  ]
+}

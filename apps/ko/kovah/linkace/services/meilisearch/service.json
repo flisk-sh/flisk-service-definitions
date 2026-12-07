@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "meilisearch",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-f8oc4k",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "docker.io/getmeili/meilisearch:v1.16",
+  "env": {
+    "MEILI_ENV": "development",
+    "MEILI_NO_ANALYTICS": "true"
+  },
+  "extraPorts": [
+    {
+      "port": 7700
+    }
+  ],
+  "volumes": [
+    {
+      "source": "linkace-meilisearch",
+      "target": "/meili_data",
+      "name": "linkace_dev_linkace-meilisearch"
+    }
+  ]
+}

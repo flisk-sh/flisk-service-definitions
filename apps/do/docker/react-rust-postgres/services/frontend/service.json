@@ -1,0 +1,24 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "frontend",
+  "appType": "bring-your-own",
+  "stack": "react-rust-postgres",
+  "port": 4001,
+  "healthCheckPath": "/",
+  "buildContext": "../../../frontend",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../frontend/src",
+      "target": "/code/src",
+      "readOnly": true
+    }
+  ]
+}

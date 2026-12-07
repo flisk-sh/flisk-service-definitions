@@ -1,0 +1,38 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "bracket",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yu4j9g",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/evroon/bracket",
+  "dependsOn": [
+    "postgres"
+  ],
+  "env": {
+    "API_PREFIX": "/api",
+    "CORS_ORIGINS": "http://localhost:8400",
+    "ENVIRONMENT": "DEVELOPMENT",
+    "SERVE_FRONTEND": "true"
+  },
+  "secrets": {
+    "required": [
+      "PG_DSN"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 8400,
+      "publish": "8400"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "bracket_static_data",
+      "target": "/app/static",
+      "name": "flisk-crawl-yu4j9g_bracket_static_data"
+    }
+  ]
+}

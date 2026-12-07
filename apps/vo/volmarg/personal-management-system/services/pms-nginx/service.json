@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "pms-nginx",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-6zkjxg",
+  "port": 4003,
+  "healthCheckPath": "/",
+  "image": "yobasystems/alpine-nginx:stable",
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "8002"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/application"
+    },
+    {
+      "source": "../../../docker/nginx/nginx.conf",
+      "target": "/etc/nginx/nginx.conf"
+    }
+  ]
+}

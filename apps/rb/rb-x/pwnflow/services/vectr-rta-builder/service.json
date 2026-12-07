@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "vectr-rta-builder",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-29lzay",
+  "port": 4000,
+  "image": "securityriskadvisors/rta_builder:9.9.0",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "vectr-rta-redis"
+  ],
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "volumes": [
+    {
+      "source": "builder-runtimes",
+      "target": "/builds"
+    }
+  ]
+}

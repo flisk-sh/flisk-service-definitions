@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "sqlserver",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-lmk91q",
+  "port": 4012,
+  "healthCheckPath": "/",
+  "image": "mcr.microsoft.com/azure-sql-edge:1.0.7",
+  "env": {
+    "ACCEPT_EULA": "Y"
+  },
+  "secrets": {
+    "required": [
+      "MSSQL_SA_PASSWORD"
+    ]
+  },
+  "profiles": [
+    "mssql"
+  ],
+  "extraPorts": [
+    {
+      "port": 1433,
+      "publish": "1433"
+    }
+  ]
+}

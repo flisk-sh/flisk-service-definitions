@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-yu4j9g",
+  "port": 5432,
+  "image": "postgres",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "bracket_dev",
+    "POSTGRES_USER": "bracket_dev"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "bracket_pg_data",
+      "target": "/var/lib/postgresql",
+      "name": "flisk-crawl-yu4j9g_bracket_pg_data"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "celery-worker",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-gjesfc",
+  "port": 4001,
+  "image": "mediacms/mediacms:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "migrations"
+  ],
+  "env": {
+    "ENABLE_CELERY_BEAT": "no",
+    "ENABLE_MIGRATIONS": "no",
+    "ENABLE_NGINX": "no",
+    "ENABLE_UWSGI": "no"
+  },
+  "container": {
+    "networkAliases": [
+      "celery_worker"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/home/mediacms.io/mediacms/"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@agentscope-ai/qwenpaw",
+  "description": "Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps with easily extensible capabilities.",
+  "repository": "https://github.com/agentscope-ai/QwenPaw",
+  "license": "Apache-2.0",
+  "sourceCommit": "86c0f4132239e1d759511535a9982f65ec9ea034"
+}

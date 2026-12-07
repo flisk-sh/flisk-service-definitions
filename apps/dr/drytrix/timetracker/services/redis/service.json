@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-ilitcu",
+  "port": 4007,
+  "healthCheck": {
+    "command": [
+      "redis-cli",
+      "-a",
+      "${REDIS_PASSWORD}",
+      "--raw",
+      "incr",
+      "ping"
+    ],
+    "interval": 10,
+    "timeout": 3,
+    "retries": 5
+  },
+  "image": "redis:7-alpine",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "redis-server",
+      "--appendonly",
+      "yes",
+      "--requirepass",
+      "${REDIS_PASSWORD:?Set",
+      "REDIS_PASSWORD}"
+    ]
+  },
+  "profiles": [
+    "redis"
+  ],
+  "volumes": [
+    {
+      "source": "redis_data",
+      "target": "/data",
+      "name": "flisk-crawl-ilitcu_redis_data"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "redis",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-f8oc4k",
+  "port": 4001,
+  "image": "docker.io/library/redis:8.2",
+  "exposeViaProxy": false,
+  "container": {
+    "command": [
+      "redis-server",
+      "--requirepass",
+      "${REDIS_PASSWORD}"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 6379
+    }
+  ]
+}

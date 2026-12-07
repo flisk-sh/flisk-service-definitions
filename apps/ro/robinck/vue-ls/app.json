@@ -1,0 +1,7 @@
+{
+  "name": "@robinck/vue-ls",
+  "description": ":boom: Vue plugin for work with local storage, session storage and memory storage from Vue context 🇺🇦",
+  "repository": "https://github.com/RobinCK/vue-ls",
+  "license": "MIT",
+  "sourceCommit": "fb427713d6114bd920c95bec458dad839bf3dff6"
+}

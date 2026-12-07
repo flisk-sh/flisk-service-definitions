@@ -1,0 +1,29 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "app",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-rnxmmp",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "image": "ghcr.io/cmintey/wishlist",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3280,
+      "publish": "3280"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../uploads",
+      "target": "/usr/src/app/uploads"
+    },
+    {
+      "source": "../../../data",
+      "target": "/usr/src/app/data"
+    }
+  ]
+}

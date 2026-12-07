@@ -1,0 +1,7 @@
+{
+  "name": "@samc621/sneakerbot",
+  "description": "All-in-one bot, with auto captcha-solving and proxy management, using Node.js and Puppeteer.",
+  "repository": "https://github.com/samc621/SneakerBot",
+  "license": "MIT",
+  "sourceCommit": "c3d34a4e819f85c64797d3a2529a91d14deda0c1"
+}

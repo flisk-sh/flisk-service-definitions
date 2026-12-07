@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "postgres",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-15v6np",
+  "port": 5432,
+  "image": "postgres:19.0-trixie",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD}",
+    "POSTGRES_USER": "${POSTGRES_USER}"
+  },
+  "container": {
+    "stopGracePeriod": "3s"
+  },
+  "profiles": [
+    "postgres"
+  ],
+  "volumes": [
+    {
+      "source": "postgres",
+      "target": "/var/lib/postgresql",
+      "name": "flisk-crawl-15v6np_postgres"
+    }
+  ]
+}

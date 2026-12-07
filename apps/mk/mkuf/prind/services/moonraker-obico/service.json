@@ -1,0 +1,25 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "moonraker-obico",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-stu9mw",
+  "port": 4007,
+  "image": "ghcr.io/thespaghettidetective/moonraker-obico:latest",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "profiles": [
+    "moonraker-obico"
+  ],
+  "volumes": [
+    {
+      "source": "../../../config",
+      "target": "/opt/printer_data/config"
+    },
+    {
+      "source": "log",
+      "target": "/opt/printer_data/logs",
+      "name": "flisk-crawl-stu9mw_log"
+    }
+  ]
+}

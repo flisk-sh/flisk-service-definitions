@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "migrations",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-gjesfc",
+  "port": 4002,
+  "image": "mediacms/mediacms:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "db-svc",
+    "redis"
+  ],
+  "env": {
+    "ADMIN_EMAIL": "admin@localhost",
+    "ADMIN_USER": "admin",
+    "ENABLE_CELERY_BEAT": "no",
+    "ENABLE_CELERY_LONG": "no",
+    "ENABLE_CELERY_SHORT": "no",
+    "ENABLE_NGINX": "no",
+    "ENABLE_UWSGI": "no"
+  },
+  "restart": "on-failure",
+  "container": {
+    "command": [
+      "./deploy/docker/prestart.sh"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../..",
+      "target": "/home/mediacms.io/mediacms/"
+    }
+  ]
+}

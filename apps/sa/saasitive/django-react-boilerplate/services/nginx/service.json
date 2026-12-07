@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "nginx",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-rdkcko",
+  "port": 4001,
+  "buildContext": "../../..",
+  "dockerfile": "./docker/nginx/Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    "backend"
+  ],
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    },
+    {
+      "port": 443,
+      "publish": "443"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "static_volume",
+      "target": "/app/backend/server/django_static",
+      "name": "flisk-crawl-rdkcko_static_volume"
+    },
+    {
+      "source": "../../../docker/nginx/production",
+      "target": "/etc/nginx/conf.d"
+    },
+    {
+      "source": "../../../docker/nginx/certbot/conf",
+      "target": "/etc/letsencrypt"
+    },
+    {
+      "source": "../../../docker/nginx/certbot/www",
+      "target": "/var/www/certbot"
+    }
+  ]
+}

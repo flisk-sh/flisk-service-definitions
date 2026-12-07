@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "wakapi",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-bb0uqu",
+  "port": 4000,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "env": {
+    "WAKAPI_DB_HOST": "db-svc",
+    "WAKAPI_DB_NAME": "wakapi",
+    "WAKAPI_DB_PASSWORD_FILE": "/run/secrets/db_password",
+    "WAKAPI_DB_PORT": "5432",
+    "WAKAPI_DB_TYPE": "postgres",
+    "WAKAPI_DB_USER": "wakapi",
+    "WAKAPI_MAIL_SMTP_PASS_FILE": "/run/secrets/smtp_pass",
+    "WAKAPI_PASSWORD_SALT_FILE": "/run/secrets/password_salt"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "init": true
+  },
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ]
+}

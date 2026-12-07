@@ -1,0 +1,42 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db-svc",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-noje3l",
+  "port": 4001,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "mysql -h127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e 'SELECT 1' >/dev/null 2>&1"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 12,
+    "startPeriod": 30
+  },
+  "image": "${MYSQL_IMAGE:-ghcr.io/luodi-nate/financial-management-mysql:8.0}",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "${DB_NAME:-finance}",
+    "MYSQL_PASSWORD": "${DB_PASS:?请在 .env 设置 DB_PASS}",
+    "MYSQL_ROOT_PASSWORD": "${MYSQL_ROOT_PASSWORD:?请在 .env 设置 MYSQL_ROOT_PASSWORD}",
+    "MYSQL_USER": "${DB_USER:-finance}",
+    "TZ": "${TZ:-Asia/Shanghai}"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--character-set-server=utf8mb4",
+      "--collation-server=utf8mb4_0900_ai_ci"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "db-data",
+      "target": "/var/lib/mysql",
+      "name": "flisk-crawl-noje3l_db-data"
+    }
+  ]
+}

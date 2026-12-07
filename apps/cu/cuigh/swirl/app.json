@@ -1,0 +1,7 @@
+{
+  "name": "@cuigh/swirl",
+  "description": "A web UI for Docker, focused on swarm cluster.",
+  "repository": "https://github.com/cuigh/swirl",
+  "license": "MIT",
+  "sourceCommit": "2a0b701b46f22eecd9d221e9c9c93bfaf4b87689"
+}

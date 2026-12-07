@@ -1,0 +1,44 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "browser",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-qzohsr",
+  "port": 4000,
+  "healthCheck": {
+    "command": [
+      "node",
+      "-e",
+      "const s=require(\"node:net\").connect(\"/data/control.sock\");s.on(\"connect\",()=>{s.end();process.exit(0)});s.on(\"error\",()=>process.exit(1))"
+    ],
+    "interval": 2,
+    "timeout": 3,
+    "retries": 30
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile.browser",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "capDrop": [
+      "ALL"
+    ],
+    "init": true,
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "shmSize": "1g",
+    "tmpfs": [
+      "/tmp:size=1g",
+      "/home/node:uid=1000,gid=1000,mode=700,size=256m"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "browser-data",
+      "target": "/data",
+      "name": "nod-local_browser-data"
+    }
+  ]
+}

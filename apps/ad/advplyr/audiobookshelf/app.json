@@ -1,0 +1,7 @@
+{
+  "name": "@advplyr/audiobookshelf",
+  "description": "Self-hosted audiobook and podcast server",
+  "repository": "https://github.com/advplyr/audiobookshelf",
+  "license": "GPL-3.0",
+  "sourceCommit": "1f7f3e9a1b0c1a67d1a9f62e19a0bfbe5f5db57a"
+}

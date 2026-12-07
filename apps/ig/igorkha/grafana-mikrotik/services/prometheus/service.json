@@ -1,0 +1,30 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "prometheus",
+  "appType": "bring-your-own",
+  "stack": "flisk-crawl-mvn8mv",
+  "port": 4002,
+  "healthCheckPath": "/",
+  "image": "prom/prometheus",
+  "restart": "always",
+  "envFile": [
+    "../../../.prometheus"
+  ],
+  "extraPorts": [
+    {
+      "port": 9090,
+      "publish": "9090"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../prometheus",
+      "target": "/etc/prometheus"
+    },
+    {
+      "source": "../../../prometheus/data",
+      "target": "/prometheus"
+    }
+  ]
+}

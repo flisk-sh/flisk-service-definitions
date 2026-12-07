@@ -1,0 +1,7 @@
+{
+  "name": "@shmayro/dockerify-android",
+  "description": "A Dockerized Android emulator supporting multiple CPU architectures (x86 and arm64) with native performance and seamless ADB & Scrcpy Web access.",
+  "repository": "https://github.com/Shmayro/dockerify-android",
+  "license": "MIT",
+  "sourceCommit": "376844e79dbb5352e5fb4ac10b0c61e7ee5387f3"
+}
