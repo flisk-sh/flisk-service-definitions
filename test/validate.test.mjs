@@ -73,6 +73,14 @@ test('every app in this repository is valid', async () => {
 
 const cases = {
   'bad json': [withApp({ 'orders-api': '{ "appName": ' }), /invalid JSON/],
+  'null app manifest': [
+    { [APP]: { 'app.json': null, 'services/orders-api/service.json': service('orders-api') } },
+    /app\.json: expected a JSON object/,
+  ],
+  'non-object service manifest': [
+    withApp({ 'orders-api': false }),
+    /service\.json: expected a JSON object/,
+  ],
   'dir name mismatch': [withApp({ 'wrong-dir': service('orders-api') }), /must match directory name "wrong-dir"/],
   'backend port out of range': [withApp({ 'orders-api': service('orders-api', { port: 9000 }) }), /\/port must be <= 5999/],
   'missing appType': [withApp({ 'orders-api': (({ appType, ...rest }) => rest)(service('orders-api')) }), /must have required property 'appType'/],
@@ -105,4 +113,14 @@ test('unknown service keys are warnings, not errors', async () => {
   const result = await run(withApp({ 'orders-api': service('orders-api', { bogusKey: 'x' }) }));
   assert.deepEqual(result.errors, []);
   assert.ok(result.warnings.some((w) => /"bogusKey" is not in the service schema/.test(w)));
+});
+
+test('reports a non-array dependsOn and continues checking other services', async () => {
+  const result = await run(withApp({
+    'orders-api': service('orders-api', { dependsOn: 42 }),
+    'orders-app': service('orders-app', { dependsOn: ['missing-api'], port: 4001 }),
+  }));
+  assert.ok(result.errors.some((error) => /orders-api.*\/dependsOn must be array/.test(error)));
+  assert.ok(result.errors.some((error) =>
+    /orders-app.*dependsOn "missing-api" is not a service or stack/.test(error)));
 });

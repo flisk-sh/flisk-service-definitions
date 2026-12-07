@@ -73,18 +73,24 @@ export async function createValidator() {
   };
 }
 
-async function readJson(file, rel, errors) {
+async function readJsonObject(file, rel, errors) {
   const raw = await readFile(file, 'utf8').catch(() => null);
   if (raw === null) {
     errors.push(`${rel}: missing`);
     return {};
   }
+  let doc;
   try {
-    return { raw, doc: JSON.parse(raw) };
+    doc = JSON.parse(raw);
   } catch (error) {
     errors.push(`${rel}: invalid JSON (${error.message})`);
-    return { raw };
+    return {};
   }
+  if (doc === null || typeof doc !== 'object' || Array.isArray(doc)) {
+    errors.push(`${rel}: expected a JSON object`);
+    return {};
+  }
+  return { raw, doc };
 }
 
 async function checkCanonical(file, rel, raw, doc, { fix, errors, fixed }) {
@@ -121,7 +127,7 @@ export async function validateApp(rootDir, appRel, validator, { fix = false } = 
 
   const appFile = join(appDir, 'app.json');
   const appJsonRel = join(appRel, 'app.json');
-  const { raw: appRaw, doc: appDoc } = await readJson(appFile, appJsonRel, errors);
+  const { raw: appRaw, doc: appDoc } = await readJsonObject(appFile, appJsonRel, errors);
   if (appDoc) {
     if (appDoc.name !== `@${owner}/${app}`) {
       errors.push(`${appJsonRel}: name "${appDoc.name}" must be "@${owner}/${app}"`);
@@ -136,7 +142,7 @@ export async function validateApp(rootDir, appRel, validator, { fix = false } = 
   for (const dirName of serviceDirs) {
     const file = join(appDir, 'services', dirName, 'service.json');
     const rel = join(appRel, 'services', dirName, 'service.json');
-    const { raw, doc } = await readJson(file, rel, errors);
+    const { raw, doc } = await readJsonObject(file, rel, errors);
     if (!doc) continue;
 
     if (!validator.service(doc)) schemaErrors(validator.service, rel, errors);
@@ -161,7 +167,9 @@ export async function validateApp(rootDir, appRel, validator, { fix = false } = 
   const stacks = new Set(services.map(({ doc }) => doc.stack));
   const portOwners = new Map();
   for (const { rel, doc } of services) {
-    for (const dep of doc.dependsOn ?? []) {
+    // The schema already reports a non-array value. Only check references in a list.
+    const dependencies = Array.isArray(doc.dependsOn) ? doc.dependsOn : [];
+    for (const dep of dependencies) {
       if (dep === doc.appName) {
         errors.push(`${rel}: dependsOn must not reference the service itself`);
       } else if (!names.has(dep) && !stacks.has(dep)) {
