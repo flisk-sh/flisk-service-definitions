@@ -1,0 +1,61 @@
+{
+  "name": "@flisk/kanban-board",
+  "description": "Add tasks and move them across a board.",
+  "license": "MIT",
+  "blueprint": {
+    "title": "Task board",
+    "match": "\\bkanban\\b|\\b(?:task|project)\\s+board\\b|\\bto-?do\\s+(?:app|list|board)\\b",
+    "theme": {
+      "paper": "#1B1E3A",
+      "ink": "#EEF0FF",
+      "accent": "#8C9EFF",
+      "font": "sans"
+    },
+    "parts": [
+      {
+        "id": "tasks",
+        "name": "Tasks",
+        "one": "task",
+        "fields": [
+          {
+            "id": "title",
+            "label": "Task",
+            "type": "text"
+          },
+          {
+            "id": "owner",
+            "label": "Owner",
+            "type": "text"
+          },
+          {
+            "id": "status",
+            "label": "Status",
+            "type": "select",
+            "options": [
+              "To do",
+              "Doing",
+              "Done"
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "title": "Write the brief",
+            "owner": "Ana",
+            "status": "Done"
+          },
+          {
+            "title": "Design the home page",
+            "owner": "Ben",
+            "status": "Doing"
+          },
+          {
+            "title": "Set up payments",
+            "owner": "Cleo",
+            "status": "To do"
+          }
+        ]
+      }
+    ]
+  }
+}

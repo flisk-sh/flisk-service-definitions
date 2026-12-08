@@ -1,0 +1,68 @@
+{
+  "name": "@flisk/helpdesk",
+  "description": "Support tickets from open to solved.",
+  "license": "MIT",
+  "blueprint": {
+    "title": "Helpdesk",
+    "match": "\\bhelp\\s?desk\\b|\\b(?:support|ticket(?:ing)?)\\s+(?:system|app|tracker|desk)\\b",
+    "theme": {
+      "paper": "#FFF5F7",
+      "ink": "#33101C",
+      "accent": "#BE185D",
+      "font": "round"
+    },
+    "parts": [
+      {
+        "id": "tickets",
+        "name": "Tickets",
+        "one": "ticket",
+        "fields": [
+          {
+            "id": "subject",
+            "label": "Subject",
+            "type": "text"
+          },
+          {
+            "id": "from",
+            "label": "From",
+            "type": "text"
+          },
+          {
+            "id": "priority",
+            "label": "Priority",
+            "type": "select",
+            "options": [
+              "Low",
+              "Normal",
+              "High"
+            ]
+          },
+          {
+            "id": "status",
+            "label": "Status",
+            "type": "select",
+            "options": [
+              "Open",
+              "Waiting",
+              "Solved"
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "subject": "Cannot sign in",
+            "from": "Priya",
+            "priority": "High",
+            "status": "Open"
+          },
+          {
+            "subject": "Where is my invoice?",
+            "from": "Tom",
+            "priority": "Normal",
+            "status": "Waiting"
+          }
+        ]
+      }
+    ]
+  }
+}

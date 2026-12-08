@@ -1,0 +1,64 @@
+{
+  "name": "@flisk/inventory",
+  "description": "What is in stock and what is running low.",
+  "license": "MIT",
+  "blueprint": {
+    "title": "Inventory",
+    "match": "\\binventory\\b|\\bstock\\s+(?:tracker|app|system|management)\\b",
+    "theme": {
+      "paper": "#F4F1E8",
+      "ink": "#1D1D1B",
+      "accent": "#C2410C",
+      "font": "mono"
+    },
+    "parts": [
+      {
+        "id": "items",
+        "name": "Items",
+        "one": "item",
+        "fields": [
+          {
+            "id": "name",
+            "label": "Item",
+            "type": "text"
+          },
+          {
+            "id": "qty",
+            "label": "In stock",
+            "type": "number"
+          },
+          {
+            "id": "min",
+            "label": "Reorder at",
+            "type": "number"
+          },
+          {
+            "id": "price",
+            "label": "Unit price",
+            "type": "money"
+          }
+        ],
+        "rows": [
+          {
+            "name": "Inner tube 700c",
+            "qty": 14,
+            "min": 10,
+            "price": 6
+          },
+          {
+            "name": "Brake pads",
+            "qty": 3,
+            "min": 8,
+            "price": 12
+          },
+          {
+            "name": "Chain 11 speed",
+            "qty": 6,
+            "min": 4,
+            "price": 28
+          }
+        ]
+      }
+    ]
+  }
+}
