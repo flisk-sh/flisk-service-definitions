@@ -1,0 +1,74 @@
+{
+  "name": "@flisk/invoice",
+  "description": "Add lines, see the total, print it.",
+  "license": "MIT",
+  "blueprint": {
+    "title": "Invoice",
+    "match": "\\binvoice\\s+(?:generator|maker|builder|app|tool)\\b|\\b(?:generate|create|make)\\s+invoices\\b",
+    "theme": {
+      "paper": "#FFFFFF",
+      "ink": "#111111",
+      "accent": "#1D4ED8",
+      "font": "serif"
+    },
+    "parts": [
+      {
+        "id": "lines",
+        "name": "Lines",
+        "one": "line",
+        "fields": [
+          {
+            "id": "item",
+            "label": "Description",
+            "type": "text"
+          },
+          {
+            "id": "qty",
+            "label": "Quantity",
+            "type": "number"
+          },
+          {
+            "id": "price",
+            "label": "Unit price",
+            "type": "money"
+          }
+        ],
+        "rows": [
+          {
+            "item": "Design work",
+            "qty": 8,
+            "price": 60
+          },
+          {
+            "item": "Hosting, one month",
+            "qty": 1,
+            "price": 25
+          }
+        ]
+      },
+      {
+        "id": "details",
+        "name": "Bill to",
+        "one": "detail",
+        "fields": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "text"
+          },
+          {
+            "id": "note",
+            "label": "Note",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          {
+            "name": "Add the client name here",
+            "note": "Payment due in 14 days"
+          }
+        ]
+      }
+    ]
+  }
+}

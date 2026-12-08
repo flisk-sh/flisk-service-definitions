@@ -1,0 +1,105 @@
+{
+  "name": "@flisk/clinic",
+  "description": "Patients and their appointments.",
+  "license": "MIT",
+  "blueprint": {
+    "title": "Clinic",
+    "match": "\\bpatients?\\b|\\b(?:clinic|dentist|dental|doctor|vet)\\w*\\b.*\\b(?:crm|appointment|booking|system|app|manage)",
+    "theme": {
+      "paper": "#F2F8FA",
+      "ink": "#0B2A33",
+      "accent": "#0E7C86",
+      "font": "sans"
+    },
+    "parts": [
+      {
+        "id": "appointments",
+        "name": "Appointments",
+        "one": "appointment",
+        "fields": [
+          {
+            "id": "patient",
+            "label": "Patient",
+            "type": "text"
+          },
+          {
+            "id": "reason",
+            "label": "Reason",
+            "type": "text"
+          },
+          {
+            "id": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "id": "time",
+            "label": "Time",
+            "type": "time"
+          },
+          {
+            "id": "status",
+            "label": "Status",
+            "type": "select",
+            "options": [
+              "Booked",
+              "Arrived",
+              "Done",
+              "No show"
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "patient": "Maria Lopez",
+            "reason": "Check-up",
+            "date": "2027-01-12",
+            "time": "09:00",
+            "status": "Booked"
+          },
+          {
+            "patient": "John Reed",
+            "reason": "Filling",
+            "date": "2027-01-12",
+            "time": "10:15",
+            "status": "Arrived"
+          }
+        ]
+      },
+      {
+        "id": "patients",
+        "name": "Patients",
+        "one": "patient",
+        "fields": [
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "text"
+          },
+          {
+            "id": "born",
+            "label": "Born",
+            "type": "date"
+          },
+          {
+            "id": "notes",
+            "label": "Notes",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          {
+            "name": "Maria Lopez",
+            "born": "1988-04-02",
+            "notes": "Prefers mornings"
+          },
+          {
+            "name": "John Reed",
+            "born": "1975-11-19",
+            "notes": "Allergic to latex"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "@flisk/habit-tracker",
+  "description": "Add habits and tick them off each day.",
+  "license": "MIT",
+  "blueprint": {
+    "title": "Habit tracker",
+    "match": "habit",
+    "theme": {
+      "paper": "#F1F7EE",
+      "ink": "#14240F",
+      "accent": "#2F7D32",
+      "font": "round"
+    },
+    "parts": [
+      {
+        "id": "habits",
+        "name": "Habits",
+        "one": "habit",
+        "fields": [
+          {
+            "id": "name",
+            "label": "Habit",
+            "type": "text"
+          },
+          {
+            "id": "when",
+            "label": "When",
+            "type": "select",
+            "options": [
+              "Morning",
+              "Afternoon",
+              "Evening"
+            ]
+          },
+          {
+            "id": "done",
+            "label": "Done today",
+            "type": "check"
+          }
+        ],
+        "rows": [
+          {
+            "name": "Drink water",
+            "when": "Morning",
+            "done": false
+          },
+          {
+            "name": "Walk 20 minutes",
+            "when": "Afternoon",
+            "done": false
+          },
+          {
+            "name": "Read 10 pages",
+            "when": "Evening",
+            "done": false
+          }
+        ]
+      }
+    ]
+  }
+}

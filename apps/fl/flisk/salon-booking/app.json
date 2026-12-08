@@ -1,0 +1,102 @@
+{
+  "name": "@flisk/salon-booking",
+  "description": "Clients pick a service and a time.",
+  "license": "MIT",
+  "blueprint": {
+    "title": "Booking",
+    "match": "(?:book(?:ing)?|appointment|reservation)s?\\b.*\\b(?:barber|salon|spa|studio|tattoo|nail)|(?:barber|salon|spa|nail)\\w*\\b.*\\b(?:book|appointment|time slot)",
+    "theme": {
+      "paper": "#17120E",
+      "ink": "#F6EBDD",
+      "accent": "#D9A441",
+      "font": "serif"
+    },
+    "parts": [
+      {
+        "id": "bookings",
+        "name": "Bookings",
+        "one": "booking",
+        "fields": [
+          {
+            "id": "client",
+            "label": "Your name",
+            "type": "text"
+          },
+          {
+            "id": "service",
+            "label": "Service",
+            "type": "select",
+            "options": [
+              "Haircut",
+              "Beard trim",
+              "Haircut and beard"
+            ]
+          },
+          {
+            "id": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "id": "time",
+            "label": "Time",
+            "type": "time"
+          }
+        ],
+        "rows": [
+          {
+            "client": "Sam",
+            "service": "Haircut",
+            "date": "2027-01-12",
+            "time": "10:00"
+          },
+          {
+            "client": "Alex",
+            "service": "Beard trim",
+            "date": "2027-01-12",
+            "time": "11:30"
+          }
+        ]
+      },
+      {
+        "id": "services",
+        "name": "Services",
+        "one": "service",
+        "fields": [
+          {
+            "id": "name",
+            "label": "Service",
+            "type": "text"
+          },
+          {
+            "id": "minutes",
+            "label": "Minutes",
+            "type": "number"
+          },
+          {
+            "id": "price",
+            "label": "Price",
+            "type": "money"
+          }
+        ],
+        "rows": [
+          {
+            "name": "Haircut",
+            "minutes": 30,
+            "price": 25
+          },
+          {
+            "name": "Beard trim",
+            "minutes": 20,
+            "price": 15
+          },
+          {
+            "name": "Haircut and beard",
+            "minutes": 45,
+            "price": 35
+          }
+        ]
+      }
+    ]
+  }
+}
