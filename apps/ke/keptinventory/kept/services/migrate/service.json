@@ -31,7 +31,7 @@
     "KEPT_BACKUP_SFTP_KEY_FILE": "${KEPT_BACKUP_SFTP_KEY_FILE:-}",
     "KEPT_BACKUP_SFTP_KNOWN_HOSTS": "${KEPT_BACKUP_SFTP_KNOWN_HOSTS:-}",
     "KEPT_BACKUP_TIME": "${KEPT_BACKUP_TIME:-}",
-    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/run/kept-owner/kept_owner",
     "KEPT_PUBLIC_URL": "${KEPT_PUBLIC_URL:-}",
     "KEPT_SECRET_KEY": "${KEPT_SECRET_KEY:-}",
     "KEPT_SMTP_FROM": "${KEPT_SMTP_FROM:-}",
@@ -76,7 +76,7 @@
     },
     {
       "source": "kept-owner",
-      "target": "/owner",
+      "target": "/run/kept-owner",
       "readOnly": true,
       "name": "kept_kept-owner"
     }

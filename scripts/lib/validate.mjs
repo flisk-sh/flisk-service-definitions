@@ -63,10 +63,33 @@ export function appsForPaths(paths) {
   return [...apps].sort();
 }
 
+const MAX_SCHEMA_PATTERN_LENGTH = 500;
+// A quantified group that is itself quantified, such as (a+)+ or (a|b*)*, backtracks without bound.
+const NESTED_QUANTIFIER = /\((?:[^()\\]|\\.)*[+*}](?:[^()\\]|\\.)*\)[+*{]/;
+
+/** Throws when a pattern in a fetched schema could take super-linear time to match. */
+export function assertSafeSchemaPatterns(node, path = '#') {
+  if (Array.isArray(node)) {
+    node.forEach((item, index) => assertSafeSchemaPatterns(item, `${path}/${index}`));
+    return node;
+  }
+  if (node === null || typeof node !== 'object') return node;
+  const patterns = [];
+  if (typeof node.pattern === 'string') patterns.push(node.pattern);
+  if (node.patternProperties && typeof node.patternProperties === 'object') patterns.push(...Object.keys(node.patternProperties));
+  for (const pattern of patterns) {
+    if (pattern.length > MAX_SCHEMA_PATTERN_LENGTH || NESTED_QUANTIFIER.test(pattern)) {
+      throw new Error(`unsafe regular expression in service schema at ${path}: ${pattern.slice(0, 80)}`);
+    }
+  }
+  for (const [key, value] of Object.entries(node)) assertSafeSchemaPatterns(value, `${path}/${key}`);
+  return node;
+}
+
 export async function createValidator() {
   const response = await fetch(SERVICE_SCHEMA_URL);
   if (!response.ok) throw new Error(`cannot load service schema from ${SERVICE_SCHEMA_URL}: HTTP ${response.status}`);
-  const schema = await response.json();
+  const schema = assertSafeSchemaPatterns(await response.json());
   return {
     service: new Ajv({ allErrors: true, strict: false }).compile(schema),
     knownServiceKeys: new Set(Object.keys(schema.properties)),
