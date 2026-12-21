@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
 
+# a new push to a PR stops the run for the commit before it; other events never share a group (flisk-sh/gel ADR 0015)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
