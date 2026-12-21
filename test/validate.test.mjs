@@ -124,3 +124,16 @@ test('reports a non-array dependsOn and continues checking other services', asyn
   assert.ok(result.errors.some((error) =>
     /orders-app.*dependsOn "missing-api" is not a service or stack/.test(error)));
 });
+
+test('a schema pattern that backtracks without bound is refused', async () => {
+  const { assertSafeSchemaPatterns } = await import('../scripts/lib/validate.mjs');
+  assert.throws(() => assertSafeSchemaPatterns({ properties: { a: { pattern: '^(a+)+$' } } }), /unsafe regular expression/);
+  assert.throws(() => assertSafeSchemaPatterns({ patternProperties: { '(x|y*)*z': {} } }), /unsafe regular expression/);
+  assert.throws(() => assertSafeSchemaPatterns({ pattern: 'a'.repeat(501) }), /unsafe regular expression/);
+});
+
+test('ordinary schema patterns are accepted', async () => {
+  const { assertSafeSchemaPatterns } = await import('../scripts/lib/validate.mjs');
+  const schema = { properties: { a: { pattern: '^[a-z0-9][a-z0-9-]{1,38}$' }, b: { pattern: '^(foo|bar)$' }, c: { pattern: '^(\\\\d+\\\\.)?x$' } } };
+  assert.equal(assertSafeSchemaPatterns(schema), schema);
+});

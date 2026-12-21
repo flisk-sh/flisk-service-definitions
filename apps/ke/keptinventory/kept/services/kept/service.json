@@ -34,7 +34,7 @@
     "KEPT_BARCODE_LOOKUP": "${KEPT_BARCODE_LOOKUP:-}",
     "KEPT_DB_APP_PASSWORD_FILE": "/config/database/kept_app",
     "KEPT_DB_AUTH_PASSWORD_FILE": "/config/database/kept_auth",
-    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/run/kept-owner/kept_owner",
     "KEPT_DB_SYSTEM_PASSWORD_FILE": "/config/database/kept_system",
     "KEPT_EMBEDDINGS": "${KEPT_EMBEDDINGS:-}",
     "KEPT_EXTRA_ADDRESSES": "${KEPT_EXTRA_ADDRESSES:-}",
@@ -116,7 +116,7 @@
     },
     {
       "source": "kept-owner",
-      "target": "/owner",
+      "target": "/run/kept-owner",
       "readOnly": true,
       "name": "kept_kept-owner"
     }
