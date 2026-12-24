@@ -35,7 +35,7 @@ async function listDirs(dir) {
   return entries
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
     .map((entry) => entry.name)
-    .sort();
+    .sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
 }
 
 /** Every app directory under rootDir/apps, as paths relative to rootDir. */
@@ -60,7 +60,7 @@ export function appsForPaths(paths) {
       apps.add(parts.slice(0, 4).join(sep));
     }
   }
-  return [...apps].sort();
+  return [...apps].sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
 }
 
 const MAX_SCHEMA_PATTERN_LENGTH = 500;
@@ -231,8 +231,8 @@ export async function validateRepo(rootDir, { apps, fix = false, concurrency = 6
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, targets.length) }, worker));
 
-  result.errors.sort();
-  result.warnings.sort();
+  result.errors.sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
+  result.warnings.sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
   return result;
 }
 
