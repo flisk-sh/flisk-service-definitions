@@ -1,8 +1,8 @@
-import { spawnSync } from 'node:child_process';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
+import { canExplode } from './pattern-safety.mjs';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // The file behind https://flisk.sh/schema.service.json, read where it is kept: flisk.sh answers from a cache for up to
@@ -79,24 +79,8 @@ export function appsForPaths(paths) {
 }
 
 const MAX_SCHEMA_PATTERN_LENGTH = 500;
-// A quantified group that is itself quantified, such as (a+)+ or (a|b*)*, backtracks without bound.
-const NESTED_QUANTIFIER = /\((?:[^()\\]|\\.)*[+*}](?:[^()\\]|\\.)*\)[+*{]/;
 
-const PROBE = join(dirname(fileURLToPath(import.meta.url)), 'pattern-probe.mjs');
-const probed = new Map();
-
-/** Most nested quantifiers are harmless, such as (/[a-z]+)*. The others are found by trying them, in a process that can be stopped. */
-function explodes(pattern) {
-  if (!NESTED_QUANTIFIER.test(pattern)) return false;
-  if (!probed.has(pattern)) {
-    const { error, status, stderr } = spawnSync(process.execPath, [PROBE, pattern], { timeout: 2000, encoding: 'utf8' });
-    if (status !== 0 && error?.code !== 'ETIMEDOUT') throw new Error(`cannot check the pattern ${pattern.slice(0, 80)}: ${stderr}`);
-    probed.set(pattern, status !== 0);
-  }
-  return probed.get(pattern);
-}
-
-/** Throws when a pattern in a fetched schema takes exponential time to match. */
+/** Throws when a pattern in a fetched schema could take exponential time to match. */
 export function assertSafeSchemaPatterns(node, path = '#') {
   if (Array.isArray(node)) {
     node.forEach((item, index) => assertSafeSchemaPatterns(item, `${path}/${index}`));
@@ -107,7 +91,7 @@ export function assertSafeSchemaPatterns(node, path = '#') {
   if (typeof node.pattern === 'string') patterns.push(node.pattern);
   if (node.patternProperties && typeof node.patternProperties === 'object') patterns.push(...Object.keys(node.patternProperties));
   for (const pattern of patterns) {
-    if (pattern.length > MAX_SCHEMA_PATTERN_LENGTH || explodes(pattern)) {
+    if (pattern.length > MAX_SCHEMA_PATTERN_LENGTH || canExplode(pattern)) {
       throw new Error(`unsafe regular expression in service schema at ${path}: ${pattern.slice(0, 80)}`);
     }
   }
