@@ -19,8 +19,7 @@
   ],
   "env": {
     "LOG_FILE_ROTATOR_ENABLED": "true",
-    "POSTGRES_HOST": "postgres",
-    "POSTGRES_PASSWORD": "postgres"
+    "POSTGRES_HOST": "postgres"
   },
   "restart": "unless-stopped",
   "container": {
@@ -40,5 +39,10 @@
       "source": "../../../data/bitmagnet",
       "target": "/root/.local/share/bitmagnet"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

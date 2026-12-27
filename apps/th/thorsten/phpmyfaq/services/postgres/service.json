@@ -20,7 +20,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "phpmyfaq",
-    "POSTGRES_PASSWORD": "phpmyfaq",
     "POSTGRES_USER": "phpmyfaq"
   },
   "restart": "always",
@@ -38,5 +37,10 @@
       "source": "../../../volumes/postgres",
       "target": "/var/lib/postgresql"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

@@ -7,9 +7,6 @@
   "port": 3306,
   "image": "mysql:5.7",
   "exposeViaProxy": false,
-  "env": {
-    "MYSQL_ROOT_PASSWORD": "dev"
-  },
   "container": {
     "networkAliases": [
       "mysql.wuxt"
@@ -20,5 +17,10 @@
       "source": "../../../_db",
       "target": "/var/lib/mysql"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

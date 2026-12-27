@@ -8,7 +8,6 @@
   "image": "shaneisrael/fireshare:latest",
   "exposeViaProxy": false,
   "env": {
-    "ADMIN_PASSWORD": "admin",
     "ADMIN_USERNAME": "admin",
     "DOMAIN": "",
     "ENABLE_TRANSCODING": "false",
@@ -45,5 +44,10 @@
       "source": "../../../dev_root/fireshare/images",
       "target": "/images"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "ADMIN_PASSWORD"
+    ]
+  }
 }

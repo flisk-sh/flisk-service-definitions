@@ -9,8 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "NEKO_DESKTOP_SCREEN": "1920x1080@30",
-    "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD": "admin",
-    "NEKO_MEMBER_MULTIUSER_USER_PASSWORD": "neko",
     "NEKO_WEBRTC_EPR": "52000-52100",
     "NEKO_WEBRTC_NAT1TO1": "<your-IP>"
   },
@@ -528,5 +526,11 @@
       "publish": "52100",
       "protocol": "udp"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD",
+      "NEKO_MEMBER_MULTIUSER_USER_PASSWORD"
+    ]
+  }
 }

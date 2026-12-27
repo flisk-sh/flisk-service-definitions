@@ -9,7 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "rasadov",
-    "POSTGRES_PASSWORD": "123456",
     "POSTGRES_USER": "rasadov"
   },
   "restart": "unless-stopped",
@@ -24,5 +23,10 @@
       "target": "/var/lib/postgresql/data",
       "name": "ecommerceapi_payment_db_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

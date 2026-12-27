@@ -1,6 +1,8 @@
 // Deterministic fixes for flisk-import output that the published service schema rejects.
 // Services are never added or removed.
 
+import { isSecretValue } from './validate.mjs';
+
 // A bring-your-own port is the port the container itself listens on, so it is never moved: nothing would answer on another one.
 const PORT_RANGES = { frontend: [3000, 3999], backend: [4000, 5999] };
 const ANY_RANGE = [3000, 9999];
@@ -79,11 +81,18 @@ export function normalizeServices(docs) {
       }
     }
 
-    if (doc.secrets && !doc.secrets.required) {
-      if (doc.secrets.optional?.length) doc.secrets = { required: [], ...doc.secrets };
+    // The registry names secrets and never holds their values, not even a project's example password.
+    const named = Object.keys(doc.env ?? {}).filter((key) => /^[A-Z_][A-Z0-9_]*$/.test(key) && isSecretValue(key, doc.env[key]));
+    for (const key of named) delete doc.env[key];
+    if (named.length > 0) {
+      if (Object.keys(doc.env).length === 0) delete doc.env;
+      doc.secrets = { ...doc.secrets, required: [...new Set([...(doc.secrets?.required ?? []), ...named])] };
+    }
+
+    if (doc.secrets) {
+      const { required = [], ...rest } = doc.secrets;
+      if (required.length || Object.values(rest).some((value) => Object.keys(value ?? {}).length > 0)) doc.secrets = { required, ...rest };
       else delete doc.secrets;
-    } else if (doc.secrets && !doc.secrets.required.length && !doc.secrets.optional?.length) {
-      delete doc.secrets;
     }
   }
 

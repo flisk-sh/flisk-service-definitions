@@ -9,12 +9,12 @@
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "samarium",
-    "MYSQL_ROOT_PASSWORD": "secret",
     "MYSQL_USER": "samarium_user"
   },
   "secrets": {
     "required": [
-      "MYSQL_PASSWORD"
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
     ]
   },
   "restart": "unless-stopped",

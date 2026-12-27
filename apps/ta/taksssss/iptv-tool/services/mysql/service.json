@@ -9,12 +9,12 @@
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "phpepg",
-    "MYSQL_PASSWORD": "phpepg",
     "MYSQL_USER": "phpepg"
   },
   "secrets": {
     "required": [
-      "MYSQL_ROOT_PASSWORD"
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD"
     ]
   },
   "restart": "unless-stopped",

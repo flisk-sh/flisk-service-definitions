@@ -8,7 +8,6 @@
   "healthCheckPath": "/",
   "image": "crocodilestick/calibre-web-automated:latest",
   "env": {
-    "HARDCOVER_TOKEN": "your_hardcover_api_key_here",
     "NETWORK_SHARE_MODE": "false",
     "PGID": "1000",
     "PUID": "1000",
@@ -20,5 +19,10 @@
       "port": 8083,
       "publish": "8083"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "HARDCOVER_TOKEN"
+    ]
+  }
 }

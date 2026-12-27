@@ -10,7 +10,6 @@
   "env": {
     "MYSQL_DATABASE": "nextcloud",
     "MYSQL_HOST": "db",
-    "MYSQL_PASSWORD": "nextcloud",
     "MYSQL_USER": "nextcloud",
     "REDIS_HOST": "redis"
   },
@@ -27,5 +26,10 @@
       "target": "/var/www/html",
       "name": "nextcloud-redis-mariadb_nc_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD"
+    ]
+  }
 }

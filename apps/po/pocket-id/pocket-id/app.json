@@ -3,5 +3,5 @@
   "description": "The most user-friendly OpenID Connect Certified™ and OAuth 2.0 provider that lets users sign in to your applications with passkeys.",
   "repository": "https://github.com/pocket-id/pocket-id",
   "license": "BSD-2-Clause",
-  "sourceCommit": "111d4ac3f192c79fb05f2c6cc4144fd26663867b"
+  "sourceCommit": "85241302de7d82658b390eb0bab26cb3e3ddfc99"
 }

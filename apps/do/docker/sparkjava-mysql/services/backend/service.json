@@ -8,6 +8,16 @@
   "healthCheckPath": "/",
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
+  },
   "extraPorts": [
     {
       "port": 8080,

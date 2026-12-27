@@ -8,12 +8,12 @@
   "healthCheckPath": "/",
   "image": "dockpeek/dockpeek:latest",
   "env": {
-    "PASSWORD": "admin",
     "USERNAME": "admin"
   },
   "secrets": {
     "required": [
-      "SECRET_KEY"
+      "SECRET_KEY",
+      "PASSWORD"
     ]
   },
   "restart": "unless-stopped",

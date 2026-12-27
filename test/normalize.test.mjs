@@ -67,3 +67,16 @@ test('the input is not changed', () => {
   normalizeServices(input);
   assert.deepEqual(input, [service({ appName: 'd', port: 80 })]);
 });
+
+test('a written-out password becomes a named secret; a reference, a file and a switch stay', () => {
+  const env = { POSTGRES_PASSWORD: 'postgres', DB_PASSWORD: '${DB_PASSWORD:-x}', DB_PASSWORD_FILE: '/run/secrets/db', RANDOM_PASSWORD: 'true', MAX_TOKENS: '10' };
+  const [out] = normalizeServices([service({ env, secrets: { optional: ['A'] } })]);
+  assert.deepEqual(out.secrets, { required: ['POSTGRES_PASSWORD'], optional: ['A'] });
+  const { POSTGRES_PASSWORD, ...rest } = env;
+  assert.deepEqual(out.env, rest);
+});
+
+test('a secret that is only a file is kept', () => {
+  const secrets = { files: [{ name: 'db', source: './password.txt' }] };
+  assert.deepEqual(normalizeServices([service({ secrets })])[0].secrets, { required: [], ...secrets });
+});

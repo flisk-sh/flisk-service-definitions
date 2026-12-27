@@ -17,10 +17,14 @@
     "LISTEN_HOSTNAME": "0.0.0.0",
     "LISTEN_PORT": "8010",
     "MODE": "pub",
-    "REDIS_HOST": "redis",
-    "SECURITY_KEY": "testtesttest"
+    "REDIS_HOST": "redis"
   },
   "profiles": [
     "push"
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "SECURITY_KEY"
+    ]
+  }
 }

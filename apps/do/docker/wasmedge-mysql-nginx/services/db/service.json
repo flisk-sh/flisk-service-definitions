@@ -7,7 +7,9 @@
   "port": 3306,
   "image": "mariadb:11.8",
   "exposeViaProxy": false,
-  "env": {
-    "MYSQL_ROOT_PASSWORD": "whalehello"
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
   }
 }

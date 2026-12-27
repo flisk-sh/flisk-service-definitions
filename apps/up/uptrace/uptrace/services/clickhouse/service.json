@@ -20,7 +20,6 @@
   "exposeViaProxy": false,
   "env": {
     "CLICKHOUSE_DB": "uptrace",
-    "CLICKHOUSE_PASSWORD": "uptrace",
     "CLICKHOUSE_USER": "uptrace",
     "KEEPER_ID": "1",
     "REPLICA": "replica1",
@@ -56,5 +55,10 @@
       "source": "../../../config/clickhouse/config.xml",
       "target": "/etc/clickhouse-server/config.d/config.xml"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "CLICKHOUSE_PASSWORD"
+    ]
+  }
 }

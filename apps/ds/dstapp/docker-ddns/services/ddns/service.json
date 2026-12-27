@@ -9,7 +9,6 @@
   "image": "davd/docker-ddns:latest",
   "env": {
     "RECORD_TTL": "60",
-    "SHARED_SECRET": "changeme",
     "ZONE": "example.org"
   },
   "restart": "always",
@@ -27,5 +26,10 @@
       "port": 8080,
       "publish": "8080"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "SHARED_SECRET"
+    ]
+  }
 }

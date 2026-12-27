@@ -10,7 +10,6 @@
   "env": {
     "POSTGRES_DB": "nextcloud",
     "POSTGRES_HOST": "db",
-    "POSTGRES_PASSWORD": "nextcloud",
     "POSTGRES_USER": "nextcloud"
   },
   "restart": "always",
@@ -26,5 +25,10 @@
       "target": "/var/www/html",
       "name": "nextcloud-postgres_nc_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

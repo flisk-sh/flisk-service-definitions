@@ -12,8 +12,7 @@
     "VERSION": "Local-Build"
   },
   "env": {
-    "KUBERO_NAMESPACE": "kubero",
-    "KUBERO_SESSION_KEY": "randomString"
+    "KUBERO_NAMESPACE": "kubero"
   },
   "envFile": [
     "../../../server/.env"
@@ -33,5 +32,10 @@
       "source": "../../../server/db",
       "target": "/app/server/db"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "KUBERO_SESSION_KEY"
+    ]
+  }
 }

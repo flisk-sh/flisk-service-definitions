@@ -19,7 +19,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "postgres",
-    "POSTGRES_PASSWORD": "postgres",
     "POSTGRES_USER": "postgres"
   },
   "volumes": [
@@ -28,5 +27,10 @@
       "target": "/var/lib/postgresql/data",
       "name": "khoj_khoj_db"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

@@ -1,7 +1,7 @@
+import { spawnSync } from 'node:child_process';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runInNewContext } from 'node:vm';
 import Ajv from 'ajv';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -18,6 +18,13 @@ export const SECRET_VALUE_PATTERN =
 // A placeholder such as sk-XXXX is not a key.
 const REAL_CREDENTIAL_PATTERN =
   /(-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36,}\b|\bsk-(?!X+\b)[A-Za-z0-9_-]{20,}\b|\bxox[abprs]-[A-Za-z0-9-]{10,}\b)/;
+
+/** True for a password or key written out in `env`. A reference such as ${DB_PASSWORD} and a switch such as "true" are not one. */
+export function isSecretValue(key, value) {
+  return /(PASSWORD|PASSWD|SECRET|TOKEN|_KEY)$/i.test(key) && typeof value === 'string' && value.trim() !== ''
+    && !value.includes('${') && !/^(true|false|yes|no)$/i.test(value);
+}
+
 // The crawler once named stacks after its own temporary clone folder.
 const TEMP_STACK_PATTERN = /^flisk-crawl-/;
 
@@ -74,38 +81,19 @@ const MAX_SCHEMA_PATTERN_LENGTH = 500;
 // A quantified group that is itself quantified, such as (a+)+ or (a|b*)*, backtracks without bound.
 const NESTED_QUANTIFIER = /\((?:[^()\\]|\\.)*[+*}](?:[^()\\]|\\.)*\)[+*{]/;
 
-const MATCH_TIME_LIMIT = 200; // milliseconds
+const PROBE = join(dirname(fileURLToPath(import.meta.url)), 'pattern-probe.mjs');
+const probed = new Map();
 
-/** A match that stops with an error at the time limit, so that no service.json can hang the check. */
-function matchInTime(pattern, value, flags = 'u') {
-  return runInNewContext('new RegExp(pattern, flags).test(value)', { pattern, flags, value }, { timeout: MATCH_TIME_LIMIT });
-}
-
-/** Tries a repeated character the pattern may loop over, then one it cannot accept: the input that makes a bad pattern explode. */
+/** Most nested quantifiers are harmless, such as (/[a-z]+)*. The others are found by trying them, in a process that can be stopped. */
 function explodes(pattern) {
   if (!NESTED_QUANTIFIER.test(pattern)) return false;
-  const context = { pattern };
-  try {
-    runInNewContext(`const re = new RegExp(pattern);
-      for (let code = 32; code < 127; code++) re.test(String.fromCharCode(code).repeat(40) + '\\u0000');`,
-    context, { timeout: MATCH_TIME_LIMIT });
-    return false;
-  } catch (error) {
-    if (error.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') return true;
-    throw error;
+  if (!probed.has(pattern)) {
+    const { error, status, stderr } = spawnSync(process.execPath, [PROBE, pattern], { timeout: 2000, encoding: 'utf8' });
+    if (status !== 0 && error?.code !== 'ETIMEDOUT') throw new Error(`cannot check the pattern ${pattern.slice(0, 80)}: ${stderr}`);
+    probed.set(pattern, status !== 0);
   }
+  return probed.get(pattern);
 }
-
-/** Ajv's regular expressions: a nested quantifier runs under the time limit, everything else as usual. */
-function boundedRegExp(pattern, flags) {
-  if (!NESTED_QUANTIFIER.test(pattern)) return new RegExp(pattern, flags);
-  return {
-    test: (value) => matchInTime(pattern, value, flags),
-    // Ajv shares one object between patterns whose text is the same.
-    toString: () => `/${pattern}/${flags}`,
-  };
-}
-boundedRegExp.code = 'new RegExp';
 
 /** Throws when a pattern in a fetched schema takes exponential time to match. */
 export function assertSafeSchemaPatterns(node, path = '#') {
@@ -133,7 +121,7 @@ export async function createValidator() {
   if (!response.ok) throw new Error(`cannot load service schema from ${SERVICE_SCHEMA_URL}: HTTP ${response.status}`);
   const schema = assertSafeSchemaPatterns(await response.json());
   return {
-    service: new Ajv({ allErrors: true, strict: false, code: { regExp: boundedRegExp } }).compile(schema),
+    service: new Ajv({ allErrors: true, strict: false }).compile(schema),
     knownServiceKeys: new Set(Object.keys(schema.properties)),
   };
 }
@@ -229,9 +217,12 @@ export async function validateApp(rootDir, appRel, validator, { fix = false } = 
         errors.push(`${rel}: params.${key} contains a credential; move it to the project .env`);
       }
     }
-    // Names such as POSTGRES_PASSWORD=postgres are a project's public example; a real credential shape is not, wherever it stands.
+    // A real credential shape is refused wherever it stands.
     for (const [path, value] of strings(doc)) {
       if (REAL_CREDENTIAL_PATTERN.test(value)) errors.push(`${rel}: ${path} contains a credential; move it to the project .env`);
+    }
+    for (const [key, value] of Object.entries(doc.env ?? {})) {
+      if (isSecretValue(key, value)) errors.push(`${rel}: env.${key} holds a password; name it under "secrets" instead`);
     }
     if (TEMP_STACK_PATTERN.test(doc.stack)) errors.push(`${rel}: stack "${doc.stack}" is the name of a temporary folder`);
     for (const key of Object.keys(doc)) {

@@ -9,7 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "bracket_dev",
-    "POSTGRES_PASSWORD": "bracket_dev",
     "POSTGRES_USER": "bracket_dev"
   },
   "restart": "always",
@@ -19,5 +18,10 @@
       "target": "/var/lib/postgresql",
       "name": "bracket_bracket_pg_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

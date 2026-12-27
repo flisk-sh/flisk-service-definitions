@@ -8,8 +8,7 @@
   "healthCheckPath": "/",
   "image": "mcr.microsoft.com/azure-sql-edge:1.0.7",
   "env": {
-    "ACCEPT_EULA": "Y",
-    "MSSQL_SA_PASSWORD": "phpMyFAQ-4.2  "
+    "ACCEPT_EULA": "Y"
   },
   "profiles": [
     "mssql"
@@ -19,5 +18,10 @@
       "port": 1433,
       "publish": "1433"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MSSQL_SA_PASSWORD"
+    ]
+  }
 }

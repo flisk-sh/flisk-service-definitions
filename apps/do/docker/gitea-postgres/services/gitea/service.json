@@ -10,7 +10,6 @@
   "env": {
     "DB_HOST": "db:5432",
     "DB_NAME": "gitea",
-    "DB_PASSWD": "gitea",
     "DB_TYPE": "postgres",
     "DB_USER": "gitea"
   },
@@ -27,5 +26,10 @@
       "target": "/data",
       "name": "gitea-postgres_git_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "DB_PASSWD"
+    ]
+  }
 }

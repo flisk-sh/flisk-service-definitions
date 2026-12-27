@@ -8,8 +8,7 @@
   "image": "mariadb",
   "exposeViaProxy": false,
   "env": {
-    "MYSQL_DATABASE": "wordpress",
-    "MYSQL_ROOT_PASSWORD": "root"
+    "MYSQL_DATABASE": "wordpress"
   },
   "extraPorts": [
     {
@@ -23,5 +22,10 @@
       "target": "/var/lib/mysql",
       "name": "wordpressify_persistent_db"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

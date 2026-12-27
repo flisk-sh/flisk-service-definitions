@@ -8,7 +8,6 @@
   "healthCheckPath": "/",
   "image": "grafana/grafana",
   "env": {
-    "GF_SECURITY_ADMIN_PASSWORD": "grafana",
     "GF_SECURITY_ADMIN_USER": "admin"
   },
   "restart": "unless-stopped",
@@ -23,5 +22,10 @@
       "source": "../../../grafana",
       "target": "/etc/grafana/provisioning/datasources"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "GF_SECURITY_ADMIN_PASSWORD"
+    ]
+  }
 }

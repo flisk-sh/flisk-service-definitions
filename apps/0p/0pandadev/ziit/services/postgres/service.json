@@ -21,7 +21,6 @@
   "env": {
     "PGDATA": "/var/lib/postgresql/data",
     "POSTGRES_DB": "ziit",
-    "POSTGRES_PASSWORD": "CHANGEME",
     "POSTGRES_USER": "postgres"
   },
   "restart": "unless-stopped",
@@ -36,5 +35,10 @@
       "target": "/var/lib/postgresql/data",
       "name": "ziit_postgres"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

@@ -19,7 +19,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "docuseal",
-    "POSTGRES_PASSWORD": "postgres",
     "POSTGRES_USER": "postgres"
   },
   "volumes": [
@@ -27,5 +26,10 @@
       "source": "../../../pg_data",
       "target": "/var/lib/postgresql/18/docker"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

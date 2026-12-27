@@ -9,7 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "new-api",
-    "POSTGRES_PASSWORD": "123456",
     "POSTGRES_USER": "root"
   },
   "restart": "always",
@@ -19,5 +18,10 @@
       "target": "/var/lib/postgresql/data",
       "name": "new-api_pg_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

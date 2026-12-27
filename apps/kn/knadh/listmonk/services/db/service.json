@@ -19,7 +19,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "listmonk",
-    "POSTGRES_PASSWORD": "listmonk",
     "POSTGRES_USER": "listmonk"
   },
   "restart": "unless-stopped",
@@ -34,5 +33,10 @@
       "target": "/var/lib/postgresql/data",
       "name": "listmonk_listmonk-data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

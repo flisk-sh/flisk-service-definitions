@@ -90,6 +90,7 @@ const cases = {
     'orders-api': service('orders-api'),
     'billing-api': service('billing-api', { stack: 'billing' }),
   }), /port 4000 is already used by/],
+  'password in env': [withApp({ 'orders-api': service('orders-api', { env: { DB_PASSWORD: 'postgres' } }) }), /env\.DB_PASSWORD holds a password/],
   'real token in env': [withApp({ 'orders-api': service('orders-api', { env: { NAME: `ghp_${'a'.repeat(36)}` } }) }), /credential/],
   'real key in a start command': [withApp({ 'orders-api': service('orders-api', { appType: 'bring-your-own', image: 'api:1', container: { command: ['--key', `sk-${'a1'.repeat(12)}`] } }) }), /container\.command\.1 contains a credential/],
   'stack named after the temporary clone': [withApp({ 'orders-api': service('orders-api', { stack: 'flisk-crawl-ab12cd' }) }), /flisk-crawl/],

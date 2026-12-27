@@ -10,13 +10,13 @@
   "env": {
     "WORDPRESS_DB_HOST": "${WUXT_MYSQL_CONTAINER:-mysql.wuxt}:3306",
     "WORDPRESS_DB_NAME": "wuxt",
-    "WORDPRESS_DB_PASSWORD": "dev",
     "WORDPRESS_DB_USER": "root",
     "WUXT_PORT_BACKEND": "${WUXT_PORT_BACKEND:-3080}"
   },
   "secrets": {
     "required": [
-      "WORDPRESS_CONFIG_EXTRA"
+      "WORDPRESS_CONFIG_EXTRA",
+      "WORDPRESS_DB_PASSWORD"
     ]
   },
   "container": {

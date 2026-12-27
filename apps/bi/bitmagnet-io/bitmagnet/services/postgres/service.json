@@ -18,8 +18,7 @@
   "exposeViaProxy": false,
   "env": {
     "PGUSER": "postgres",
-    "POSTGRES_DB": "bitmagnet",
-    "POSTGRES_PASSWORD": "postgres"
+    "POSTGRES_DB": "bitmagnet"
   },
   "restart": "unless-stopped",
   "container": {
@@ -36,5 +35,10 @@
       "source": "../../../data/postgres",
       "target": "/var/lib/postgresql/data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

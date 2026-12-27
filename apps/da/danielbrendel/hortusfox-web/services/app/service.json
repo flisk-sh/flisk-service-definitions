@@ -15,13 +15,11 @@
   ],
   "env": {
     "APP_ADMIN_EMAIL": "admin@example.com",
-    "APP_ADMIN_PASSWORD": "password",
     "APP_DEBUG": "true",
     "APP_TIMEZONE": "UTC",
     "DB_CHARSET": "utf8mb4",
     "DB_DATABASE": "hortusfox",
     "DB_HOST": "db",
-    "DB_PASSWORD": "password",
     "DB_PORT": "3306",
     "DB_USERNAME": "user"
   },
@@ -62,5 +60,11 @@
       "target": "/var/www/html/app/migrations",
       "name": "hortusfox-web_app_migrate"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "APP_ADMIN_PASSWORD",
+      "DB_PASSWORD"
+    ]
+  }
 }

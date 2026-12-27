@@ -9,7 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "PGDATA": "/var/lib/postgresql/data/pgdata",
-    "POSTGRES_PASSWORD": "uptrace",
     "POSTGRES_USER": "uptrace"
   },
   "restart": "on-failure",
@@ -25,5 +24,10 @@
       "target": "/var/lib/postgresql/data/pgdata",
       "name": "uptrace_pg_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

@@ -10,8 +10,6 @@
   "env": {
     "MARIADB_AUTO_UPGRADE": "1",
     "MYSQL_DATABASE": "nextcloud",
-    "MYSQL_PASSWORD": "nextcloud",
-    "MYSQL_ROOT_PASSWORD": "nextcloud",
     "MYSQL_USER": "nextcloud"
   },
   "restart": "always",
@@ -27,5 +25,11 @@
       "target": "/var/lib/mysql",
       "name": "nextcloud-redis-mariadb_db_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

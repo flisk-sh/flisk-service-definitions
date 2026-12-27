@@ -6,7 +6,7 @@ A community registry of Flisk apps. Each app publishes its `service.json` files 
 
 This registry has 249 apps. 241 were imported with `flisk-import` from public repositories and then schema-validated; the `flisk/*` apps and `@orders-co/orders-platform` are written by hand. Each imported app's `app.json` records its source repository, commit and license. The `docker/*` samples come from [docker/awesome-compose](https://github.com/docker/awesome-compose) (CC0). **None of the imported apps has been runtime-tested.** Nobody has run `flisk up` on them yet, so treat them as seed data, not verified examples.
 
-A definition keeps the port, service names, start conditions and environment values of the project's Compose file. Example passwords such as `postgres` come from those files too: change them before you use one for real. Values that look like real credentials are refused.
+A definition keeps the port, service names, start conditions and environment values of the project's Compose file. Passwords and keys are the exception: only their names are kept, under `secrets`, and you set the values in the project's `.env`.
 
 <details>
 <summary>All 249 apps</summary>

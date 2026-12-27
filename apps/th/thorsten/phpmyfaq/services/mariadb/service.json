@@ -20,9 +20,7 @@
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "phpmyfaq",
-    "MYSQL_PASSWORD": "phpmyfaq",
     "MYSQL_ROOT_HOST": "%",
-    "MYSQL_ROOT_PASSWORD": "iop",
     "MYSQL_USER": "phpmyfaq"
   },
   "restart": "always",
@@ -45,5 +43,11 @@
       "source": "../../../volumes/mariadb",
       "target": "/var/lib/mysql"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

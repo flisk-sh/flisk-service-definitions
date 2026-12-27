@@ -16,7 +16,6 @@
   "image": "postgres:alpine",
   "exposeViaProxy": false,
   "env": {
-    "POSTGRES_PASSWORD": "postgres",
     "POSTGRES_USER": "postgres"
   },
   "volumes": [
@@ -24,5 +23,10 @@
       "source": "../../../healthchecks",
       "target": "/healthchecks"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

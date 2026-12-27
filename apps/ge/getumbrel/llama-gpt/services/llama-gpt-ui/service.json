@@ -12,7 +12,6 @@
     "DEFAULT_MODEL": "/models/${MODEL_NAME:-llama-2-7b-chat.bin}",
     "NEXT_PUBLIC_DEFAULT_SYSTEM_PROMPT": "${DEFAULT_SYSTEM_PROMPT:-\"You are a helpful and friendly AI assistant. Respond very concisely.\"}",
     "OPENAI_API_HOST": "http://llama-gpt-api:8000",
-    "OPENAI_API_KEY": "sk-XXXXXXXXXXXXXXXXXXXX",
     "WAIT_HOSTS": "llama-gpt-api:8000",
     "WAIT_TIMEOUT": "${WAIT_TIMEOUT:-3600}"
   },
@@ -22,5 +21,10 @@
       "port": 3000,
       "publish": "3000"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "OPENAI_API_KEY"
+    ]
+  }
 }

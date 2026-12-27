@@ -9,12 +9,12 @@
   "exposeViaProxy": false,
   "env": {
     "MARIADB_DATABASE": "hortusfox",
-    "MARIADB_PASSWORD": "password",
     "MARIADB_USER": "user"
   },
   "secrets": {
     "required": [
-      "MARIADB_ROOT_PASSWORD"
+      "MARIADB_ROOT_PASSWORD",
+      "MARIADB_PASSWORD"
     ]
   },
   "restart": "always",

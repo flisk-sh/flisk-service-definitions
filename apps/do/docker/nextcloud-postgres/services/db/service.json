@@ -9,7 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "nextcloud",
-    "POSTGRES_PASSWORD": "nextcloud",
     "POSTGRES_USER": "nextcloud"
   },
   "restart": "always",
@@ -19,5 +18,10 @@
       "target": "/var/lib/postgresql",
       "name": "nextcloud-postgres_db_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

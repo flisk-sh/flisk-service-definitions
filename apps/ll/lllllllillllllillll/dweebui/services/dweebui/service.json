@@ -8,8 +8,7 @@
   "healthCheckPath": "/",
   "image": "lllllllillllllillll/dweebui:v0.60",
   "env": {
-    "PORT": "8000",
-    "SECRET": "MrWiskers"
+    "PORT": "8000"
   },
   "restart": "unless-stopped",
   "extraPorts": [
@@ -24,5 +23,10 @@
       "target": "/app/config",
       "name": "dweebui_dweebui"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "SECRET"
+    ]
+  }
 }

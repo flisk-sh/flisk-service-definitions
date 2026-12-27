@@ -10,8 +10,6 @@
   "env": {
     "MARIADB_AUTO_UPGRADE": "1",
     "MYSQL_DATABASE": "wordpress",
-    "MYSQL_PASSWORD": "wordpress",
-    "MYSQL_ROOT_PASSWORD": "somewordpress",
     "MYSQL_USER": "wordpress"
   },
   "restart": "always",
@@ -26,5 +24,11 @@
       "target": "/var/lib/mysql",
       "name": "wordpress-mysql_db_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

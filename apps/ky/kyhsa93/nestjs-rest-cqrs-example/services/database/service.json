@@ -21,8 +21,7 @@
   "image": "mysql:8.4",
   "exposeViaProxy": false,
   "env": {
-    "MYSQL_DATABASE": "nest",
-    "MYSQL_ROOT_PASSWORD": "test"
+    "MYSQL_DATABASE": "nest"
   },
   "restart": "unless-stopped",
   "container": {
@@ -47,5 +46,10 @@
       "target": "/var/lib/mysql",
       "name": "nestjs-rest-cqrs-example_mysql-data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

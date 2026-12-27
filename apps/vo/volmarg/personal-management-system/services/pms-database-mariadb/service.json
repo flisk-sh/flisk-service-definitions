@@ -8,8 +8,7 @@
   "image": "mariadb:11.5.2",
   "exposeViaProxy": false,
   "env": {
-    "MYSQL_DATABASE": "pms",
-    "MYSQL_ROOT_PASSWORD": "password"
+    "MYSQL_DATABASE": "pms"
   },
   "restart": "always",
   "volumes": [
@@ -18,5 +17,10 @@
       "target": "/var/lib/mysql",
       "name": "personal-management-system_database"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

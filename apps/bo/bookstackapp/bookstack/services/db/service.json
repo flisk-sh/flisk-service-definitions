@@ -9,7 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "bookstack-dev",
-    "MYSQL_PASSWORD": "bookstack-test",
     "MYSQL_RANDOM_ROOT_PASSWORD": "true",
     "MYSQL_USER": "bookstack-test"
   },
@@ -23,5 +22,10 @@
       "target": "/var/lib/mysql",
       "name": "bookstack_db"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD"
+    ]
+  }
 }

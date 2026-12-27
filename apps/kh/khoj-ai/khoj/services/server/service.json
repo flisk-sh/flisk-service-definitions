@@ -15,13 +15,11 @@
   ],
   "env": {
     "KHOJ_ADMIN_EMAIL": "username@example.com",
-    "KHOJ_ADMIN_PASSWORD": "password",
     "KHOJ_DEBUG": "False",
     "KHOJ_SEARXNG_URL": "http://search:8080",
     "KHOJ_TERRARIUM_URL": "http://sandbox:8080",
     "POSTGRES_DB": "postgres",
     "POSTGRES_HOST": "database",
-    "POSTGRES_PASSWORD": "postgres",
     "POSTGRES_PORT": "5432",
     "POSTGRES_USER": "postgres"
   },
@@ -59,5 +57,11 @@
       "target": "/root/.cache/huggingface",
       "name": "khoj_khoj_models"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "KHOJ_ADMIN_PASSWORD",
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

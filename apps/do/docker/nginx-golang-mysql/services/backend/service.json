@@ -13,5 +13,15 @@
       "name": "db",
       "condition": "service_healthy"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
+  }
 }

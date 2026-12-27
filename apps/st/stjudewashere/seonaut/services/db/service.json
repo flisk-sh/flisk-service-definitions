@@ -9,8 +9,12 @@
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "seonaut",
-    "MYSQL_PASSWORD": "seonaut",
-    "MYSQL_ROOT_PASSWORD": "root",
     "MYSQL_USER": "seonaut"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
   }
 }

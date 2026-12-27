@@ -20,8 +20,7 @@
     }
   },
   "env": {
-    "PGADMIN_DEFAULT_EMAIL": "admin@admin.com",
-    "PGADMIN_DEFAULT_PASSWORD": "admin"
+    "PGADMIN_DEFAULT_EMAIL": "admin@admin.com"
   },
   "restart": "unless-stopped",
   "extraPorts": [
@@ -36,5 +35,10 @@
       "target": "/var/lib/pgadmin",
       "name": "retro-board_pgadmin"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "PGADMIN_DEFAULT_PASSWORD"
+    ]
+  }
 }

@@ -9,7 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "gitea",
-    "POSTGRES_PASSWORD": "gitea",
     "POSTGRES_USER": "gitea"
   },
   "restart": "always",
@@ -19,5 +18,10 @@
       "target": "/var/lib/postgresql",
       "name": "gitea-postgres_db_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

@@ -9,8 +9,6 @@
   "exposeViaProxy": false,
   "env": {
     "MONGO_INITDB_DATABASE": "backend",
-    "MONGO_INITDB_PASSWORD": "user",
-    "MONGO_INITDB_ROOT_PASSWORD": "root-user",
     "MONGO_INITDB_ROOT_USERNAME": "root-user",
     "MONGO_INITDB_USERNAME": "user"
   },
@@ -21,5 +19,11 @@
       "target": "/data/db",
       "name": "susunjadwal-backend_sunjad_db"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MONGO_INITDB_PASSWORD",
+      "MONGO_INITDB_ROOT_PASSWORD"
+    ]
+  }
 }

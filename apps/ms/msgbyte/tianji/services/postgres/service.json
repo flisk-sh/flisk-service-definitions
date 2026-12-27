@@ -19,7 +19,6 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "tianji",
-    "POSTGRES_PASSWORD": "tianji",
     "POSTGRES_USER": "tianji"
   },
   "restart": "always",
@@ -29,5 +28,10 @@
       "target": "/var/lib/postgresql/data",
       "name": "tianji_tianji-db-data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

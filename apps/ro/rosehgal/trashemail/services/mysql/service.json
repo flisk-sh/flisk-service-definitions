@@ -8,8 +8,12 @@
   "image": "mysql:latest",
   "exposeViaProxy": false,
   "env": {
-    "MYSQL_DATABASE": "trashemail",
-    "MYSQL_ROOT_PASSWORD": "changeme"
+    "MYSQL_DATABASE": "trashemail"
   },
-  "restart": "always"
+  "restart": "always",
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

@@ -19,7 +19,6 @@
   ],
   "env": {
     "ADMIN_EMAIL": "admin@example.com",
-    "ADMIN_PASSWORD": "admin",
     "ADMIN_USERNAME": "admin",
     "BACKEND_HOST": "backend",
     "DB_BACKEND": "postgresql",
@@ -28,15 +27,16 @@
     "DB_PORT": "5432",
     "DB_USER": "postgres",
     "DEBUG": "true",
-    "MAPBOX_API_KEY": "CHANGE_MEAAAA",
     "REDIS_HOST": "ownphotos-redis",
     "REDIS_PORT": "6379",
-    "SECRET_KEY": "change_meme",
     "TIME_ZONE": "UTC"
   },
   "secrets": {
     "required": [
-      "DB_PASS"
+      "DB_PASS",
+      "ADMIN_PASSWORD",
+      "MAPBOX_API_KEY",
+      "SECRET_KEY"
     ]
   }
 }

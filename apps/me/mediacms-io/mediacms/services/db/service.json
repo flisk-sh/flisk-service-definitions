@@ -19,9 +19,13 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "mediacms",
-    "POSTGRES_PASSWORD": "mediacms",
     "POSTGRES_USER": "mediacms",
     "TZ": "Europe/London"
   },
-  "restart": "always"
+  "restart": "always",
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

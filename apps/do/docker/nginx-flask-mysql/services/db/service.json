@@ -22,6 +22,16 @@
     "MYSQL_DATABASE": "example",
     "MYSQL_ROOT_PASSWORD_FILE": "/run/secrets/db-password"
   },
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
+  },
   "restart": "always",
   "container": {
     "command": [

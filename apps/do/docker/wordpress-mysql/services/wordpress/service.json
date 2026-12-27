@@ -10,7 +10,6 @@
   "env": {
     "WORDPRESS_DB_HOST": "db",
     "WORDPRESS_DB_NAME": "wordpress",
-    "WORDPRESS_DB_PASSWORD": "wordpress",
     "WORDPRESS_DB_USER": "wordpress"
   },
   "restart": "always",
@@ -19,5 +18,10 @@
       "port": 80,
       "publish": "80"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "WORDPRESS_DB_PASSWORD"
+    ]
+  }
 }
