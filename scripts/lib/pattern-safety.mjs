@@ -49,7 +49,7 @@ function parse(pattern) {
   };
 
   const quantifier = () => {
-    const bounds = /^(?:[*+?]|\{(\d+)(,?)(\d*)\})\??/.exec(pattern.slice(at, at + 20));
+    const bounds = /^(?:[*+?]|\{(\d+)(?:(,)(\d*))?\})\??/.exec(pattern.slice(at, at + 20));
     if (!bounds) return { min: 1, max: 1 };
     at += bounds[0].length;
     const [text, min, comma, max] = bounds;
