@@ -5,9 +5,10 @@ import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-// The service schema is read from the published copy, which is synced from flisk.
+// The file behind https://flisk.sh/schema.service.json, read where it is kept: flisk.sh answers from a cache for up to
+// four hours, and its bot check sometimes refuses GitHub's machines (HTTP 403).
 // Override with FLISK_SERVICE_SCHEMA_URL to test against another build.
-export const SERVICE_SCHEMA_URL = process.env.FLISK_SERVICE_SCHEMA_URL ?? 'https://flisk.sh/schema.service.json';
+export const SERVICE_SCHEMA_URL = process.env.FLISK_SERVICE_SCHEMA_URL ?? 'https://raw.githubusercontent.com/flisk-sh/website/master/schema.service.json';
 
 // Secrets belong in the project .env, never in service.json (see schema "secrets" description).
 export const SECRET_KEY_PATTERN = /(SECRET|PASSWORD|PASSWD|TOKEN|API_?KEY|PRIVATE_KEY)/i;
@@ -115,9 +116,7 @@ export function assertSafeSchemaPatterns(node, path = '#') {
 }
 
 export async function createValidator() {
-  // flisk.sh answers from a cache for up to four hours; a new query string gets the schema as it is now.
-  const url = /^https?:/.test(SERVICE_SCHEMA_URL) ? `${SERVICE_SCHEMA_URL}?at=${Date.now()}` : SERVICE_SCHEMA_URL;
-  const response = await fetch(url);
+  const response = await fetch(SERVICE_SCHEMA_URL);
   if (!response.ok) throw new Error(`cannot load service schema from ${SERVICE_SCHEMA_URL}: HTTP ${response.status}`);
   const schema = assertSafeSchemaPatterns(await response.json());
   return {

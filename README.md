@@ -30,7 +30,7 @@ apps/<shard>/<owner>/<app>/
 
 ## Schema
 
-The validator loads the service schema from the published copy at https://flisk.sh/schema.service.json. You can override the URL with `FLISK_SERVICE_SCHEMA_URL`.
+The validator loads the service schema that https://flisk.sh/schema.service.json publishes, from its file in the [website repository](https://github.com/flisk-sh/website). You can override the URL with `FLISK_SERVICE_SCHEMA_URL`.
 
 The source of truth is `runtime/engine/schemas/service-schema.json` in [flisk](https://github.com/flisk-sh/flisk-cli). A weekly job in the website repository copies it to the published address. Do not edit the schema in this repo.
 
