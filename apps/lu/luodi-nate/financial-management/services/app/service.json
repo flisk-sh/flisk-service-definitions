@@ -3,16 +3,19 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-noje3l",
-  "port": 4002,
+  "stack": "financial-management",
+  "port": 20000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
-    "DB_HOST": "db-svc",
+    "DB_HOST": "db",
     "DB_NAME": "${DB_NAME:-finance}",
     "DB_PASS": "${DB_PASS:?}",
     "DB_PORT": "3306",
@@ -35,17 +38,17 @@
     {
       "source": "uploads",
       "target": "/data/uploads",
-      "name": "flisk-crawl-noje3l_uploads"
+      "name": "financial-management_uploads"
     },
     {
       "source": "backups",
       "target": "/data/backups",
-      "name": "flisk-crawl-noje3l_backups"
+      "name": "financial-management_backups"
     },
     {
       "source": "futu-ctl",
       "target": "/ctl",
-      "name": "flisk-crawl-noje3l_futu-ctl"
+      "name": "financial-management_futu-ctl"
     }
   ]
 }

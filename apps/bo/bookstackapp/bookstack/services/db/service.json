@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "bookstack",
+  "port": 3306,
+  "image": "mysql:8.4",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "bookstack-dev",
+    "MYSQL_RANDOM_ROOT_PASSWORD": "true",
+    "MYSQL_USER": "bookstack-test"
+  },
+  "volumes": [
+    {
+      "source": "../../../dev/docker/init.db",
+      "target": "/docker-entrypoint-initdb.d"
+    },
+    {
+      "source": "db",
+      "target": "/var/lib/mysql",
+      "name": "bookstack_db"
+    }
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD"
+    ]
+  }
+}

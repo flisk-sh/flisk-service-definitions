@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "meilisearch",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jpsd9u",
-  "port": 4002,
+  "stack": "oksskolten",
+  "port": 7700,
   "healthCheckPath": "/health",
   "healthCheck": {
     "command": [
@@ -32,7 +32,7 @@
     {
       "source": "meili_data",
       "target": "/meili_data",
-      "name": "flisk-crawl-jpsd9u_meili_data"
+      "name": "oksskolten_meili_data"
     }
   ]
 }

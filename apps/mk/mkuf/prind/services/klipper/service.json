@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "klipper",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4003,
   "image": "mkuf/klipper:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "init"
+    {
+      "name": "init",
+      "condition": "service_completed_successfully"
+    }
   ],
   "logging": {
     "driver": "none"
@@ -33,17 +36,17 @@
     {
       "source": "run",
       "target": "/opt/printer_data/run",
-      "name": "flisk-crawl-stu9mw_run"
+      "name": "prind_run"
     },
     {
       "source": "gcode",
       "target": "/opt/printer_data/gcodes",
-      "name": "flisk-crawl-stu9mw_gcode"
+      "name": "prind_gcode"
     },
     {
       "source": "log",
       "target": "/opt/printer_data/logs",
-      "name": "flisk-crawl-stu9mw_log"
+      "name": "prind_log"
     }
   ]
 }

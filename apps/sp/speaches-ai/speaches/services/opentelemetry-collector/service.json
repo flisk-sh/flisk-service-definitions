@@ -1,9 +1,0 @@
-{
-  "$schema": "https://flisk.sh/schema.service.json",
-  "schemaVersion": 1,
-  "appName": "opentelemetry-collector",
-  "appType": "bring-your-own",
-  "stack": "speaches",
-  "port": 4317,
-  "image": "otel/opentelemetry-collector-contrib:0.136.0"
-}

@@ -3,14 +3,19 @@
   "schemaVersion": 1,
   "appName": "rmq",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-3ewbzw",
+  "stack": "susunjadwal-backend",
   "port": 4000,
   "image": "rabbitmq:management-alpine",
   "exposeViaProxy": false,
   "restart": "unless-stopped",
   "extraPorts": [
     {
-      "port": 15671
+      "port": 15671,
+      "publish": "15671"
+    },
+    {
+      "port": 15672,
+      "publish": "15672"
     }
   ]
 }

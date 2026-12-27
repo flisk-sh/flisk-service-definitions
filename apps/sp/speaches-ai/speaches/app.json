@@ -1,7 +1,7 @@
 {
   "name": "@speaches-ai/speaches",
+  "description": "Speaches stack from the speaches-ai project. See the repository for what it runs.",
   "repository": "https://github.com/speaches-ai/speaches",
   "license": "MIT",
-  "sourceCommit": "993994f7984bf3fe9655b267448328cf66fccb42",
-  "description": "Speaches stack from the speaches-ai project. See the repository for what it runs."
+  "sourceCommit": "993994f7984bf3fe9655b267448328cf66fccb42"
 }

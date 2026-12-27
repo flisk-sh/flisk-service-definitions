@@ -4,6 +4,10 @@
   "appName": "server",
   "appType": "bring-your-own",
   "stack": "instantbox",
-  "port": 4002,
-  "image": "instantbox/instantbox:latest"
+  "port": 4001,
+  "image": "instantbox/instantbox:latest",
+  "exposeViaProxy": false,
+  "env": {
+    "SERVERURL": ""
+  }
 }

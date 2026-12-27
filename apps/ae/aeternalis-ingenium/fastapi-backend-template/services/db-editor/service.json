@@ -3,19 +3,26 @@
   "schemaVersion": 1,
   "appName": "db-editor",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ekgi5i",
-  "port": 4001,
+  "stack": "fastapi-backend-template",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "adminer",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "POSTGRES_DB": "${POSTGRES_DB}",
     "POSTGRES_HOST": "${POSTGRES_HOST}",
-    "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD}",
     "POSTGRES_PORT": "${POSTGRES_PORT}",
     "POSTGRES_USER": "${POSTGRES_USERNAME}"
+  },
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
   },
   "restart": "always",
   "container": {

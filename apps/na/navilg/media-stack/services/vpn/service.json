@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "vpn",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hce4rg",
+  "stack": "media-stack",
   "port": 4001,
   "image": "qmcgaw/gluetun:v3.41.3",
   "exposeViaProxy": false,

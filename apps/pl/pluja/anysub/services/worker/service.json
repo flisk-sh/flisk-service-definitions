@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "worker",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tkqac5",
+  "stack": "anysub",
   "port": 4000,
-  "image": "ghcr.io/pluja/anysub-worker:4.4.0",
+  "image": "ghcr.io/pluja/anysub-worker:4.5.0-rc.1",
   "exposeViaProxy": false,
   "dependsOn": [
-    "web"
+    {
+      "name": "web",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "ANYSUB_APP_URL": "http://web:3000",
@@ -16,8 +19,7 @@
     "ANYSUB_MODEL_ROOT": "/models",
     "ANYSUB_WORKER_NAME": "${ANYSUB_WORKER_NAME:-local-worker}",
     "DO_NOT_TRACK": "1",
-    "HF_HUB_DISABLE_TELEMETRY": "1",
-    "PYANNOTE_METRICS_ENABLED": "0"
+    "HF_HUB_DISABLE_TELEMETRY": "1"
   },
   "restart": "unless-stopped",
   "volumes": [

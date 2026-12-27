@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "nginx",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
+  "stack": "timetracker",
   "port": 4002,
   "image": "nginx:alpine",
   "exposeViaProxy": false,
   "dependsOn": [
-    "app",
-    "certgen"
+    {
+      "name": "app",
+      "condition": "service_started"
+    },
+    {
+      "name": "certgen",
+      "condition": "service_completed_successfully"
+    }
   ],
   "restart": "unless-stopped",
   "extraPorts": [

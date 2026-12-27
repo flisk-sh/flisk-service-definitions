@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "prismarr",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wopasi",
-  "port": 4000,
+  "stack": "prismarr",
+  "port": 7070,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "docker/frankenphp/Dockerfile",
@@ -26,7 +26,7 @@
     {
       "source": "prismarr_data",
       "target": "/var/www/html/var/data",
-      "name": "flisk-crawl-wopasi_prismarr_data"
+      "name": "prismarr_prismarr_data"
     }
   ]
 }

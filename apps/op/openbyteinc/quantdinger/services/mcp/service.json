@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "mcp",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wizj7b",
-  "port": 4011,
+  "stack": "quantdinger",
+  "port": 7800,
   "healthCheckPath": "/",
   "buildContext": "../../../mcp_server",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "QUANTDINGER_AGENT_TOKEN": "${QUANTDINGER_AGENT_TOKEN:-}",

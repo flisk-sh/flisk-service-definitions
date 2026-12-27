@@ -3,9 +3,9 @@
   "schemaVersion": 1,
   "appName": "redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-15v6np",
-  "port": 4003,
-  "image": "redis:8.10.3-trixie",
+  "stack": "docker-django-example",
+  "port": 6379,
+  "image": "redis:8.12.2-trixie",
   "exposeViaProxy": false,
   "container": {
     "stopGracePeriod": "3s"
@@ -17,7 +17,7 @@
     {
       "source": "redis",
       "target": "/data",
-      "name": "flisk-crawl-15v6np_redis"
+      "name": "docker-django-example_redis"
     }
   ]
 }

@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "account",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "docker/services/account.dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "account-db"
+    {
+      "name": "account-db",
+      "condition": "service_started"
+    }
   ],
   "secrets": {
     "required": [

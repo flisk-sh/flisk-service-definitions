@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "kafka",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wizj7b",
-  "port": 4012,
+  "stack": "quantdinger",
+  "port": 29092,
   "healthCheck": {
     "command": [
       "sh",
@@ -49,7 +49,7 @@
     {
       "source": "kafka_data",
       "target": "/var/lib/kafka/data",
-      "name": "flisk-crawl-wizj7b_kafka_data"
+      "name": "quantdinger_kafka_data"
     }
   ]
 }

@@ -3,45 +3,22 @@
   "schemaVersion": 1,
   "appName": "tubehaus",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-bbkwzi",
-  "port": 4002,
-  "healthCheck": {
-    "command": [
-      "python3",
-      "-c",
-      "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3010/api/p/health', timeout=5)"
-    ],
-    "interval": 30,
-    "timeout": 10,
-    "retries": 3,
-    "startPeriod": 60
-  },
-  "buildContext": "../../..",
-  "dockerfile": "Dockerfile",
+  "stack": "tubehaus",
+  "port": 3010,
   "exposeViaProxy": false,
   "env": {
-    "HT_GUESTS": "${TUBEHAUS_GUESTS:-}",
+    "HT_PUBLIC_URL": "${TUBEHAUS_URL}",
+    "HT_SUB_LANG": "${TUBEHAUS_SUB_LANG:-en}",
+    "HT_WHISPER_LANG": "${TUBEHAUS_CAPTION_LANG:-auto}",
+    "HT_PUBLIC_MODE": "${TUBEHAUS_PUBLIC:-0}",
+    "TUBEHAUS_AUTH": "${TUBEHAUS_AUTH:-none}",
+    "HT_MAX_ACCOUNTS": "${TUBEHAUS_MAX_ACCOUNTS:-1000}",
     "HT_INVITE_ONLY": "${TUBEHAUS_INVITE_ONLY:-}",
-    "HT_LINKS": "${TUBEHAUS_LINKS:-}",
-    "HT_LOGO": "${TUBEHAUS_LOGO:-}",
-    "HT_MAX_ACCOUNTS": "${TUBEHAUS_MAX_ACCOUNTS:-}",
-    "HT_MAX_HEIGHT": "${TUBEHAUS_MAX_HEIGHT:-}",
-    "HT_MAX_VIEWERS": "${TUBEHAUS_MAX_VIEWERS:-}",
-    "HT_NAME": "${TUBEHAUS_NAME:-}",
-    "HT_OIDC_CLIENT_ID": "${TUBEHAUS_OIDC_CLIENT_ID:-}",
-    "HT_OIDC_CLIENT_SECRET": "${TUBEHAUS_OIDC_CLIENT_SECRET:-}",
-    "HT_OIDC_ISSUER": "${TUBEHAUS_OIDC_ISSUER:-}",
-    "HT_OIDC_NAME": "${TUBEHAUS_OIDC_NAME:-}",
-    "HT_OIDC_ONLY": "${TUBEHAUS_OIDC_ONLY:-}",
-    "HT_PUBLIC_MODE": "${TUBEHAUS_PUBLIC:-}",
-    "HT_PUBLIC_URL": "${TUBEHAUS_URL:-}",
-    "HT_RATE_PER_MIN": "${TUBEHAUS_RATE_PER_MIN:-}",
-    "HT_SAVED_MAX_GB": "${TUBEHAUS_SAVED_MAX_GB:-}",
-    "HT_SITE": "${TUBEHAUS_SITE:-}",
-    "HT_SUB_LANG": "${TUBEHAUS_SUB_LANG:-}",
     "HT_VID_PREFETCH": "${TUBEHAUS_PREFETCH:-4}",
-    "HT_WHISPER_LANG": "${TUBEHAUS_CAPTION_LANG:-}",
-    "TUBEHAUS_AUTH": "${TUBEHAUS_AUTH:-}"
+    "HT_MAX_VIEWERS": "${TUBEHAUS_MAX_VIEWERS:-0}",
+    "HT_MAX_HEIGHT": "${TUBEHAUS_MAX_HEIGHT:-0}",
+    "HT_RATE_PER_MIN": "${TUBEHAUS_RATE_PER_MIN:-}",
+    "HT_PUBLIC_PROXIES": "${TUBEHAUS_PUBLIC_PROXIES:-}"
   },
   "restart": "unless-stopped",
   "container": {
@@ -53,13 +30,12 @@
   "volumes": [
     {
       "source": "tubehaus-data",
-      "target": "/data",
-      "name": "flisk-crawl-bbkwzi_tubehaus-data"
+      "target": "/data"
     },
     {
       "source": "warp-data",
-      "target": "/var/lib/cloudflare-warp",
-      "name": "flisk-crawl-bbkwzi_warp-data"
+      "target": "/var/lib/cloudflare-warp"
     }
-  ]
+  ],
+  "image": "ghcr.io/biolend83/tubehaus:latest"
 }

@@ -5,5 +5,35 @@
   "appType": "bring-your-own",
   "stack": "aria2-pro-docker",
   "port": 4000,
-  "image": "p3terx/aria2-pro"
+  "image": "p3terx/aria2-pro",
+  "exposeViaProxy": false,
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "1m"
+    }
+  },
+  "env": {
+    "CUSTOM_TRACKER_URL": "",
+    "DISK_CACHE": "64M",
+    "IPV6_MODE": "false",
+    "LISTEN_PORT": "6888",
+    "PGID": "65534",
+    "PUID": "65534",
+    "RPC_PORT": "6800",
+    "TZ": "Asia/Shanghai",
+    "UMASK_SET": "022",
+    "UPDATE_TRACKERS": "true"
+  },
+  "secrets": {
+    "required": [
+      "RPC_SECRET"
+    ]
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "networkAliases": [
+      "Aria2-Pro"
+    ]
+  }
 }

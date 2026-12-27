@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mongo",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dem4ig",
-  "port": 4001,
+  "stack": "nodejs-api-boilerplate",
+  "port": 27017,
   "image": "mongo",
   "exposeViaProxy": false,
   "extraPorts": [

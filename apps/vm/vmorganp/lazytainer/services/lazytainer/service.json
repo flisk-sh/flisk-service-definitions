@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "lazytainer",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7ozxiq",
+  "stack": "lazytainer",
   "port": 4000,
   "image": "ghcr.io/vmorganp/lazytainer:master",
   "exposeViaProxy": false,

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "moonraker-telegram-bot",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4008,
   "image": "lefskiy/moonraker-telegram-bot:latest",
   "exposeViaProxy": false,
@@ -18,12 +18,12 @@
     {
       "source": "gcode",
       "target": "/opt/printer_data/gcodes",
-      "name": "flisk-crawl-stu9mw_gcode"
+      "name": "prind_gcode"
     },
     {
       "source": "log",
       "target": "/opt/printer_data/logs",
-      "name": "flisk-crawl-stu9mw_log"
+      "name": "prind_log"
     },
     {
       "source": "../../../config",

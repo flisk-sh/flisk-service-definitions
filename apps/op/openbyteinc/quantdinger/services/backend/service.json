@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wizj7b",
+  "stack": "quantdinger",
   "port": 5000,
   "healthCheckPath": "/api/health",
   "healthCheck": {
@@ -19,7 +19,10 @@
   "buildContext": "../../../backend_api_python",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "migration"
+    {
+      "name": "migration",
+      "condition": "service_completed_successfully"
+    }
   ],
   "buildArgs": {
     "BASE_IMAGE": "${PYTHON_BASE_IMAGE:-docker.1ms.run/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016}",
@@ -45,7 +48,7 @@
     "CELERY_RESULT_BACKEND": "${CELERY_RESULT_BACKEND:-}",
     "CELERY_RESULT_DB": "1",
     "CELERY_TASKS_ENABLED": "true",
-    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required; run the QuantDinger installer or scripts/bootstrap_env.py before docker compose}@postgres:5432/${POSTGRES_DB:-quantdinger}",
+    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${QD_COMPOSE_INLINE_DB-${POSTGRES_PASSWORD:-}}@postgres:5432/${POSTGRES_DB:-quantdinger}",
     "DB_APPLICATION_NAME": "quantdinger-api",
     "DB_IDLE_IN_TRANSACTION_TIMEOUT_MS": "${DB_IDLE_IN_TRANSACTION_TIMEOUT_MS:-60000}",
     "DB_LOCK_TIMEOUT_MS": "${DB_LOCK_TIMEOUT_MS:-10000}",
@@ -54,6 +57,7 @@
     "DB_POOL_MAX": "${DB_POOL_MAX:-12}",
     "DB_POOL_MIN": "${DB_POOL_MIN:-2}",
     "DB_TYPE": "postgresql",
+    "EQUITY_RESEARCH_URL": "http://research-api:8080",
     "FRONTEND_URL": "${FRONTEND_URL:-http://localhost:8888,http://localhost:8889,http://localhost:8000}",
     "GIT_TAG": "${GIT_TAG:-${IMAGE_TAG:-}}",
     "GUNICORN_MAX_REQUESTS": "${GUNICORN_MAX_REQUESTS:-800}",
@@ -79,6 +83,9 @@
     "REDIS_HOST": "redis",
     "REDIS_PASSWORD": "${REDIS_PASSWORD:-}",
     "REDIS_PORT": "6379",
+    "RESEARCH_ENABLED": "${RESEARCH_ENABLED:-true}",
+    "RESEARCH_ENTRIES": "${RESEARCH_ENTRIES-stock,chat,professional}",
+    "RESEARCH_MARKETS": "${RESEARCH_MARKETS-USStock,HKStock,Crypto}",
     "RESOURCE_FD_COOLDOWN_SEC": "${RESOURCE_FD_COOLDOWN_SEC:-180}",
     "SKIP_AUTO_MIGRATE": "true",
     "STRATEGY_COMMANDS_ENABLED": "true",
@@ -106,14 +113,20 @@
   ],
   "volumes": [
     {
+      "source": "research_token",
+      "target": "/run/research/token",
+      "readOnly": true,
+      "name": "quantdinger_research_token"
+    },
+    {
       "source": "backend_logs",
       "target": "/app/logs",
-      "name": "flisk-crawl-wizj7b_backend_logs"
+      "name": "quantdinger_backend_logs"
     },
     {
       "source": "backend_data",
       "target": "/app/data",
-      "name": "flisk-crawl-wizj7b_backend_data"
+      "name": "quantdinger_backend_data"
     },
     {
       "source": "../../../.env",

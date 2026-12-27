@@ -3,14 +3,20 @@
   "schemaVersion": 1,
   "appName": "server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-3ewbzw",
-  "port": 4001,
+  "stack": "susunjadwal-backend",
+  "port": 8006,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "mongo",
-    "rmq"
+    {
+      "name": "mongo",
+      "condition": "service_started"
+    },
+    {
+      "name": "rmq",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "extraPorts": [

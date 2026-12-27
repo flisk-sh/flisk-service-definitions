@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "ollama",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xbpb43",
-  "port": 4004,
+  "stack": "flowplan",
+  "port": 4003,
   "image": "ollama/ollama:latest",
   "exposeViaProxy": false,
   "restart": "unless-stopped",
@@ -15,7 +15,7 @@
     {
       "source": "ollama-models",
       "target": "/root/.ollama",
-      "name": "flisk-crawl-xbpb43_ollama-models"
+      "name": "flowplan_ollama-models"
     }
   ]
 }

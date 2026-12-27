@@ -3,9 +3,9 @@
   "schemaVersion": 1,
   "appName": "livekit-redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xbpb43",
-  "port": 4003,
-  "image": "valkey/valkey:8.1.11-alpine",
+  "stack": "flowplan",
+  "port": 6379,
+  "image": "valkey/valkey:8.1.12-alpine",
   "exposeViaProxy": false,
   "restart": "unless-stopped",
   "profiles": [

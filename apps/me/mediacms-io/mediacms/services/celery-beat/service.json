@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "celery-beat",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-gjesfc",
+  "stack": "mediacms",
   "port": 4000,
   "image": "mediacms/mediacms:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "redis"
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "ENABLE_CELERY_LONG": "no",
@@ -25,7 +28,7 @@
   "volumes": [
     {
       "source": "../../..",
-      "target": "/home/mediacms.io/mediacms/"
+      "target": "/home/mediacms.io/mediacms"
     }
   ]
 }

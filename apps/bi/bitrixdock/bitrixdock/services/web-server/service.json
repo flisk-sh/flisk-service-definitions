@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "web-server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hhi4xd",
-  "port": 4003,
+  "stack": "bitrixdock",
+  "port": 4002,
   "buildContext": "../../../${WEB_SERVER_TYPE}",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "php"
+    {
+      "name": "php",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "TZ": "Europe/Moscow"

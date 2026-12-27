@@ -3,5 +3,5 @@
   "description": "wallabag is a self hostable application for saving web pages: Save and classify articles. Read them later. Freely.",
   "repository": "https://github.com/wallabag/wallabag",
   "license": "MIT",
-  "sourceCommit": "104d59cc4cc7d2eaebc283f2769d63986a4c93b8"
+  "sourceCommit": "ae8c8b56c87cfd14bc300f6edb9a55b6aa773b59"
 }

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "analytics",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-4zju42",
+  "stack": "hastic-server",
   "port": 4000,
   "buildContext": "../../../analytics",
   "dockerfile": "Dockerfile",

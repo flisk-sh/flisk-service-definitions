@@ -4,7 +4,32 @@
   "appName": "gitea",
   "appType": "bring-your-own",
   "stack": "gitea-postgres",
-  "port": 4001,
+  "port": 3000,
   "healthCheckPath": "/",
-  "image": "gitea/gitea:latest"
+  "image": "gitea/gitea:latest",
+  "env": {
+    "DB_HOST": "db:5432",
+    "DB_NAME": "gitea",
+    "DB_TYPE": "postgres",
+    "DB_USER": "gitea"
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "git_data",
+      "target": "/data",
+      "name": "gitea-postgres_git_data"
+    }
+  ],
+  "secrets": {
+    "required": [
+      "DB_PASSWD"
+    ]
+  }
 }

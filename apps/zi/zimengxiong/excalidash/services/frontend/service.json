@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "frontend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-riqomu",
-  "port": 4000,
+  "stack": "excalidash",
+  "port": 8080,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -21,10 +21,16 @@
   "buildContext": "../../..",
   "dockerfile": "frontend/Dockerfile",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "env": {
-    "BACKEND_URL": "backend:8000"
+    "BACKEND_URL": "backend:8000",
+    "CLIENT_MAX_BODY_SIZE": "${CLIENT_MAX_BODY_SIZE:-}",
+    "FILE_UPLOAD_MAX_MB": "${FILE_UPLOAD_MAX_MB:-100}",
+    "UPLOAD_MAX_MB": "${UPLOAD_MAX_MB:-100}"
   },
   "restart": "unless-stopped",
   "extraPorts": [

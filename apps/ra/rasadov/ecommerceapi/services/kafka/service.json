@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "kafka",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4002,
   "image": "docker.io/apache/kafka:4.1.1",
   "exposeViaProxy": false,
@@ -36,7 +36,7 @@
     {
       "source": "kafka-volume",
       "target": "/var/lib/kafka/data",
-      "name": "flisk-crawl-wnr3j8_kafka-volume"
+      "name": "ecommerceapi_kafka-volume"
     }
   ]
 }

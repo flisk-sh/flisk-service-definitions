@@ -3,15 +3,15 @@
   "schemaVersion": 1,
   "appName": "palworld-dedicated-server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yesoup",
+  "stack": "docker-palworld-dedicated-server",
   "port": 4000,
   "image": "jammsen/palworld-dedicated-server:latest",
   "exposeViaProxy": false,
   "logging": {
     "driver": "local",
     "options": {
-      "max-size": "10m",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "10m"
     }
   },
   "env": {

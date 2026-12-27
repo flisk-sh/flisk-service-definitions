@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "facetorch-gpu-no-device",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-nh8qd7",
+  "stack": "facetorch",
   "port": 4002,
   "buildContext": "../../..",
   "dockerfile": "./docker/Dockerfile.gpu",
@@ -15,7 +15,7 @@
     {
       "source": "facetorch-cache-gpu",
       "target": "/var/cache/facetorch",
-      "name": "flisk-crawl-nh8qd7_facetorch-cache-gpu"
+      "name": "facetorch_facetorch-cache-gpu"
     },
     {
       "source": "../../../data/input",
@@ -25,7 +25,7 @@
     {
       "source": "facetorch-output",
       "target": "/workspace/data/output",
-      "name": "flisk-crawl-nh8qd7_facetorch-output"
+      "name": "facetorch_facetorch-output"
     }
   ]
 }

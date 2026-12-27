@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "wordpressify",
+  "port": 3306,
+  "image": "mariadb",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "wordpress"
+  },
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "persistent_db",
+      "target": "/var/lib/mysql",
+      "name": "wordpressify_persistent_db"
+    }
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
+}

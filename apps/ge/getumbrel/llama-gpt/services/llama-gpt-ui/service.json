@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "llama-gpt-ui",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-e89d8p",
-  "port": 4000,
+  "stack": "llama-gpt",
+  "port": 3000,
   "healthCheckPath": "/",
   "buildContext": "../../../ui",
   "dockerfile": "Dockerfile",
@@ -15,16 +15,16 @@
     "WAIT_HOSTS": "llama-gpt-api:8000",
     "WAIT_TIMEOUT": "${WAIT_TIMEOUT:-3600}"
   },
-  "secrets": {
-    "required": [
-      "OPENAI_API_KEY"
-    ]
-  },
   "restart": "on-failure",
   "extraPorts": [
     {
       "port": 3000,
       "publish": "3000"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "OPENAI_API_KEY"
+    ]
+  }
 }

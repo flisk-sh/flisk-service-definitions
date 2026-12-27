@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "nginx",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-rdkcko",
+  "stack": "django-react-boilerplate",
   "port": 4001,
   "buildContext": "../../..",
   "dockerfile": "./docker/nginx/Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "extraPorts": [
@@ -26,7 +29,7 @@
     {
       "source": "static_volume",
       "target": "/app/backend/server/django_static",
-      "name": "flisk-crawl-rdkcko_static_volume"
+      "name": "django-react-boilerplate_static_volume"
     },
     {
       "source": "../../../docker/nginx/production",

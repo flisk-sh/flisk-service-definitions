@@ -3,19 +3,26 @@
   "schemaVersion": 1,
   "appName": "proxy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dec1ec",
-  "port": 4003,
+  "stack": "rever",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "reverfin/rever-proxy:latest",
   "dependsOn": [
-    "api",
-    "web"
+    {
+      "name": "api",
+      "condition": "service_started"
+    },
+    {
+      "name": "web",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "BUCKET_NAME": "${AWS_S3_BUCKET_NAME:-uploads}",
     "FILE_SIZE_LIMIT": "${FILE_SIZE_LIMIT:-5242880}",
     "NGINX_PORT": "${NGINX_PORT:-80}"
   },
+  "restart": "on-failure",
   "extraPorts": [
     {
       "port": 80,

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "voice-chat-ai",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5jq8l7",
-  "port": 4000,
+  "stack": "voice-chat-ai",
+  "port": 8000,
   "healthCheckPath": "/",
   "image": "bigsk1/voice-chat-ai:latest",
   "env": {

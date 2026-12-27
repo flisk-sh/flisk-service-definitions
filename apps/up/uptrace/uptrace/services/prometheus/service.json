@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "prometheus",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1sovj7",
+  "stack": "uptrace",
   "port": 4002,
   "image": "prom/prometheus:v2.36.2",
   "exposeViaProxy": false,
@@ -22,12 +22,12 @@
   "volumes": [
     {
       "source": "../../../config/prometheus",
-      "target": "/etc/prometheus/"
+      "target": "/etc/prometheus"
     },
     {
       "source": "prometheus_data",
       "target": "/prometheus",
-      "name": "flisk-crawl-1sovj7_prometheus_data"
+      "name": "uptrace_prometheus_data"
     }
   ]
 }

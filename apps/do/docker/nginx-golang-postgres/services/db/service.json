@@ -1,0 +1,43 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "nginx-golang-postgres",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "pg_isready"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5
+  },
+  "image": "postgres:alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "example",
+    "POSTGRES_PASSWORD_FILE": "/run/secrets/db-password"
+  },
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
+  },
+  "restart": "always",
+  "container": {
+    "user": "postgres"
+  },
+  "volumes": [
+    {
+      "source": "db-data",
+      "target": "/var/lib/postgresql",
+      "name": "nginx-golang-postgres_db-data"
+    }
+  ]
+}

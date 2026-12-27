@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "voidauth",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-twi1db",
-  "port": 4000,
+  "stack": "voidauth",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "voidauth/voidauth:latest",
   "dependsOn": [
-    "voidauth-db"
+    {
+      "name": "voidauth-db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "DB_ADAPTER": "postgres",

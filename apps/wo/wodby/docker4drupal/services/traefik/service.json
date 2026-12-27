@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "traefik",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-fpmqft",
-  "port": 4001,
+  "stack": "docker4drupal",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "traefik:v3",
   "container": {

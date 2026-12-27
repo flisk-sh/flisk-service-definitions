@@ -3,11 +3,17 @@
   "schemaVersion": 1,
   "appName": "nodejs-api-boilerplate",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dem4ig",
-  "port": 4000,
+  "stack": "nodejs-api-boilerplate",
+  "port": 3000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
+  "dependsOn": [
+    {
+      "name": "mongo",
+      "condition": "service_started"
+    }
+  ],
   "env": {
     "MONGO_URL_DEV": "mongodb://mongo/nodejs-api-boilerplate-development"
   },

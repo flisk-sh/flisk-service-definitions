@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "vectr-caddy-gateway",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-29lzay",
-  "port": 4005,
+  "stack": "pwnflow",
+  "port": 8443,
   "healthCheckPath": "/",
   "image": "securityriskadvisors/vectr_caddy_gateway:9.9.0",
   "dependsOn": [
-    "vectr-tomcat",
-    "vectr-webui"
+    {
+      "name": "vectr-tomcat",
+      "condition": "service_started"
+    },
+    {
+      "name": "vectr-webui",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "envFile": [

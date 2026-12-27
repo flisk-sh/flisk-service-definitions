@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "archivebox",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jifqqf",
+  "stack": "archivebox",
   "port": 5797,
   "healthCheckPath": "/",
   "image": "${ARCHIVEBOX_IMAGE:-archivebox/archivebox:latest}",
@@ -40,7 +40,7 @@
     {
       "source": "tmp",
       "target": "/tmp/archivebox",
-      "name": "flisk-crawl-jifqqf_tmp"
+      "name": "archivebox_tmp"
     }
   ]
 }

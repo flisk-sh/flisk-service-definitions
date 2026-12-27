@@ -1,9 +1,0 @@
-{
-  "$schema": "https://flisk.sh/schema.service.json",
-  "schemaVersion": 1,
-  "appName": "mariadb",
-  "appType": "bring-your-own",
-  "stack": "dockge",
-  "port": 4002,
-  "image": "mariadb:latest"
-}

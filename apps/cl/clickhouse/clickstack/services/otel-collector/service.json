@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "otel-collector",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-frmaon",
+  "stack": "clickstack",
   "port": 4002,
   "image": "${CH_IMAGE_REPO}/${NEXT_OTEL_COLLECTOR_IMAGE_NAME_DOCKERHUB}:${IMAGE_VERSION}",
   "exposeViaProxy": false,
   "dependsOn": [
-    "ch-server"
+    {
+      "name": "ch-server",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "CLICKHOUSE_ENDPOINT": "tcp://ch-server:9000?dial_timeout=10s",

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "opend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-noje3l",
-  "port": 4003,
+  "stack": "financial-management",
+  "port": 11111,
   "image": "${FUTU_OPEND_IMAGE:-ghcr.io/luodi-nate/financial-management-futu-opend:latest}",
   "exposeViaProxy": false,
   "env": {
@@ -23,12 +23,12 @@
     {
       "source": "futu-opend-home",
       "target": "/home/futu",
-      "name": "flisk-crawl-noje3l_futu-opend-home"
+      "name": "financial-management_futu-opend-home"
     },
     {
       "source": "futu-ctl",
       "target": "/ctl",
-      "name": "flisk-crawl-noje3l_futu-ctl"
+      "name": "financial-management_futu-ctl"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "pms-mail",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-6zkjxg",
-  "port": 4004,
+  "stack": "personal-management-system",
+  "port": 8025,
   "healthCheckPath": "/",
   "buildContext": "../../../docker/mailpit",
   "dockerfile": "Dockerfile",
@@ -26,7 +26,7 @@
     {
       "source": "pms-mailpit-db",
       "target": "/mailpit/mail.db",
-      "name": "flisk-crawl-6zkjxg_pms-mailpit-db"
+      "name": "personal-management-system_pms-mailpit-db"
     }
   ]
 }

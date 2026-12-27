@@ -3,5 +3,5 @@
   "description": "Lightweight selfhosted Firefox Send alternative without public upload. AWS S3 supported.",
   "repository": "https://github.com/Forceu/Gokapi",
   "license": "AGPL-3.0",
-  "sourceCommit": "88827deda9637ea1bc0706bf18f8d22343814fce"
+  "sourceCommit": "0ff1dd9666cd7cc725ca7bb10162cdccee8cddfc"
 }

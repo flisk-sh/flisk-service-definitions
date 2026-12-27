@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "adminer",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hhi4xd",
-  "port": 4006,
+  "stack": "bitrixdock",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "dockette/adminer:full",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "TZ": "Europe/Moscow",

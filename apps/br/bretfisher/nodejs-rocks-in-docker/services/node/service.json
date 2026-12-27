@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "node",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xhnfaw",
-  "port": 4000,
+  "stack": "nodejs-rocks-in-docker",
+  "port": 3000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "dockerfiles/3.Dockerfile",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ]
 }

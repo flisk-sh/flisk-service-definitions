@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
+  "stack": "phpmyfaq",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -22,11 +22,6 @@
     "POSTGRES_DB": "phpmyfaq",
     "POSTGRES_USER": "phpmyfaq"
   },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
-  },
   "restart": "always",
   "profiles": [
     "postgres"
@@ -42,5 +37,10 @@
       "source": "../../../volumes/postgres",
       "target": "/var/lib/postgresql"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

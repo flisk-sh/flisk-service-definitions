@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "nginx-proxy-automation-letsencrypt",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zwyncq",
+  "stack": "nginx-proxy-automation",
   "port": 4001,
   "image": "nginxproxy/acme-companion:${NGINX_PROXY_COMPANION_IMAGE_VERSION:-2.1}",
   "exposeViaProxy": false,

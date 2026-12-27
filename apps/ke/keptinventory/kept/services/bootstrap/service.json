@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "bootstrap",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1qfap2",
+  "stack": "kept",
   "port": 4000,
   "healthCheck": false,
-  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.17}",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "KEPT_DB_APP_PASSWORD": "${KEPT_DB_APP_PASSWORD:-}",
@@ -17,7 +20,7 @@
     "KEPT_DB_AUTH_PASSWORD": "${KEPT_DB_AUTH_PASSWORD:-}",
     "KEPT_DB_AUTH_PASSWORD_FILE": "/config/database/kept_auth",
     "KEPT_DB_OWNER_PASSWORD": "${KEPT_DB_OWNER_PASSWORD:-}",
-    "KEPT_DB_OWNER_PASSWORD_FILE": "/run/kept-owner/kept_owner",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
     "KEPT_DB_SYSTEM_PASSWORD": "${KEPT_DB_SYSTEM_PASSWORD:-}",
     "KEPT_DB_SYSTEM_PASSWORD_FILE": "/config/database/kept_system",
     "PGDATABASE": "kept",
@@ -54,7 +57,7 @@
     },
     {
       "source": "kept-owner",
-      "target": "/run/kept-owner",
+      "target": "/owner",
       "name": "kept_kept-owner"
     }
   ]

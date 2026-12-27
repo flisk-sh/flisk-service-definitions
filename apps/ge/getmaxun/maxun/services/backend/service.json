@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ljiatf",
-  "port": 4002,
+  "stack": "maxun",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "getmaxun/maxun-backend:latest",
   "dependsOn": [
-    "minio",
-    "postgres"
+    {
+      "name": "minio",
+      "condition": "service_started"
+    },
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "BACKEND_URL": "${BACKEND_URL}",

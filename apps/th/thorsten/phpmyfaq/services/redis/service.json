@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
-  "port": 4009,
+  "stack": "phpmyfaq",
+  "port": 6379,
   "healthCheck": {
     "command": [
       "redis-cli",

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "caddy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-glieo8",
+  "stack": "docuseal",
   "port": 4000,
   "image": "caddy:latest",
   "exposeViaProxy": false,

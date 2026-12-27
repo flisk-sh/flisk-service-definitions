@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "peppol-bridge",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
+  "stack": "timetracker",
   "port": 4005,
   "buildContext": "../../..",
   "dockerfile": "peppol_bridge/Dockerfile",

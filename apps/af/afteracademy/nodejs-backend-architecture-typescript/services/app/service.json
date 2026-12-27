@@ -4,10 +4,38 @@
   "appName": "app",
   "appType": "bring-your-own",
   "stack": "nodejs-backend-architecture-typescript",
-  "port": 4000,
+  "port": 3000,
+  "healthCheckPath": "/health",
+  "healthCheck": {
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:3000/health"
+    ],
+    "interval": 5,
+    "timeout": 3,
+    "retries": 10,
+    "startPeriod": 10
+  },
+  "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "mongo",
-    "redis"
+    {
+      "name": "mongo",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "redis",
+      "condition": "service_healthy"
+    }
+  ],
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000
+    }
   ]
 }

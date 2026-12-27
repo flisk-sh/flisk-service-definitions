@@ -3,5 +3,5 @@
   "description": "A web UI for Docker, focused on swarm cluster.",
   "repository": "https://github.com/cuigh/swirl",
   "license": "MIT",
-  "sourceCommit": "2a0b701b46f22eecd9d221e9c9c93bfaf4b87689"
+  "sourceCommit": "3d6852bf85b7c18a89813ae7a7edb2e90f964a12"
 }

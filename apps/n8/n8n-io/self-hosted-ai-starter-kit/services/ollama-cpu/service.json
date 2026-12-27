@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "ollama-cpu",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qkfquh",
-  "port": 4004,
+  "stack": "self-hosted-ai-starter-kit",
+  "port": 11434,
   "healthCheckPath": "/",
   "image": "ollama/ollama:latest",
   "restart": "unless-stopped",
@@ -21,7 +21,7 @@
     {
       "source": "ollama_storage",
       "target": "/root/.ollama",
-      "name": "flisk-crawl-qkfquh_ollama_storage"
+      "name": "self-hosted-ai-starter-kit_ollama_storage"
     }
   ]
 }

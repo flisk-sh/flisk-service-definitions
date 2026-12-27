@@ -4,7 +4,7 @@
   "appName": "web",
   "appType": "bring-your-own",
   "stack": "apache-php",
-  "port": 4000,
+  "port": 80,
   "healthCheckPath": "/",
   "buildContext": "../../../app",
   "dockerfile": "Dockerfile",
@@ -17,7 +17,7 @@
   "volumes": [
     {
       "source": "../../../app",
-      "target": "/var/www/html/"
+      "target": "/var/www/html"
     }
   ]
 }

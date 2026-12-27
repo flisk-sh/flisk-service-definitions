@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "frontend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-safpkw",
-  "port": 4001,
+  "stack": "eidolon-sc",
+  "port": 3000,
   "healthCheckPath": "/",
   "buildContext": "../../../frontend",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "BACKEND_URL": "http://backend:8000",

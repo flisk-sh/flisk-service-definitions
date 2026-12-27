@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "sandbox",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-v87o1i",
-  "port": 4003,
+  "stack": "khoj",
+  "port": 8080,
   "healthCheck": {
     "command": [
       "sh",

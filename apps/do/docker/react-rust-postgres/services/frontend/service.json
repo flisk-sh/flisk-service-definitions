@@ -4,7 +4,7 @@
   "appName": "frontend",
   "appType": "bring-your-own",
   "stack": "react-rust-postgres",
-  "port": 4001,
+  "port": 3000,
   "healthCheckPath": "/",
   "buildContext": "../../../frontend",
   "dockerfile": "Dockerfile",

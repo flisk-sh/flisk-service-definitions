@@ -3,5 +3,5 @@
   "description": "🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...",
   "repository": "https://github.com/ArchiveBox/ArchiveBox",
   "license": "MIT",
-  "sourceCommit": "a4650a9b963cd20c3b9722c119349bb6c78e8d47"
+  "sourceCommit": "fc018b4048e9d35cabc758f35fef8f48b822a29b"
 }

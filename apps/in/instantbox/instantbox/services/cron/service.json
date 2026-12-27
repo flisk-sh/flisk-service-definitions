@@ -5,5 +5,15 @@
   "appType": "bring-your-own",
   "stack": "instantbox",
   "port": 4000,
-  "image": "instantbox/cron:latest"
+  "image": "instantbox/cron:latest",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    {
+      "name": "frontend",
+      "condition": "service_started"
+    }
+  ],
+  "env": {
+    "CRON_STRINGS": "* * * * * wget -qO /dev/null http://frontend/api/v2/superinspire/prune"
+  }
 }

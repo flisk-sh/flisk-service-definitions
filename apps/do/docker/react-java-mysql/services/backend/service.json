@@ -9,10 +9,23 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
-    "MYSQL_HOST": "db-svc"
+    "MYSQL_HOST": "db"
+  },
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
   },
   "restart": "always"
 }

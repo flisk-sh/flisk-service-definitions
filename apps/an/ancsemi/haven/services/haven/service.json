@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "haven",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-pm15kg",
+  "stack": "haven",
   "port": 4000,
   "image": "ghcr.io/ancsemi/haven:latest",
   "exposeViaProxy": false,
@@ -26,7 +26,7 @@
     {
       "source": "haven_data",
       "target": "/data",
-      "name": "flisk-crawl-pm15kg_haven_data"
+      "name": "haven_haven_data"
     }
   ]
 }

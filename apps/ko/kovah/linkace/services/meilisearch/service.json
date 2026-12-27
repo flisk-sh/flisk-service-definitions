@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "meilisearch",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-f8oc4k",
-  "port": 4003,
+  "stack": "linkace",
+  "port": 7700,
   "healthCheckPath": "/",
   "image": "docker.io/getmeili/meilisearch:v1.16",
   "env": {

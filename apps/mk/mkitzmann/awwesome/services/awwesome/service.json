@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "awwesome",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-fpu7it",
-  "port": 4000,
+  "stack": "awwesome",
+  "port": 3000,
   "healthCheck": {
     "command": [
       "node",
@@ -20,14 +20,19 @@
   "exposeViaProxy": false,
   "env": {
     "PUBLIC_ANALYTICS_URL": "${PUBLIC_ANALYTICS_URL}",
-    "PUBLIC_ANALYTICS_WEBSITE_ID": "${PUBLIC_ANALYTICS_WEBSITE_ID}",
-    "TOKEN_GITHUB": "${TOKEN_GITHUB}"
+    "PUBLIC_ANALYTICS_WEBSITE_ID": "${PUBLIC_ANALYTICS_WEBSITE_ID}"
   },
+  "secrets": {
+    "required": [
+      "TOKEN_GITHUB"
+    ]
+  },
+  "restart": "on-failure",
   "volumes": [
     {
       "source": "data",
       "target": "/usr/src/app/data",
-      "name": "flisk-crawl-fpu7it_data"
+      "name": "awwesome_data"
     }
   ]
 }

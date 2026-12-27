@@ -1,7 +1,10 @@
 // Deterministic fixes for flisk-import output that the published service schema rejects.
 // Services are never added or removed.
 
-const PORT_RANGES = { frontend: [3000, 3999], backend: [4000, 5999], 'bring-your-own': [4000, 5999] };
+import { isSecretValue } from './validate.mjs';
+
+// A bring-your-own port is the port the container itself listens on, so it is never moved: nothing would answer on another one.
+const PORT_RANGES = { frontend: [3000, 3999], backend: [4000, 5999] };
 const ANY_RANGE = [3000, 9999];
 const HOST_KEY = /(HOST|HOSTS|ADDR|ADDRESS|SERVER|SERVERS|ENDPOINT|URL|URI)$/i;
 
@@ -10,7 +13,7 @@ const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9-]+/g, '-')
 function serviceName(value, taken) {
   let base = slug(value);
   if (!/^[a-z]/.test(base)) base = base ? `svc-${base}` : 'svc';
-  if (base.length < 3) base = `${base}-svc`;
+  if (base.length < 2) base = `${base}-svc`;
   base = base.slice(0, 64).replace(/-+$/, '');
   let name = base;
   for (let n = 2; taken.has(name); n++) name = `${base.slice(0, 60)}-${n}`;
@@ -59,12 +62,18 @@ export function normalizeServices(docs) {
   for (const doc of services) {
     if (typeof doc.stack === 'string') doc.stack = slug(doc.stack);
 
+    if (typeof doc.sidecarOf === 'string') doc.sidecarOf = reference(doc.sidecarOf);
+
     if (doc.dependsOn && typeof doc.dependsOn === 'object') {
       const list = Array.isArray(doc.dependsOn) ? doc.dependsOn : Object.keys(doc.dependsOn);
-      doc.dependsOn = [...new Set(list.map((dep) => {
-        const name = typeof dep === 'string' ? dep : dep?.name;
-        return typeof name === 'string' ? reference(name) : dep;
-      }))];
+      const seen = new Set();
+      doc.dependsOn = list.map((dep) => {
+        if (typeof dep === 'string') return reference(dep);
+        return typeof dep?.name === 'string' ? { ...dep, name: reference(dep.name) } : dep;
+      }).filter((dep) => {
+        const name = dep?.name ?? dep;
+        return !seen.has(name) && seen.add(name);
+      });
     }
 
     // flisk-import writes environment values to `params` or `env`.
@@ -74,11 +83,18 @@ export function normalizeServices(docs) {
       }
     }
 
-    if (doc.secrets && !doc.secrets.required) {
-      if (doc.secrets.optional?.length) doc.secrets = { required: [], ...doc.secrets };
+    // The registry names secrets and never holds their values, not even a project's example password.
+    const named = Object.keys(doc.env ?? {}).filter((key) => /^[A-Z_][A-Z0-9_]*$/.test(key) && isSecretValue(key, doc.env[key]));
+    for (const key of named) delete doc.env[key];
+    if (named.length > 0) {
+      if (Object.keys(doc.env).length === 0) delete doc.env;
+      doc.secrets = { ...doc.secrets, required: [...new Set([...(doc.secrets?.required ?? []), ...named])] };
+    }
+
+    if (doc.secrets) {
+      const { required = [], ...rest } = doc.secrets;
+      if (required.length || Object.values(rest).some((value) => Object.keys(value ?? {}).length > 0)) doc.secrets = { required, ...rest };
       else delete doc.secrets;
-    } else if (doc.secrets && !doc.secrets.required.length && !doc.secrets.optional?.length) {
-      delete doc.secrets;
     }
   }
 
@@ -87,6 +103,7 @@ export function normalizeServices(docs) {
   const moved = [];
   for (const doc of services) {
     if (!Number.isInteger(doc.port) || doc.port < 1 || doc.port > 65535) continue;
+    if ((doc.appType ?? doc.type) === 'bring-your-own') continue;
     const [min, max] = PORT_RANGES[doc.appType ?? doc.type] ?? ANY_RANGE;
     if (doc.port >= min && doc.port <= max && !used.has(doc.port)) used.add(doc.port);
     else moved.push({ doc, min, max });

@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "wordpress-chmod",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-airjrn",
+  "stack": "wordpressify",
   "port": 4001,
   "image": "wordpress:6.9-php8.5-fpm",
   "exposeViaProxy": false,
   "dependsOn": [
-    "wordpress"
+    {
+      "name": "wordpress",
+      "condition": "service_healthy"
+    }
   ],
   "container": {
     "entrypoint": [

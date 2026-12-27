@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "nanobot-cli",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-brxg6m",
+  "stack": "nanobot",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",

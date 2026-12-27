@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-pkonhb",
-  "port": 4000,
+  "stack": "listmonk",
+  "port": 9000,
   "healthCheckPath": "/",
   "image": "listmonk/listmonk:latest",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "LISTMONK_ADMIN_PASSWORD": "${LISTMONK_ADMIN_PASSWORD:-}",

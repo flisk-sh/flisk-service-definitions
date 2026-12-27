@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "web",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-sjtjht",
-  "port": 4002,
-  "healthCheckPath": "/",
+  "stack": "reminiscence",
+  "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_started"
+    }
   ],
   "container": {
     "command": [
@@ -21,24 +24,18 @@
   "envFile": [
     "../../../docker.env"
   ],
-  "extraPorts": [
-    {
-      "port": 8000,
-      "publish": "8000"
-    }
-  ],
   "volumes": [
     {
       "source": "../../../static",
-      "target": "/usr/src/reminiscence/static/"
+      "target": "/usr/src/reminiscence/static"
     },
     {
       "source": "../../../archive",
-      "target": "/usr/src/reminiscence/archive/"
+      "target": "/usr/src/reminiscence/archive"
     },
     {
       "source": "../../../logs",
-      "target": "/usr/src/reminiscence/logs/"
+      "target": "/usr/src/reminiscence/logs"
     }
   ]
 }

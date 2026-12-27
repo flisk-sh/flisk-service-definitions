@@ -4,11 +4,21 @@
   "appName": "proxy",
   "appType": "bring-your-own",
   "stack": "nginx-flask-mysql",
-  "port": 4002,
+  "port": 80,
   "healthCheckPath": "/",
   "buildContext": "../../../proxy",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
+  ],
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
   ]
 }

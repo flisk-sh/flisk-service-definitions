@@ -1,9 +1,0 @@
-{
-  "$schema": "https://flisk.sh/schema.service.json",
-  "schemaVersion": 1,
-  "appName": "instantbox",
-  "appType": "bring-your-own",
-  "stack": "instantbox",
-  "port": 4003,
-  "dockerfile": "Dockerfile"
-}

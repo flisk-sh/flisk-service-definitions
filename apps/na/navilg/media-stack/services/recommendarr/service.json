@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "recommendarr",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hce4rg",
-  "port": 4004,
+  "stack": "media-stack",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "tannermiddleton/recommendarr:v1.4.4",
   "env": {

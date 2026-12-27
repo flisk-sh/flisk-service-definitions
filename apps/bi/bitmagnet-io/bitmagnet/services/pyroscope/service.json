@@ -3,10 +3,11 @@
   "schemaVersion": 1,
   "appName": "pyroscope",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
+  "stack": "bitmagnet",
   "port": 4040,
   "healthCheckPath": "/",
   "image": "grafana/pyroscope:latest",
+  "restart": "on-failure",
   "container": {
     "command": [
       "server"

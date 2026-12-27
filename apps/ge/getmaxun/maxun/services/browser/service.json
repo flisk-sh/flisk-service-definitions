@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "browser",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ljiatf",
+  "stack": "maxun",
   "port": 4000,
   "healthCheck": {
     "command": [

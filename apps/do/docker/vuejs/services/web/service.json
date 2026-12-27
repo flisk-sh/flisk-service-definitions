@@ -4,7 +4,7 @@
   "appName": "web",
   "appType": "bring-your-own",
   "stack": "vuejs",
-  "port": 4000,
+  "port": 8080,
   "healthCheckPath": "/",
   "buildContext": "../../../vuejs",
   "dockerfile": "Dockerfile",

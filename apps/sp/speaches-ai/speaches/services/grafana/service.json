@@ -1,9 +1,0 @@
-{
-  "$schema": "https://flisk.sh/schema.service.json",
-  "schemaVersion": 1,
-  "appName": "grafana",
-  "appType": "bring-your-own",
-  "stack": "speaches",
-  "port": 4000,
-  "image": "grafana/grafana:12.2.0"
-}

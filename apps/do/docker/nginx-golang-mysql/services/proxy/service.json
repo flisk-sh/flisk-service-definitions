@@ -4,11 +4,14 @@
   "appName": "proxy",
   "appType": "bring-your-own",
   "stack": "nginx-golang-mysql",
-  "port": 4002,
+  "port": 80,
   "healthCheckPath": "/",
   "image": "nginx:alpine",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {

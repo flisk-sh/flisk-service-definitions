@@ -1,0 +1,31 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "backend1",
+  "appType": "bring-your-own",
+  "stack": "cdn-up-and-running",
+  "port": 8080,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8180"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../generic_conf",
+      "target": "/usr/local/openresty/nginx/conf/generic_conf"
+    },
+    {
+      "source": "../../../src",
+      "target": "/lua/src"
+    },
+    {
+      "source": "../../../nginx_backend.conf",
+      "target": "/usr/local/openresty/nginx/conf/nginx.conf"
+    }
+  ]
+}

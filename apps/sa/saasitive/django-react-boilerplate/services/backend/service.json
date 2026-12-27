@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-rdkcko",
-  "port": 4002,
+  "stack": "django-react-boilerplate",
+  "port": 8000,
   "buildContext": "../../..",
   "dockerfile": "./docker/backend/Dockerfile",
   "exposeViaProxy": false,
@@ -18,7 +18,7 @@
     {
       "source": "static_volume",
       "target": "/app/backend/server/django_static",
-      "name": "flisk-crawl-rdkcko_static_volume"
+      "name": "django-react-boilerplate_static_volume"
     }
   ]
 }

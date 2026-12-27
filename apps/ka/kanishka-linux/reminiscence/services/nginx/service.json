@@ -3,18 +3,21 @@
   "schemaVersion": 1,
   "appName": "nginx",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-sjtjht",
-  "port": 4003,
+  "stack": "reminiscence",
+  "port": 80,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile.nginx",
   "dependsOn": [
-    "web"
+    {
+      "name": "web",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {
       "port": 80,
-      "publish": "80"
+      "publish": "8080"
     }
   ],
   "volumes": [

@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "gitbox-api",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-utmuky",
+  "stack": "github-analyzer",
   "port": 4000,
   "buildContext": "../../../api",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "gitbox-redis"
+    {
+      "name": "gitbox-redis",
+      "condition": "service_started"
+    }
   ],
   "restart": "always",
   "envFile": [

@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "php",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hhi4xd",
-  "port": 4004,
+  "stack": "bitrixdock",
+  "port": 4003,
   "buildContext": "../../../php/${PHP_VERSION}",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "TZ": "Europe/Moscow"

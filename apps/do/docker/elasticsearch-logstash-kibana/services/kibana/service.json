@@ -6,8 +6,17 @@
   "stack": "elasticsearch-logstash-kibana",
   "port": 5601,
   "healthCheckPath": "/",
-  "image": "kibana:7.16.1",
+  "image": "kibana:9.5.5",
   "dependsOn": [
-    "elasticsearch"
+    {
+      "name": "elasticsearch",
+      "condition": "service_started"
+    }
+  ],
+  "extraPorts": [
+    {
+      "port": 5601,
+      "publish": "5601"
+    }
   ]
 }

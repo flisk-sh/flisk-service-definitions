@@ -3,10 +3,10 @@
   "schemaVersion": 1,
   "appName": "radarr",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hce4rg",
-  "port": 4003,
+  "stack": "media-stack",
+  "port": 7878,
   "healthCheckPath": "/",
-  "image": "linuxserver/radarr:6.4.4",
+  "image": "linuxserver/radarr:7.0.3",
   "env": {
     "PGID": "1000",
     "PUID": "1000",

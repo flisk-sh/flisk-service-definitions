@@ -4,6 +4,29 @@
   "appName": "speaches",
   "appType": "bring-your-own",
   "stack": "speaches",
-  "port": 4003,
-  "dockerfile": "Dockerfile"
+  "port": 8000,
+  "healthCheckPath": "/health",
+  "healthCheck": {
+    "command": [
+      "curl",
+      "--fail",
+      "http://0.0.0.0:8000/health"
+    ],
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "startPeriod": 5
+  },
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "restart": "unless-stopped",
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
+  ]
 }

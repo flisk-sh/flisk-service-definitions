@@ -1,0 +1,33 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "sparkjava-mysql",
+  "port": 3306,
+  "image": "mariadb:11.8",
+  "exposeViaProxy": false,
+  "env": {
+    "MARIADB_AUTO_UPGRADE": "1",
+    "MYSQL_DATABASE": "example",
+    "MYSQL_ROOT_PASSWORD_FILE": "/run/secrets/db-password"
+  },
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "db-data",
+      "target": "/var/lib/mysql",
+      "name": "sparkjava-mysql_db-data"
+    }
+  ]
+}

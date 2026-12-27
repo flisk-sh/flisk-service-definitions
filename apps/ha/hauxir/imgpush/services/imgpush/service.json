@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "imgpush",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-w3usej",
+  "stack": "imgpush",
   "port": 5000,
   "healthCheckPath": "/liveness",
   "healthCheck": {

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "kibana-genkeys",
+  "appType": "bring-your-own",
+  "stack": "docker-elk",
+  "port": 4001,
+  "buildContext": "../../../kibana",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "ELASTIC_VERSION": "${ELASTIC_VERSION}"
+  },
+  "container": {
+    "command": [
+      "bin/kibana-encryption-keys",
+      "generate"
+    ]
+  },
+  "profiles": [
+    "setup"
+  ]
+}

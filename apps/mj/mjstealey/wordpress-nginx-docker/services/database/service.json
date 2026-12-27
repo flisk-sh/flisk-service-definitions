@@ -3,15 +3,19 @@
   "schemaVersion": 1,
   "appName": "database",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mtehvg",
-  "port": 4002,
+  "stack": "wordpress-nginx-docker",
+  "port": 3306,
   "image": "mysql:8",
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "${MYSQL_DATABASE}",
-    "MYSQL_PASSWORD": "${MYSQL_PASSWORD}",
-    "MYSQL_ROOT_PASSWORD": "${MYSQL_ROOT_PASSWORD}",
     "MYSQL_USER": "${MYSQL_USER}"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
   },
   "restart": "unless-stopped",
   "container": {

@@ -12,6 +12,11 @@
     "POSTGRES_PASSWORD": "${POSTGRES_PW}",
     "POSTGRES_USER": "${POSTGRES_USER}"
   },
+  "secrets": {
+    "required": [
+      "POSTGRES_PW"
+    ]
+  },
   "restart": "always",
   "extraPorts": [
     {

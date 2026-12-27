@@ -4,7 +4,7 @@
   "appName": "flask-app",
   "appType": "bring-your-own",
   "stack": "nginx-wsgi-flask",
-  "port": 4000,
+  "port": 8000,
   "healthCheckPath": "/flask-health-check",
   "healthCheck": {
     "command": [

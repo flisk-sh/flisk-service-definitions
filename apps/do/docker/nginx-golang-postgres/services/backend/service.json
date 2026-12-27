@@ -4,11 +4,24 @@
   "appName": "backend",
   "appType": "bring-your-own",
   "stack": "nginx-golang-postgres",
-  "port": 4002,
+  "port": 4000,
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
-  ]
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
+  ],
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
+  }
 }

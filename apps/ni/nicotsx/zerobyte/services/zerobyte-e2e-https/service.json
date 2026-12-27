@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "zerobyte-e2e-https",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zi0mu6",
+  "stack": "zerobyte",
   "port": 5558,
   "healthCheckPath": "/",
   "image": "caddy:2-alpine",
   "dependsOn": [
-    "zerobyte-e2e-proxied"
+    {
+      "name": "zerobyte-e2e-proxied",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {

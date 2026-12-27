@@ -1,9 +1,0 @@
-{
-  "$schema": "https://flisk.sh/schema.service.json",
-  "schemaVersion": 1,
-  "appName": "heartbeat",
-  "appType": "bring-your-own",
-  "stack": "docker-elk",
-  "port": 4004,
-  "dockerfile": "Dockerfile"
-}

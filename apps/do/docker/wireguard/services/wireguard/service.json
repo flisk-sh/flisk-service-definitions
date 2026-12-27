@@ -4,7 +4,7 @@
   "appName": "wireguard",
   "appType": "bring-your-own",
   "stack": "wireguard",
-  "port": 4000,
+  "port": 51820,
   "healthCheckPath": "/",
   "image": "linuxserver/wireguard",
   "env": {

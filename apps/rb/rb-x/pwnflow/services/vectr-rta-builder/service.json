@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "vectr-rta-builder",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-29lzay",
+  "stack": "pwnflow",
   "port": 4000,
   "image": "securityriskadvisors/rta_builder:9.9.0",
   "exposeViaProxy": false,
   "dependsOn": [
-    "vectr-rta-redis"
+    {
+      "name": "vectr-rta-redis",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "envFile": [

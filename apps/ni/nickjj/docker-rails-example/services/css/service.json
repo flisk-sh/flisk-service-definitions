@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "css",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-n68pxp",
+  "stack": "docker-rails-example",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",

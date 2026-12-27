@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "booklogr-api",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ipmlca",
+  "stack": "booklogr",
   "port": 5000,
   "healthCheckPath": "/",
   "image": "mozzo/booklogr:v1.12.0",

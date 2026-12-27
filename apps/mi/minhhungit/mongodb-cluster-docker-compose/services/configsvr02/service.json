@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "configsvr02",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7afp25",
-  "port": 4006,
+  "stack": "mongodb-cluster-docker-compose",
+  "port": 27017,
   "image": "mongo:latest",
   "exposeViaProxy": false,
   "restart": "always",
@@ -26,12 +26,12 @@
     {
       "source": "mongodb_cluster_configsvr02_db",
       "target": "/data/db",
-      "name": "flisk-crawl-7afp25_mongodb_cluster_configsvr02_db"
+      "name": "mongodb-cluster-docker-compose_mongodb_cluster_configsvr02_db"
     },
     {
       "source": "mongodb_cluster_configsvr02_config",
       "target": "/data/configdb",
-      "name": "flisk-crawl-7afp25_mongodb_cluster_configsvr02_config"
+      "name": "mongodb-cluster-docker-compose_mongodb_cluster_configsvr02_config"
     }
   ]
 }

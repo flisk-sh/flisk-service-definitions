@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "n8n-import",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qkfquh",
+  "stack": "self-hosted-ai-starter-kit",
   "port": 4000,
   "image": "n8nio/n8n:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "DB_POSTGRESDB_HOST": "postgres",
@@ -22,7 +25,8 @@
   "secrets": {
     "required": [
       "N8N_ENCRYPTION_KEY",
-      "N8N_USER_MANAGEMENT_JWT_SECRET"
+      "N8N_USER_MANAGEMENT_JWT_SECRET",
+      "POSTGRES_PASSWORD"
     ]
   },
   "restart": "no",

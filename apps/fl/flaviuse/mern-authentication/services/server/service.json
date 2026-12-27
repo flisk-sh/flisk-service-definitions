@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-0td23d",
-  "port": 4000,
+  "stack": "mern-authentication",
+  "port": 8081,
   "healthCheckPath": "/",
   "buildContext": "../../../server",
   "dockerfile": "Dockerfile.dev",
   "dependsOn": [
-    "mongo"
+    {
+      "name": "mongo",
+      "condition": "service_started"
+    }
   ],
   "restart": "always",
   "envFile": [

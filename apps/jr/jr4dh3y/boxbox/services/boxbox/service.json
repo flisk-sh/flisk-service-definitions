@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "boxbox",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-3epi5e",
-  "port": 4000,
+  "stack": "boxbox",
+  "port": 8080,
   "healthCheckPath": "/health",
   "healthCheck": {
     "command": [
@@ -63,12 +63,12 @@
     {
       "source": "boxbox-temp",
       "target": "/tmp/boxbox",
-      "name": "flisk-crawl-3epi5e_boxbox-temp"
+      "name": "boxbox_boxbox-temp"
     },
     {
       "source": "boxbox-data",
       "target": "/data",
-      "name": "flisk-crawl-3epi5e_boxbox-data"
+      "name": "boxbox_boxbox-data"
     }
   ]
 }

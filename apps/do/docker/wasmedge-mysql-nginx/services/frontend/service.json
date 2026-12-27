@@ -4,7 +4,7 @@
   "appName": "frontend",
   "appType": "bring-your-own",
   "stack": "wasmedge-mysql-nginx",
-  "port": 4002,
+  "port": 80,
   "healthCheckPath": "/",
   "image": "nginx:alpine",
   "extraPorts": [

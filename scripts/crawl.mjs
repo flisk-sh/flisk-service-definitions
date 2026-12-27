@@ -3,17 +3,20 @@
 //
 //   node scripts/crawl.mjs --query "topic:docker-compose" --limit 50 [--out .crawl/staging] [--import /path/to/flisk-import/dist/cli.js]
 //
+//   node scripts/crawl.mjs --refresh --out .     import every app of this registry again from its source repository
+//                                                (--only owner/app,owner/app for some of them)
+//
 // Only public, non-fork, non-archived repos with an SPDX license are considered. Nothing is written to apps/;
-// review the staging directory, then copy what you want in. Environment values are never imported (flisk-import
-// records names only), and the source repo, license and commit go into app.json.
+// review the staging directory, then copy what you want in. Values that look
+// like real credentials are refused, and the source repo, license and commit go into app.json.
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import {
-  APP_PATTERN, OWNER_PATTERN, appPath, canonicalJson, createValidator, validateApp,
+  APP_PATTERN, OWNER_PATTERN, appPath, canonicalJson, createValidator, listApps, validateApp,
 } from './lib/validate.mjs';
 import { normalizeServices } from './lib/normalize.mjs';
 
@@ -54,16 +57,44 @@ async function discover() {
   return repos.slice(0, limit);
 }
 
+/** The registry's own apps, in the shape GitHub's search returns. An app without a source repository is written by hand. */
+async function registered() {
+  const only = arg('only', '').split(',').filter(Boolean);
+  const repos = [];
+  for (const appRel of await listApps(REPO_ROOT)) {
+    if (only.length > 0 && !only.some((name) => appRel.endsWith(`${sep}${name}`))) continue;
+    const app = JSON.parse(await readFile(join(REPO_ROOT, appRel, 'app.json'), 'utf8'));
+    const [, base, owner, name, folder] =
+      app.repository?.match(/^(https:\/\/github\.com\/([^/]+)\/([^/]+))(?:\/tree\/[^/]+\/([A-Za-z0-9][\w.-]*))?$/) ?? [];
+    // The slug must lead back to this directory. An app from a folder of a larger repository (awesome-compose) goes by the folder's name.
+    if (!app.sourceCommit || !owner || appPath(slug(owner), slug(folder ?? name)) !== appRel) continue;
+    repos.push({
+      owner: { login: owner }, name: folder ?? name, folder, full_name: `${owner}/${name}${folder ? `/${folder}` : ''}`,
+      html_url: app.repository, clone_url: `${base}.git`, description: app.description, license: { spdx_id: app.license },
+    });
+  }
+  return repos;
+}
+
 async function importRepo(repo, validator, stats) {
   const owner = slug(repo.owner.login);
   const app = slug(repo.name);
   if (!OWNER_PATTERN.test(owner) || !APP_PATTERN.test(app)) return stats.skipped('bad slug', repo);
 
-  const work = await mkdtemp(join(tmpdir(), 'flisk-crawl-'));
+  const temp = await mkdtemp(join(tmpdir(), 'flisk-crawl-'));
+  // flisk-import names the stack after the folder, as docker compose does.
+  let work = join(temp, app);
   let staging;
   try {
     await run('git', ['clone', '--depth', '1', '--quiet', '--filter=blob:limit=1m', repo.clone_url, work], { timeout: 120_000 });
     const { stdout: sha } = await run('git', ['-C', work, 'rev-parse', 'HEAD']);
+    if (repo.folder) {
+      // Out of the clone: inside it, flisk-import would write its files at the repository's root.
+      await mkdir(join(temp, 'folder'));
+      const folder = join(temp, 'folder', app);
+      await rename(join(work, repo.folder), folder);
+      work = folder;
+    }
     await run('node', [importer, work, '--yes'], {
       timeout: 60_000,
       // 0 (the default here) keeps the importer from calling Docker on an untrusted repo.
@@ -115,7 +146,7 @@ async function importRepo(repo, validator, stats) {
   } catch (error) {
     stats.skipped(`error: ${String(error.message).split('\n')[0]}`, repo);
   } finally {
-    await rm(work, { recursive: true, force: true });
+    await rm(temp, { recursive: true, force: true });
     if (staging) await rm(staging, { recursive: true, force: true });
   }
 }
@@ -130,10 +161,11 @@ const stats = {
   },
 };
 
-const repos = await discover();
-console.log(`discovered ${repos.length} candidate repos for "${query}"`);
-for (const repo of repos) {
-  await importRepo(repo, validator, stats);
-}
+const refresh = process.argv.includes('--refresh');
+const repos = refresh ? await registered() : await discover();
+console.log(refresh ? `importing ${repos.length} registered apps again` : `discovered ${repos.length} candidate repos for "${query}"`);
+await Promise.all(Array.from({ length: 6 }, async () => {
+  for (let repo; (repo = repos.shift()); ) await importRepo(repo, validator, stats);
+}));
 console.log(`\nimported ${stats.imported} apps / ${stats.services} services into ${out}`);
 console.log('skipped:', stats.reasons);

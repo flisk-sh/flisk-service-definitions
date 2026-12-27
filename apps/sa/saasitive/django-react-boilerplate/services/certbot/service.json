@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "certbot",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-rdkcko",
+  "stack": "django-react-boilerplate",
   "port": 4000,
   "image": "certbot/certbot",
   "exposeViaProxy": false,

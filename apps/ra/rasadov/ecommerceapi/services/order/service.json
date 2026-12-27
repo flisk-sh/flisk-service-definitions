@@ -3,16 +3,28 @@
   "schemaVersion": 1,
   "appName": "order",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4003,
   "buildContext": "../../..",
   "dockerfile": "docker/services/order.dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "account",
-    "kafka",
-    "order-db",
-    "product"
+    {
+      "name": "account",
+      "condition": "service_started"
+    },
+    {
+      "name": "kafka",
+      "condition": "service_started"
+    },
+    {
+      "name": "order-db",
+      "condition": "service_started"
+    },
+    {
+      "name": "product",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "ACCOUNT_SERVICE_URL": "account:8080",

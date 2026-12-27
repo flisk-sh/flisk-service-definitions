@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jpsd9u",
-  "port": 4001,
+  "stack": "oksskolten",
+  "port": 3000,
   "healthCheckPath": "/api/health",
   "healthCheck": {
     "command": [
@@ -20,14 +20,23 @@
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "flaresolverr",
-    "meilisearch",
-    "rss-bridge"
+    {
+      "name": "flaresolverr",
+      "condition": "service_started"
+    },
+    {
+      "name": "meilisearch",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "rss-bridge",
+      "condition": "service_started"
+    }
   ],
   "buildArgs": {
+    "BUILD_DATE": "${BUILD_DATE:-unknown}",
     "GIT_COMMIT": "${GIT_COMMIT:-unknown}",
-    "GIT_TAG": "${GIT_TAG:-unknown}",
-    "BUILD_DATE": "${BUILD_DATE:-unknown}"
+    "GIT_TAG": "${GIT_TAG:-unknown}"
   },
   "env": {
     "CRON_SCHEDULE": "*/5 * * * *",
@@ -67,7 +76,7 @@
     {
       "source": "server_node_modules",
       "target": "/app/node_modules",
-      "name": "flisk-crawl-jpsd9u_server_node_modules"
+      "name": "oksskolten_server_node_modules"
     },
     {
       "source": "${DATA_DIR:-../../../data}",

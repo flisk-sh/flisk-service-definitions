@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-8bxvs2",
+  "stack": "kaneo",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -29,7 +29,7 @@
     {
       "source": "postgres_data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-8bxvs2_postgres_data"
+      "name": "kaneo_postgres_data"
     }
   ]
 }

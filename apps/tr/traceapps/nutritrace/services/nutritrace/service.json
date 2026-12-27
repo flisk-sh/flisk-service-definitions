@@ -3,13 +3,12 @@
   "schemaVersion": 1,
   "appName": "nutritrace",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-9dbsnm",
-  "port": 4000,
+  "stack": "nutritrace",
+  "port": 3001,
   "healthCheckPath": "/",
   "image": "ghcr.io/traceapps/nutritrace:latest",
   "env": {
     "DB_PATH": "/data/db/nutritrace.db",
-    "JWT_SECRET": "${JWT_SECRET}",
     "LOG_LEVEL": "${LOG_LEVEL:-info}",
     "RECOVERY_TOKEN": "${RECOVERY_TOKEN:-}",
     "SMTP_FROM": "${SMTP_FROM:-}",
@@ -22,6 +21,11 @@
     "TRACE_REQUEST_BODIES": "${TRACE_REQUEST_BODIES:-}",
     "TRACE_REQUEST_PATHS": "${TRACE_REQUEST_PATHS-/api/diary,/api/sync/push}",
     "UPLOADS_PATH": "/data/uploads"
+  },
+  "secrets": {
+    "required": [
+      "JWT_SECRET"
+    ]
   },
   "restart": "unless-stopped",
   "envFile": [

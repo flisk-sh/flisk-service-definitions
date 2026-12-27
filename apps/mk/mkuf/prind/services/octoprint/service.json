@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "octoprint",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4010,
   "image": "octoprint/octoprint:minimal",
   "exposeViaProxy": false,
   "dependsOn": [
-    "klipper"
+    {
+      "name": "klipper",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "profiles": [
@@ -18,12 +21,12 @@
     {
       "source": "run",
       "target": "/opt/printer_data/run",
-      "name": "flisk-crawl-stu9mw_run"
+      "name": "prind_run"
     },
     {
       "source": "octoprint",
       "target": "/octoprint",
-      "name": "flisk-crawl-stu9mw_octoprint"
+      "name": "prind_octoprint"
     },
     {
       "source": "../../../config/octoprint.yaml",

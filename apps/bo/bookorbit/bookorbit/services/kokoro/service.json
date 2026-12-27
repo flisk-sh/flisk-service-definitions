@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "kokoro",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qx8dju",
-  "port": 4003,
+  "stack": "bookorbit",
+  "port": 8880,
   "healthCheck": {
     "command": [
       "sh",

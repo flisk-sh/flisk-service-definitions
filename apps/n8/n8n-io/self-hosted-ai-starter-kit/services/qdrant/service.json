@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "qdrant",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qkfquh",
-  "port": 4007,
+  "stack": "self-hosted-ai-starter-kit",
+  "port": 6333,
   "healthCheckPath": "/",
   "image": "qdrant/qdrant",
   "restart": "unless-stopped",
@@ -18,7 +18,7 @@
     {
       "source": "qdrant_storage",
       "target": "/qdrant/storage",
-      "name": "flisk-crawl-qkfquh_qdrant_storage"
+      "name": "self-hosted-ai-starter-kit_qdrant_storage"
     }
   ]
 }

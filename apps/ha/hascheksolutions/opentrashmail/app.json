@@ -3,5 +3,5 @@
   "description": "Open Source standalone trashmail solution that ships its own mail server",
   "repository": "https://github.com/HaschekSolutions/opentrashmail",
   "license": "Apache-2.0",
-  "sourceCommit": "cd5bec19bbed1b490ef4af7ece9b670b24067fc9"
+  "sourceCommit": "8e17ae35e269624a233d110f95cb21b0efceee64"
 }

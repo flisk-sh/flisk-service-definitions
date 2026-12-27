@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "nginx-proxy-automation-gen",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zwyncq",
+  "stack": "nginx-proxy-automation",
   "port": 4000,
   "image": "nginxproxy/docker-gen:${DOCKER_GEN_IMAGE_VERSION:-0.7.7}",
   "exposeViaProxy": false,

@@ -3,10 +3,20 @@
   "schemaVersion": 1,
   "appName": "postgres-exporter",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
-  "port": 4006,
+  "stack": "bitmagnet",
+  "port": 9187,
   "healthCheckPath": "/",
   "image": "prometheuscommunity/postgres-exporter:latest",
+  "dependsOn": [
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    },
+    {
+      "name": "prometheus",
+      "condition": "service_started"
+    }
+  ],
   "secrets": {
     "required": [
       "DATA_SOURCE_NAME"

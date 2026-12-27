@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "php",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dscdso",
-  "port": 4001,
+  "stack": "wallabag",
+  "port": 8000,
   "healthCheckPath": "/",
   "buildContext": "../../../docker/php",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "redis"
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "WALLABAG_BASE_URL": "${WALLABAG_BASE_URL:-http://127.0.0.1:${PORT:-8000}}"
@@ -44,17 +47,17 @@
     {
       "source": "assets",
       "target": "/var/www/html/web/assets",
-      "name": "flisk-crawl-dscdso_assets"
+      "name": "wallabag_assets"
     },
     {
       "source": "data",
       "target": "/var/www/html/data",
-      "name": "flisk-crawl-dscdso_data"
+      "name": "wallabag_data"
     },
     {
       "source": "cache",
       "target": "/var/www/.cache",
-      "name": "flisk-crawl-dscdso_cache"
+      "name": "wallabag_cache"
     }
   ]
 }

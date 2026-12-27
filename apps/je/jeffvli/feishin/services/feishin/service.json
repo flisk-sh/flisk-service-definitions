@@ -3,21 +3,17 @@
   "schemaVersion": 1,
   "appName": "feishin",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-8wziq3",
-  "port": 4000,
+  "stack": "feishin",
+  "port": 9180,
   "healthCheckPath": "/",
   "image": "ghcr.io/jeffvli/feishin:latest",
   "env": {
     "ANALYTICS_DISABLED": "true",
+    "LEGACY_AUTHENTICATION": "false",
     "SERVER_LOCK": "false",
     "SERVER_NAME": "jellyfin",
     "SERVER_TYPE": "jellyfin",
     "SERVER_URL": "http://localhost:8096"
-  },
-  "secrets": {
-    "required": [
-      "LEGACY_AUTHENTICATION"
-    ]
   },
   "restart": "unless-stopped",
   "extraPorts": [

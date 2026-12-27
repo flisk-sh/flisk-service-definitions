@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "prometheus",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
-  "port": 4009,
+  "stack": "timetracker",
+  "port": 9090,
   "healthCheckPath": "/",
   "image": "prom/prometheus:latest",
   "dependsOn": [
-    "app"
+    {
+      "name": "app",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "container": {
@@ -34,7 +37,7 @@
     {
       "source": "prometheus_data",
       "target": "/prometheus",
-      "name": "flisk-crawl-ilitcu_prometheus_data"
+      "name": "timetracker_prometheus_data"
     }
   ]
 }

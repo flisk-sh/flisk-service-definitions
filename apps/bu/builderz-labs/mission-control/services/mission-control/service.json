@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mission-control",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zdyiev",
-  "port": 4000,
+  "stack": "mission-control",
+  "port": 3000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
@@ -48,7 +48,7 @@
     {
       "source": "mc-data",
       "target": "/app/.data",
-      "name": "flisk-crawl-zdyiev_mc-data"
+      "name": "mission-control_mc-data"
     }
   ]
 }

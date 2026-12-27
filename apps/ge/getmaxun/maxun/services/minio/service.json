@@ -3,13 +3,18 @@
   "schemaVersion": 1,
   "appName": "minio",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ljiatf",
+  "stack": "maxun",
   "port": 4001,
   "image": "pgsty/silo:RELEASE.2026-11-12T00-00-00Z",
   "exposeViaProxy": false,
   "env": {
     "MINIO_ROOT_PASSWORD": "${MINIO_SECRET_KEY}",
     "MINIO_ROOT_USER": "${MINIO_ACCESS_KEY}"
+  },
+  "secrets": {
+    "required": [
+      "MINIO_SECRET_KEY"
+    ]
   },
   "restart": "unless-stopped",
   "container": {
@@ -34,7 +39,7 @@
     {
       "source": "minio_data",
       "target": "/data",
-      "name": "flisk-crawl-ljiatf_minio_data"
+      "name": "maxun_minio_data"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "qbittorrent-nox",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ex9zmr",
+  "stack": "docker-qbittorrent-nox",
   "port": 4000,
   "image": "qbittorrentofficial/qbittorrent-nox:${QBT_VERSION}",
   "exposeViaProxy": false,

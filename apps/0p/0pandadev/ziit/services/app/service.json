@@ -3,27 +3,30 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-kbj3qv",
-  "port": 4001,
+  "stack": "ziit",
+  "port": 3000,
   "healthCheckPath": "/",
-  "image": "ghcr.io/0pandadev/ziit:v1.2.2",
+  "image": "ghcr.io/0pandadev/ziit:v1.3.5",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
+    "ZIIT_ADMIN_KEY": "",
     "ZIIT_BASE_URL": "",
     "ZIIT_DISABLE_REGISTRATION": "false",
     "ZIIT_EPILOGUE_APP_ID": "",
+    "ZIIT_EPILOGUE_APP_SECRET": "",
     "ZIIT_GITHUB_CLIENT_ID": "",
+    "ZIIT_GITHUB_CLIENT_SECRET": "",
+    "ZIIT_PASETO_KEY": "",
     "ZIIT_TRUST_PROXY": "0"
   },
   "secrets": {
     "required": [
-      "ZIIT_ADMIN_KEY",
-      "ZIIT_DATABASE_URL",
-      "ZIIT_EPILOGUE_APP_SECRET",
-      "ZIIT_GITHUB_CLIENT_SECRET",
-      "ZIIT_PASETO_KEY"
+      "ZIIT_DATABASE_URL"
     ]
   },
   "restart": "unless-stopped",

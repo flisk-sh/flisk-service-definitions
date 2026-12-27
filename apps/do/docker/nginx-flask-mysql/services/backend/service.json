@@ -4,11 +4,31 @@
   "appName": "backend",
   "appType": "bring-your-own",
   "stack": "nginx-flask-mysql",
-  "port": 4001,
+  "port": 8000,
   "healthCheckPath": "/",
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
+  ],
+  "secrets": {
+    "required": [],
+    "files": [
+      {
+        "name": "db-password",
+        "source": "../../../db/password.txt",
+        "target": "/run/secrets/db-password"
+      }
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 8000,
+      "publish": "8000"
+    }
   ]
 }

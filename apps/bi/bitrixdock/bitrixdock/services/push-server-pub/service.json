@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "push-server-pub",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hhi4xd",
-  "port": 4001,
+  "stack": "bitrixdock",
+  "port": 4000,
   "image": "ikarpovich/bitrix-push-server",
   "exposeViaProxy": false,
   "dependsOn": [
-    "redis"
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "LISTEN_HOSTNAME": "0.0.0.0",
@@ -16,12 +19,12 @@
     "MODE": "pub",
     "REDIS_HOST": "redis"
   },
+  "profiles": [
+    "push"
+  ],
   "secrets": {
     "required": [
       "SECURITY_KEY"
     ]
-  },
-  "profiles": [
-    "push"
-  ]
+  }
 }

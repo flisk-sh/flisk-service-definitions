@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-m4f2hq",
+  "stack": "sneakerbot",
   "port": 5432,
   "image": "postgres:alpine",
   "exposeViaProxy": false,
@@ -26,7 +26,7 @@
     {
       "source": "db-data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-m4f2hq_db-data"
+      "name": "sneakerbot_db-data"
     }
   ]
 }

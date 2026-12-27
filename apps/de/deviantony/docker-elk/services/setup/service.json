@@ -4,6 +4,54 @@
   "appName": "setup",
   "appType": "bring-your-own",
   "stack": "docker-elk",
-  "port": 4006,
-  "dockerfile": "Dockerfile"
+  "port": 4002,
+  "buildContext": "../../../setup",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "dependsOn": [
+    {
+      "name": "elasticsearch",
+      "condition": "service_started"
+    }
+  ],
+  "buildArgs": {
+    "ELASTIC_VERSION": "${ELASTIC_VERSION}"
+  },
+  "env": {
+    "BEATS_SYSTEM_PASSWORD": "${BEATS_SYSTEM_PASSWORD:-}",
+    "ELASTIC_PASSWORD": "${ELASTIC_PASSWORD:-}",
+    "FILEBEAT_INTERNAL_PASSWORD": "${FILEBEAT_INTERNAL_PASSWORD:-}",
+    "HEARTBEAT_INTERNAL_PASSWORD": "${HEARTBEAT_INTERNAL_PASSWORD:-}",
+    "KIBANA_SYSTEM_PASSWORD": "${KIBANA_SYSTEM_PASSWORD:-}",
+    "LOGSTASH_INTERNAL_PASSWORD": "${LOGSTASH_INTERNAL_PASSWORD:-}",
+    "METRICBEAT_INTERNAL_PASSWORD": "${METRICBEAT_INTERNAL_PASSWORD:-}",
+    "MONITORING_INTERNAL_PASSWORD": "${MONITORING_INTERNAL_PASSWORD:-}"
+  },
+  "container": {
+    "init": true
+  },
+  "profiles": [
+    "setup"
+  ],
+  "sidecarOf": "elasticsearch",
+  "volumes": [
+    {
+      "source": "../../../setup/entrypoint.sh",
+      "target": "/entrypoint.sh",
+      "readOnly": true,
+      "selinux": "Z"
+    },
+    {
+      "source": "../../../setup/lib.sh",
+      "target": "/lib.sh",
+      "readOnly": true,
+      "selinux": "Z"
+    },
+    {
+      "source": "../../../setup/roles",
+      "target": "/roles",
+      "readOnly": true,
+      "selinux": "Z"
+    }
+  ]
 }

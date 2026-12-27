@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-bwuf9u",
+  "stack": "doco-cd",
   "port": 4000,
   "image": "ghcr.io/kimdre/doco-cd:latest",
   "exposeViaProxy": false,
@@ -16,13 +16,16 @@
   "container": {
     "capDrop": [
       "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges:true"
     ]
   },
   "volumes": [
     {
       "source": "data",
       "target": "/data",
-      "name": "flisk-crawl-bwuf9u_data"
+      "name": "doco-cd_data"
     }
   ]
 }

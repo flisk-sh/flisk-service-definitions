@@ -4,7 +4,7 @@
   "appName": "backend",
   "appType": "bring-your-own",
   "stack": "wasmedge-mysql-nginx",
-  "port": 4000,
+  "port": 8080,
   "healthCheckPath": "/",
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",

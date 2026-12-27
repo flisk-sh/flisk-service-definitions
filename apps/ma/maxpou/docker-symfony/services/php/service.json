@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "php",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-glar36",
+  "stack": "docker-symfony",
   "port": 4000,
   "buildContext": "../../../php7-fpm",
   "dockerfile": "Dockerfile",

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "flowplan",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xbpb43",
-  "port": 4006,
+  "stack": "flowplan",
+  "port": 3000,
   "healthCheckPath": "/api/health",
   "healthCheck": {
     "command": [
@@ -36,12 +36,12 @@
     {
       "source": "flowplan-data",
       "target": "/app/data",
-      "name": "flisk-crawl-xbpb43_flowplan-data"
+      "name": "flowplan_flowplan-data"
     },
     {
       "source": "call-recordings",
       "target": "/app/call-recordings",
-      "name": "flisk-crawl-xbpb43_call-recordings"
+      "name": "flowplan_call-recordings"
     }
   ]
 }

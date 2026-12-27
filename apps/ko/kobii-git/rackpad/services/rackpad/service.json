@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "rackpad",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wte5q6",
-  "port": 4000,
+  "stack": "rackpad",
+  "port": 3000,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -92,7 +92,7 @@
     {
       "source": "rackpad_data",
       "target": "/data",
-      "name": "flisk-crawl-wte5q6_rackpad_data"
+      "name": "rackpad_rackpad_data"
     }
   ]
 }

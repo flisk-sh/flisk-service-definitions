@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mongo",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-3ewbzw",
-  "port": 4002,
+  "stack": "susunjadwal-backend",
+  "port": 27017,
   "image": "mongo:7",
   "exposeViaProxy": false,
   "env": {
@@ -12,18 +12,18 @@
     "MONGO_INITDB_ROOT_USERNAME": "root-user",
     "MONGO_INITDB_USERNAME": "user"
   },
-  "secrets": {
-    "required": [
-      "MONGO_INITDB_PASSWORD",
-      "MONGO_INITDB_ROOT_PASSWORD"
-    ]
-  },
   "restart": "unless-stopped",
   "volumes": [
     {
       "source": "sunjad_db",
       "target": "/data/db",
-      "name": "flisk-crawl-3ewbzw_sunjad_db"
+      "name": "susunjadwal-backend_sunjad_db"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MONGO_INITDB_PASSWORD",
+      "MONGO_INITDB_ROOT_PASSWORD"
+    ]
+  }
 }

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "bookings",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qtqtb4",
+  "stack": "microservices-docker-go-mongodb",
   "port": 4000,
   "image": "ghcr.io/mmorejon/cinema-bookings:v2.2.2",
   "exposeViaProxy": false,

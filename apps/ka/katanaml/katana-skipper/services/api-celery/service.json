@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "api-celery",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mataig",
+  "stack": "katana-skipper",
   "port": 4000,
   "buildContext": "../../../api",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "api"
+    {
+      "name": "api",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "LOGGER_PRODUCER_URL": "http://logger:5001/api/v1/skipper/logger/log_producer",

@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "scrcpy-web",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-a5ik0t",
-  "port": 4000,
+  "stack": "dockerify-android",
+  "port": 8000,
   "healthCheckPath": "/",
   "image": "shmayro/scrcpy-web:latest",
   "dependsOn": [
-    "dockerify-android"
+    {
+      "name": "dockerify-android",
+      "condition": "service_healthy"
+    }
   ],
   "restart": "unless-stopped",
   "container": {

@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "migrator",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
+  "stack": "telegram-bot-template",
   "port": 4003,
   "image": "bot:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "bot"
+    {
+      "name": "bot",
+      "condition": "service_started"
+    }
   ],
   "restart": "on-failure",
   "container": {

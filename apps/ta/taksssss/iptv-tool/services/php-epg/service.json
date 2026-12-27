@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "php-epg",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jsyvoh",
-  "port": 4002,
+  "stack": "iptv-tool",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "taksss/php-epg:latest",
   "dependsOn": [
-    "mysql",
-    "phpmyadmin"
+    {
+      "name": "mysql",
+      "condition": "service_started"
+    },
+    {
+      "name": "phpmyadmin",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "extraPorts": [

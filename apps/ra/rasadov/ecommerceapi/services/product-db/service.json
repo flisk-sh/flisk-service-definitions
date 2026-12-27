@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "product-db",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4006,
   "image": "docker.elastic.co/elasticsearch/elasticsearch-oss:6.2.4",
   "exposeViaProxy": false,
@@ -19,7 +19,7 @@
     {
       "source": "product_db_data",
       "target": "/usr/share/elasticsearch/data",
-      "name": "flisk-crawl-wnr3j8_product_db_data"
+      "name": "ecommerceapi_product_db_data"
     }
   ]
 }

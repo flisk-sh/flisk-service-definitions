@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "revanced",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dlq1ba",
+  "stack": "docker-py-revanced",
   "port": 4000,
   "image": "nikhilbadyal/docker-py-revanced",
   "exposeViaProxy": false,

@@ -3,10 +3,20 @@
   "schemaVersion": 1,
   "appName": "proxy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-fs8ny4",
-  "port": 4002,
+  "stack": "ownphotos",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "guysoft/ownphotos-proxy",
+  "dependsOn": [
+    {
+      "name": "backend",
+      "condition": "service_started"
+    },
+    {
+      "name": "frontend",
+      "condition": "service_started"
+    }
+  ],
   "restart": "always",
   "extraPorts": [
     {

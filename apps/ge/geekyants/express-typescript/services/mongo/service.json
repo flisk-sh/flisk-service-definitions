@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mongo",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-gwprba",
-  "port": 4002,
+  "stack": "express-typescript",
+  "port": 27017,
   "image": "mongo",
   "exposeViaProxy": false,
   "extraPorts": [

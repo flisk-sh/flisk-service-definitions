@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "searxng",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-beofga",
-  "port": 4001,
+  "stack": "local-deep-research",
+  "port": 8080,
   "healthCheck": {
     "command": [
       "wget",
@@ -28,7 +28,7 @@
     {
       "source": "searxng_data",
       "target": "/etc/searxng",
-      "name": "flisk-crawl-beofga_searxng_data"
+      "name": "local-deep-research_searxng_data"
     }
   ]
 }

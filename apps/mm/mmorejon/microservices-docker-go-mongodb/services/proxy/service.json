@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "proxy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qtqtb4",
-  "port": 4005,
+  "stack": "microservices-docker-go-mongodb",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "traefik:v2.4.2",
   "container": {

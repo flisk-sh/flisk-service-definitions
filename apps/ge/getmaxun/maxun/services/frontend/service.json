@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "frontend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ljiatf",
+  "stack": "maxun",
   "port": 5173,
   "healthCheckPath": "/",
   "image": "getmaxun/maxun-frontend:latest",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "BACKEND_URL": "${BACKEND_URL}",

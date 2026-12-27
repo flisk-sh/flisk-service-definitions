@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "wallos",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-6ryh2v",
-  "port": 4000,
+  "stack": "wallos",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "bellamy/wallos:latest",
   "env": {

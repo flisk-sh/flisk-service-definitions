@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "logger",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mataig",
+  "stack": "katana-skipper",
   "port": 5001,
   "healthCheckPath": "/",
   "buildContext": "../../../logger",

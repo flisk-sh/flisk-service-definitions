@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "training-service",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mataig",
+  "stack": "katana-skipper",
   "port": 4006,
   "buildContext": "../../trainingservice",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "rabbitmq"
+    {
+      "name": "rabbitmq",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "LOGGER_PRODUCER_URL": "http://logger:5001/api/v1/skipper/logger/log_producer",

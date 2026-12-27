@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "caddy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-f8oc4k",
-  "port": 4005,
+  "stack": "linkace",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "docker.io/library/caddy:2",
   "dependsOn": [
-    "php"
+    {
+      "name": "php",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {
@@ -17,6 +20,10 @@
     }
   ],
   "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    },
     {
       "source": "../../../resources/docker/Caddyfile",
       "target": "/etc/caddy/Caddyfile",

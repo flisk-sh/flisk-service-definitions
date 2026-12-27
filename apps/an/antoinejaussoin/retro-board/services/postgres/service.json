@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tebxnn",
+  "stack": "retro-board",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -37,7 +37,7 @@
     {
       "source": "database",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-tebxnn_database"
+      "name": "retro-board_database"
     }
   ]
 }

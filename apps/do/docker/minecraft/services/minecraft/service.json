@@ -4,7 +4,7 @@
   "appName": "minecraft",
   "appType": "bring-your-own",
   "stack": "minecraft",
-  "port": 4000,
+  "port": 25565,
   "healthCheckPath": "/",
   "image": "itzg/minecraft-server:java25-alpine",
   "env": {

@@ -4,12 +4,17 @@
   "appName": "pgadmin",
   "appType": "bring-your-own",
   "stack": "postgresql-pgadmin",
-  "port": 4000,
+  "port": 80,
   "healthCheckPath": "/",
   "image": "dpage/pgadmin4:latest",
   "env": {
     "PGADMIN_DEFAULT_EMAIL": "${PGADMIN_MAIL}",
     "PGADMIN_DEFAULT_PASSWORD": "${PGADMIN_PW}"
+  },
+  "secrets": {
+    "required": [
+      "PGADMIN_PW"
+    ]
   },
   "restart": "always",
   "extraPorts": [

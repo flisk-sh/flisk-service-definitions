@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "database",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-v87o1i",
+  "stack": "khoj",
   "port": 4000,
   "healthCheck": {
     "command": [
@@ -21,16 +21,16 @@
     "POSTGRES_DB": "postgres",
     "POSTGRES_USER": "postgres"
   },
+  "volumes": [
+    {
+      "source": "khoj_db",
+      "target": "/var/lib/postgresql/data",
+      "name": "khoj_khoj_db"
+    }
+  ],
   "secrets": {
     "required": [
       "POSTGRES_PASSWORD"
     ]
-  },
-  "volumes": [
-    {
-      "source": "khoj_db",
-      "target": "/var/lib/postgresql/data/",
-      "name": "flisk-crawl-v87o1i_khoj_db"
-    }
-  ]
+  }
 }

@@ -3,27 +3,24 @@
   "schemaVersion": 1,
   "appName": "pms-database-mariadb",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-6zkjxg",
-  "port": 4001,
+  "stack": "personal-management-system",
+  "port": 3306,
   "image": "mariadb:11.5.2",
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "pms"
   },
-  "secrets": {
-    "required": [
-      "MYSQL_ROOT_PASSWORD"
-    ]
-  },
   "restart": "always",
-  "envFile": [
-    "../../../.flisk/.env.import"
-  ],
   "volumes": [
     {
       "source": "database",
       "target": "/var/lib/mysql",
-      "name": "flisk-crawl-6zkjxg_database"
+      "name": "personal-management-system_database"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
 }

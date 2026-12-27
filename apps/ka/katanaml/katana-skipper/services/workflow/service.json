@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "workflow",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mataig",
+  "stack": "katana-skipper",
   "port": 5000,
   "healthCheckPath": "/",
   "buildContext": "../../../workflow",

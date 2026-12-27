@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "homepage",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qrf8as",
+  "stack": "starbase-80",
   "port": 4173,
   "healthCheckPath": "/",
   "image": "jordanroher/starbase-80",

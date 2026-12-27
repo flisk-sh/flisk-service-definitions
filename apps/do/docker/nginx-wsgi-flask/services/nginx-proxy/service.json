@@ -4,7 +4,7 @@
   "appName": "nginx-proxy",
   "appType": "bring-your-own",
   "stack": "nginx-wsgi-flask",
-  "port": 4001,
+  "port": 80,
   "healthCheckPath": "/health-check",
   "healthCheck": {
     "command": [
@@ -19,7 +19,10 @@
   "buildContext": "../../../nginx",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "flask-app"
+    {
+      "name": "flask-app",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "FLASK_SERVER_ADDR": "flask-app:8000"

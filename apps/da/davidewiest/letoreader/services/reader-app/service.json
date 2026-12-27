@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "reader-app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yzwn3k",
-  "port": 4000,
+  "stack": "letoreader",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "davidewiest/reader",
   "env": {

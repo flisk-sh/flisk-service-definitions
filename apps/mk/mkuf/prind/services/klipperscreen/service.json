@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "klipperscreen",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4004,
   "image": "mkuf/klipperscreen:latest",
   "exposeViaProxy": false,

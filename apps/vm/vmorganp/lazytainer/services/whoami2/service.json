@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "whoami2",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7ozxiq",
+  "stack": "lazytainer",
   "port": 4002,
   "image": "containous/whoami",
   "exposeViaProxy": false,
   "dependsOn": [
-    "lazytainer"
+    {
+      "name": "lazytainer",
+      "condition": "service_started"
+    }
   ],
   "container": {
     "command": [

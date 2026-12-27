@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mongo",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-0td23d",
-  "port": 4001,
+  "stack": "mern-authentication",
+  "port": 20717,
   "image": "mongo:latest",
   "exposeViaProxy": false,
   "extraPorts": [

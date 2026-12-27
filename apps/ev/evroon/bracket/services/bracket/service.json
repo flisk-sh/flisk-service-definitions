@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "bracket",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yu4j9g",
-  "port": 4000,
+  "stack": "bracket",
+  "port": 8400,
   "healthCheckPath": "/",
   "image": "ghcr.io/evroon/bracket",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "API_PREFIX": "/api",
@@ -32,7 +35,7 @@
     {
       "source": "bracket_static_data",
       "target": "/app/static",
-      "name": "flisk-crawl-yu4j9g_bracket_static_data"
+      "name": "bracket_bracket_static_data"
     }
   ]
 }

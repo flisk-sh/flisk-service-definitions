@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "strix",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yjzztl",
+  "stack": "strix",
   "port": 4000,
   "image": "eduard256/strix:latest",
   "exposeViaProxy": false,

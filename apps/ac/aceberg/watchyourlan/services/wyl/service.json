@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "wyl",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-9ogrbw",
+  "stack": "watchyourlan",
   "port": 4000,
   "image": "aceberg/watchyourlan",
   "exposeViaProxy": false,

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "octoeverywhere",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4009,
   "image": "octoeverywhere/octoeverywhere:latest",
   "exposeViaProxy": false,
@@ -19,7 +19,7 @@
     {
       "source": "octoeverywhere-data",
       "target": "/data",
-      "name": "flisk-crawl-stu9mw_octoeverywhere-data"
+      "name": "prind_octoeverywhere-data"
     }
   ]
 }

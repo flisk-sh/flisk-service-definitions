@@ -3,18 +3,25 @@
   "schemaVersion": 1,
   "appName": "wordpress",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mtehvg",
+  "stack": "wordpress-nginx-docker",
   "port": 4001,
   "image": "wordpress:5-fpm",
   "exposeViaProxy": false,
   "dependsOn": [
-    "database"
+    {
+      "name": "database",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "WORDPRESS_DB_HOST": "${WORDPRESS_DB_HOST}",
     "WORDPRESS_DB_NAME": "${WORDPRESS_DB_NAME}",
-    "WORDPRESS_DB_PASSWORD": "${WORDPRESS_DB_PASSWORD}",
     "WORDPRESS_DB_USER": "${WORDPRESS_DB_USER}"
+  },
+  "secrets": {
+    "required": [
+      "WORDPRESS_DB_PASSWORD"
+    ]
   },
   "restart": "unless-stopped",
   "envFile": [

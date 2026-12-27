@@ -3,17 +3,20 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zp3k3w",
-  "port": 4000,
+  "stack": "seonaut",
+  "port": 9000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "WAIT_HOST_CONNECT_TIMEOUT": "30",
-    "WAIT_HOSTS": "db-svc:3306",
+    "WAIT_HOSTS": "db:3306",
     "WAIT_SLEEP_INTERVAL": "30",
     "WAIT_TIMEOUT": "300"
   },

@@ -3,18 +3,14 @@
   "schemaVersion": 1,
   "appName": "grafana",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
-  "port": 4004,
+  "stack": "bitmagnet",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "grafana/grafana:latest",
   "env": {
+    "GF_AUTH_ANONYMOUS_ENABLED": "true",
+    "GF_AUTH_ANONYMOUS_ORG_ROLE": "Admin",
     "GF_PATHS_PROVISIONING": "/etc/grafana/provisioning"
-  },
-  "secrets": {
-    "required": [
-      "GF_AUTH_ANONYMOUS_ENABLED",
-      "GF_AUTH_ANONYMOUS_ORG_ROLE"
-    ]
   },
   "extraPorts": [
     {

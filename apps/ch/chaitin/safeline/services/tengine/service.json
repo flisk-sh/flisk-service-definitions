@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "tengine",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-2xtuxz",
+  "stack": "safeline",
   "port": 4005,
   "image": "${IMAGE_PREFIX}/safeline-tengine${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG}",
   "exposeViaProxy": false,

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "exdiary",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zh200q",
-  "port": 4000,
+  "stack": "exercisediary",
+  "port": 8851,
   "healthCheckPath": "/",
   "image": "aceberg/exercisediary",
   "env": {

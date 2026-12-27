@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "stremio",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-nmuikx",
-  "port": 4000,
+  "stack": "stremio-docker",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "tsaridas/stremio-docker:latest",
   "env": {

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7z2vj3",
+  "stack": "dip",
   "port": 4000,
   "image": "ruby:${RUBY_IMAGE:-3.4}",
   "exposeViaProxy": false,
@@ -20,7 +20,7 @@
     {
       "source": "bundle",
       "target": "/bundle",
-      "name": "flisk-crawl-7z2vj3_bundle"
+      "name": "dip_bundle"
     }
   ]
 }

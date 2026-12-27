@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "librarr",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-x44akv",
+  "stack": "librarr",
   "port": 5050,
   "healthCheckPath": "/",
   "buildContext": "../../..",
@@ -30,7 +30,7 @@
     {
       "source": "librarr-data",
       "target": "/data",
-      "name": "flisk-crawl-x44akv_librarr-data"
+      "name": "librarr_librarr-data"
     }
   ]
 }

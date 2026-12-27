@@ -4,10 +4,26 @@
   "appName": "proxy",
   "appType": "bring-your-own",
   "stack": "nginx-golang-postgres",
-  "port": 4001,
+  "port": 80,
   "healthCheckPath": "/",
-  "image": "nginx",
+  "image": "nginx:alpine",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
+  ],
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../proxy/nginx.conf",
+      "target": "/etc/nginx/conf.d/default.conf",
+      "readOnly": true
+    }
   ]
 }

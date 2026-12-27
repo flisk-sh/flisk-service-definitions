@@ -4,6 +4,21 @@
   "appName": "nginx-ui",
   "appType": "bring-your-own",
   "stack": "nginx-ui",
-  "port": 4001,
-  "image": "nginx-ui:latest"
+  "port": 8080,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "nginx",
+      "target": "/etc/nginx",
+      "name": "nginx-ui_nginx"
+    }
+  ]
 }

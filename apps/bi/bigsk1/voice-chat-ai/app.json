@@ -3,5 +3,5 @@
   "description": "🎙️ Speak with AI - Run locally using Ollama, OpenAI, Anthropic or xAI - Speech uses SparkTTS, OpenAI, ElevenLabs, Kokoro, xAI and more",
   "repository": "https://github.com/bigsk1/voice-chat-ai",
   "license": "MIT",
-  "sourceCommit": "fb6c41ba99e40d0ea8810908acd24401dfb00ad0"
+  "sourceCommit": "c459911e1a5cd703a5821c469cd77ce4756d6f56"
 }

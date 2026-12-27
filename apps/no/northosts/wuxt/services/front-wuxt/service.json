@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "front-wuxt",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-igmn0y",
-  "port": 4001,
+  "stack": "wuxt",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "node:11-slim",
   "env": {

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-rnxmmp",
-  "port": 4000,
+  "stack": "wishlist",
+  "port": 3280,
   "healthCheckPath": "/",
   "image": "ghcr.io/cmintey/wishlist",
   "envFile": [

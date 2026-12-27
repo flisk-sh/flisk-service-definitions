@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "n8n",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qkfquh",
+  "stack": "self-hosted-ai-starter-kit",
   "port": 5678,
   "healthCheckPath": "/",
   "image": "n8nio/n8n:latest",
   "dependsOn": [
-    "n8n-import",
-    "postgres"
+    {
+      "name": "n8n-import",
+      "condition": "service_completed_successfully"
+    },
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "DB_POSTGRESDB_HOST": "postgres",
@@ -23,7 +29,8 @@
   "secrets": {
     "required": [
       "N8N_ENCRYPTION_KEY",
-      "N8N_USER_MANAGEMENT_JWT_SECRET"
+      "N8N_USER_MANAGEMENT_JWT_SECRET",
+      "POSTGRES_PASSWORD"
     ]
   },
   "restart": "unless-stopped",
@@ -40,7 +47,7 @@
     {
       "source": "n8n_storage",
       "target": "/home/node/.n8n",
-      "name": "flisk-crawl-qkfquh_n8n_storage"
+      "name": "self-hosted-ai-starter-kit_n8n_storage"
     },
     {
       "source": "../../../n8n/demo-data",

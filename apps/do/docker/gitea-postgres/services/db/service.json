@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "gitea-postgres",
+  "port": 5432,
+  "image": "postgres:alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "gitea",
+    "POSTGRES_USER": "gitea"
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "db_data",
+      "target": "/var/lib/postgresql",
+      "name": "gitea-postgres_db_data"
+    }
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
+}

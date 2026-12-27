@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "web",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-6ceau6",
-  "port": 4004,
+  "stack": "docker-flask-example",
+  "port": 8000,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -20,8 +20,14 @@
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "postgres",
-    "redis"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    },
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "buildArgs": {
     "APP_UID": "${UID:-1000}",

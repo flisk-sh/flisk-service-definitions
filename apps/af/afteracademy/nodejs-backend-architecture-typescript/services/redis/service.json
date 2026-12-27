@@ -4,6 +4,51 @@
   "appName": "redis",
   "appType": "bring-your-own",
   "stack": "nodejs-backend-architecture-typescript",
-  "port": 4002,
-  "image": "redis:8.8.0"
+  "port": 6379,
+  "healthCheck": {
+    "command": [
+      "redis-cli",
+      "-a",
+      "${REDIS_PASSWORD}",
+      "ping"
+    ],
+    "interval": 10,
+    "timeout": 3,
+    "retries": 5,
+    "startPeriod": 10
+  },
+  "image": "redis:8.8.0",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "redis-server",
+      "--bind",
+      "localhost",
+      "--bind",
+      "0.0.0.0",
+      "--save",
+      "20",
+      "1",
+      "--loglevel",
+      "warning",
+      "--requirepass",
+      "${REDIS_PASSWORD}"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 6379
+    }
+  ],
+  "volumes": [
+    {
+      "source": "cache",
+      "target": "/data/cache",
+      "name": "nodejs-backend-architecture-typescript_cache"
+    }
+  ]
 }

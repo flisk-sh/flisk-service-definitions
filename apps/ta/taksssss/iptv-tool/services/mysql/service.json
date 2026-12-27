@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mysql",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jsyvoh",
-  "port": 4001,
+  "stack": "iptv-tool",
+  "port": 3306,
   "image": "mysql:8.0",
   "exposeViaProxy": false,
   "env": {
@@ -13,8 +13,8 @@
   },
   "secrets": {
     "required": [
-      "MYSQL_PASSWORD",
-      "MYSQL_ROOT_PASSWORD"
+      "MYSQL_ROOT_PASSWORD",
+      "MYSQL_PASSWORD"
     ]
   },
   "restart": "unless-stopped",

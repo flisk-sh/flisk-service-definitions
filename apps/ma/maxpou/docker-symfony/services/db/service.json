@@ -1,0 +1,26 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "docker-symfony",
+  "port": 3306,
+  "image": "mysql",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "${MYSQL_DATABASE}",
+    "MYSQL_USER": "${MYSQL_USER}"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "../../../.data/db",
+      "target": "/var/lib/mysql"
+    }
+  ]
+}

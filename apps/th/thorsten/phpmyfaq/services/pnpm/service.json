@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "pnpm",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
+  "stack": "phpmyfaq",
   "port": 4005,
   "image": "node:26.13.1-alpine",
   "exposeViaProxy": false,
   "dependsOn": [
-    "composer"
+    {
+      "name": "composer",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "CI": "true"

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yu4j9g",
+  "stack": "bracket",
   "port": 5432,
   "image": "postgres",
   "exposeViaProxy": false,
@@ -11,17 +11,17 @@
     "POSTGRES_DB": "bracket_dev",
     "POSTGRES_USER": "bracket_dev"
   },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
-  },
   "restart": "always",
   "volumes": [
     {
       "source": "bracket_pg_data",
       "target": "/var/lib/postgresql",
-      "name": "flisk-crawl-yu4j9g_bracket_pg_data"
+      "name": "bracket_bracket_pg_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

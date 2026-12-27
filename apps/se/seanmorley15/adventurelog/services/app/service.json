@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-07mmc1",
-  "port": 4001,
+  "stack": "adventurelog",
+  "port": 80,
   "healthCheckPath": "/health",
   "healthCheck": {
     "command": [
@@ -19,10 +19,13 @@
   },
   "image": "ghcr.io/seanmorley15/adventurelog:latest",
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
-    "PGHOST": "db-svc",
+    "PGHOST": "db",
     "PORT": "3000",
     "POSTGRES_DB": "database",
     "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or your environment}",
@@ -45,8 +48,8 @@
   "volumes": [
     {
       "source": "adventurelog_media",
-      "target": "/code/media/",
-      "name": "flisk-crawl-07mmc1_adventurelog_media"
+      "target": "/code/media",
+      "name": "adventurelog_adventurelog_media"
     }
   ]
 }

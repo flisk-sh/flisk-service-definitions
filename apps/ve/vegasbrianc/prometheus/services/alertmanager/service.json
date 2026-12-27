@@ -4,6 +4,26 @@
   "appName": "alertmanager",
   "appType": "bring-your-own",
   "stack": "prometheus",
-  "port": 4005,
-  "image": "prom/alertmanager"
+  "port": 9093,
+  "healthCheckPath": "/",
+  "image": "prom/alertmanager",
+  "restart": "always",
+  "container": {
+    "command": [
+      "--config.file=/etc/alertmanager/config.yml",
+      "--storage.path=/alertmanager"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9093,
+      "publish": "9093"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../alertmanager",
+      "target": "/etc/alertmanager"
+    }
+  ]
 }

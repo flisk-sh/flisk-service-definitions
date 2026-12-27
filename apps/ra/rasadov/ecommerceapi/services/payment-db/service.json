@@ -3,18 +3,13 @@
   "schemaVersion": 1,
   "appName": "payment-db",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 5432,
   "image": "postgres:14.0",
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "rasadov",
     "POSTGRES_USER": "rasadov"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
   },
   "restart": "unless-stopped",
   "container": {
@@ -26,7 +21,12 @@
     {
       "source": "payment_db_data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-wnr3j8_payment_db_data"
+      "name": "ecommerceapi_payment_db_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

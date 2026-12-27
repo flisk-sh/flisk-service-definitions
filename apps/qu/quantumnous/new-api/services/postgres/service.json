@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ghxc8f",
+  "stack": "new-api",
   "port": 5432,
   "image": "postgres:15",
   "exposeViaProxy": false,
@@ -11,17 +11,17 @@
     "POSTGRES_DB": "new-api",
     "POSTGRES_USER": "root"
   },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
-  },
   "restart": "always",
   "volumes": [
     {
       "source": "pg_data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-ghxc8f_pg_data"
+      "name": "new-api_pg_data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

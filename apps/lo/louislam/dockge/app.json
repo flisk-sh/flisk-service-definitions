@@ -3,5 +3,5 @@
   "description": "A fancy, easy-to-use and reactive self-hosted docker compose.yaml stack-oriented manager",
   "repository": "https://github.com/louislam/dockge",
   "license": "MIT",
-  "sourceCommit": "f809ae192b571944ad773e9866d3e67064ae8043"
+  "sourceCommit": "0329dabb5003f206d4fd9f7403a6af26d7138497"
 }

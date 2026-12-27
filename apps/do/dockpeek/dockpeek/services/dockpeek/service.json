@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "dockpeek",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-p7omqw",
-  "port": 4000,
+  "stack": "dockpeek",
+  "port": 8000,
   "healthCheckPath": "/",
   "image": "dockpeek/dockpeek:latest",
   "env": {
@@ -12,8 +12,8 @@
   },
   "secrets": {
     "required": [
-      "PASSWORD",
-      "SECRET_KEY"
+      "SECRET_KEY",
+      "PASSWORD"
     ]
   },
   "restart": "unless-stopped",

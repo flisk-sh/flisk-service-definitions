@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "pyroscope",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-olpowj",
+  "stack": "photofield",
   "port": 4040,
   "healthCheckPath": "/",
   "image": "pyroscope/pyroscope:latest",

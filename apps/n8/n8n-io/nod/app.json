@@ -3,5 +3,5 @@
   "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
   "repository": "https://github.com/n8n-io/nod",
   "license": "Apache-2.0",
-  "sourceCommit": "0355691a1ae607222e38d9216c50f02a71282749"
+  "sourceCommit": "2564e8e25fa0178bd4d1848e76fd03ade012f055"
 }

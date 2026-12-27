@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "tianji",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xhms99",
-  "port": 4000,
+  "stack": "tianji",
+  "port": 12345,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "./Dockerfile",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "ALLOW_OPENAPI": "true",

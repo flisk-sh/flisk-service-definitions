@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "pgbackup",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
+  "stack": "telegram-bot-template",
   "port": 4004,
   "image": "prodrigestivill/postgres-backup-local",
   "exposeViaProxy": false,
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "BACKUP_KEEP_DAYS": "7",
@@ -22,12 +25,17 @@
     "POSTGRES_USER": "${DB_USER}",
     "SCHEDULE": "@every 0h30m00s"
   },
+  "secrets": {
+    "required": [
+      "DB_PASS"
+    ]
+  },
   "restart": "always",
   "volumes": [
     {
       "source": "backups-data",
       "target": "/backups",
-      "name": "flisk-crawl-dnwqtf_backups-data"
+      "name": "telegram-bot-template_backups-data"
     }
   ]
 }

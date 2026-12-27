@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "pocket-id",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jh5klt",
-  "port": 4000,
+  "stack": "pocket-id",
+  "port": 1411,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -31,12 +31,12 @@
     {
       "source": "pocket-id-data",
       "target": "/app/data",
-      "name": "flisk-crawl-jh5klt_pocket-id-data"
+      "name": "pocket-id_pocket-id-data"
     },
     {
       "source": "pocket-id-cache",
       "target": "/app/cache",
-      "name": "flisk-crawl-jh5klt_pocket-id-cache"
+      "name": "pocket-id_pocket-id-cache"
     }
   ]
 }

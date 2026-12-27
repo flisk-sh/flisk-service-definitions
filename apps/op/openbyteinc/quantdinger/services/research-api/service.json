@@ -1,0 +1,69 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "research-api",
+  "appType": "bring-your-own",
+  "stack": "quantdinger",
+  "port": 4006,
+  "buildContext": "../../../backend_api_python",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "BASE_IMAGE": "${PYTHON_BASE_IMAGE:-docker.1ms.run/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016}",
+    "BUILD_REGION": "${BUILD_REGION:-global}",
+    "APP_VERSION": "${APP_VERSION:-}",
+    "GIT_TAG": "${GIT_TAG:-${IMAGE_TAG:-}}"
+  },
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "5m",
+      "max-file": "2"
+    }
+  },
+  "env": {
+    "CACHE_ENABLED": "false",
+    "DATABASE_URL": "postgresql://127.0.0.1:1/qd_offline",
+    "HOME": "/tmp",
+    "OPENBLAS_NUM_THREADS": "1",
+    "QUANTDINGER_ENV_FILE": "/dev/null",
+    "RESEARCH_ENABLED": "${RESEARCH_ENABLED:-true}",
+    "RESEARCH_MARKETS": "${RESEARCH_MARKETS-USStock,HKStock,Crypto}",
+    "SKIP_STARTUP_HOOKS": "1"
+  },
+  "restart": "unless-stopped",
+  "container": {
+    "entrypoint": [
+      "gunicorn",
+      "--bind=0.0.0.0:8080",
+      "--threads=4",
+      "app.research.equity_service:api"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "user": "10001:10001",
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": [
+      "/tmp:size=128m,mode=1777",
+      "/app/logs:size=16m,uid=10001,gid=10001"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "research_reader",
+      "target": "/run/research/reader",
+      "readOnly": true,
+      "name": "quantdinger_research_reader"
+    },
+    {
+      "source": "research_token",
+      "target": "/run/research/token",
+      "readOnly": true,
+      "name": "quantdinger_research_token"
+    }
+  ]
+}

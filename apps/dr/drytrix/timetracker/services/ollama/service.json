@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "ollama",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
+  "stack": "timetracker",
   "port": 4003,
   "healthCheck": {
     "command": [
@@ -30,7 +30,7 @@
     {
       "source": "ollama_data",
       "target": "/root/.ollama",
-      "name": "flisk-crawl-ilitcu_ollama_data"
+      "name": "timetracker_ollama_data"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "be-boilerplate",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-vhaqq0",
+  "stack": "typeorm-express-typescript",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
@@ -17,7 +17,7 @@
   "volumes": [
     {
       "source": "../../..",
-      "target": "/app/"
+      "target": "/app"
     }
   ]
 }

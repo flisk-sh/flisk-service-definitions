@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mysql",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-0srnpl",
-  "port": 4001,
+  "stack": "vue-koa-demo",
+  "port": 3306,
   "buildContext": "../../..",
   "dockerfile": "mysql.dockerfile",
   "exposeViaProxy": false,
@@ -14,6 +14,11 @@
   "env": {
     "MYSQL_ROOT_PASSWORD": "${DB_PASSWORD}",
     "MYSQL_USER": "${DB_USER}"
+  },
+  "secrets": {
+    "required": [
+      "DB_PASSWORD"
+    ]
   },
   "restart": "always",
   "envFile": [
@@ -29,7 +34,7 @@
     {
       "source": "mysqlstorage",
       "target": "/data/db",
-      "name": "flisk-crawl-0srnpl_mysqlstorage"
+      "name": "vue-koa-demo_mysqlstorage"
     }
   ]
 }

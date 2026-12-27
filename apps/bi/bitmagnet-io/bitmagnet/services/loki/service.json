@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "loki",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
-  "port": 4002,
+  "stack": "bitmagnet",
+  "port": 3100,
   "healthCheckPath": "/",
   "image": "grafana/loki:latest",
   "container": {

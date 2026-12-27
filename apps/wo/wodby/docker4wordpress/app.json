@@ -3,5 +3,5 @@
   "description": "Docker-based WordPress stack",
   "repository": "https://github.com/wodby/docker4wordpress",
   "license": "MIT",
-  "sourceCommit": "a026efd23a6ca69a8bd0c48e1420e71d66bec48d"
+  "sourceCommit": "397b7ff7ac9da64848be25b95c771905e8cd2118"
 }

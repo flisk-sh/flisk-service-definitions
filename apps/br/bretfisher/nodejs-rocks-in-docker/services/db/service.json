@@ -1,0 +1,32 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "nodejs-rocks-in-docker",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "/healthchecks/postgres-healthcheck"
+    ],
+    "interval": 5
+  },
+  "image": "postgres:alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_USER": "postgres"
+  },
+  "volumes": [
+    {
+      "source": "../../../healthchecks",
+      "target": "/healthchecks"
+    }
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
+}

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "isso-server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hqn6k1",
-  "port": 4001,
+  "stack": "isso",
+  "port": 8080,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -37,7 +37,7 @@
   "volumes": [
     {
       "source": "../../../db",
-      "target": "/db/"
+      "target": "/db"
     },
     {
       "source": "../../../contrib/isso-dev.cfg",

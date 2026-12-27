@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "otelcol",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1sovj7",
+  "stack": "uptrace",
   "port": 4001,
   "image": "otel/opentelemetry-collector-contrib:0.88.0",
   "exposeViaProxy": false,

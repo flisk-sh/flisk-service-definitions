@@ -3,5 +3,5 @@
   "description": "A production ready example Flask app that's using Docker and Docker Compose.",
   "repository": "https://github.com/nickjj/docker-flask-example",
   "license": "MIT",
-  "sourceCommit": "d651354e46b536e8fc33a755333e220526bfa2fe"
+  "sourceCommit": "dac942d7e3b798b83a68287f03b3e33190086844"
 }

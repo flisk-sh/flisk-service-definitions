@@ -4,7 +4,30 @@
   "appName": "prometheus",
   "appType": "bring-your-own",
   "stack": "prometheus-grafana",
-  "port": 4001,
+  "port": 9090,
   "healthCheckPath": "/",
-  "image": "prom/prometheus"
+  "image": "prom/prometheus",
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--config.file=/etc/prometheus/prometheus.yml"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9090,
+      "publish": "9090"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../prometheus",
+      "target": "/etc/prometheus"
+    },
+    {
+      "source": "prom_data",
+      "target": "/prometheus",
+      "name": "prometheus-grafana_prom_data"
+    }
+  ]
 }

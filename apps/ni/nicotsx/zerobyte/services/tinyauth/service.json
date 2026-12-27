@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "tinyauth",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zi0mu6",
+  "stack": "zerobyte",
   "port": 5557,
   "healthCheckPath": "/",
   "healthCheck": {
@@ -18,7 +18,10 @@
   },
   "image": "caddy:2-alpine",
   "dependsOn": [
-    "tinyauth-app"
+    {
+      "name": "tinyauth-app",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "container": {

@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "linkwarden",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yra3vt",
-  "port": 4001,
+  "stack": "linkwarden",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "ghcr.io/linkwarden/linkwarden:latest",
   "dependsOn": [
-    "meilisearch",
-    "postgres"
+    {
+      "name": "meilisearch",
+      "condition": "service_started"
+    },
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "secrets": {
     "required": [

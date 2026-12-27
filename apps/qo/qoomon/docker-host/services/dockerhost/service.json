@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "dockerhost",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmcsof",
+  "stack": "docker-host",
   "port": 4000,
   "image": "qoomon/docker-host",
   "exposeViaProxy": false,

@@ -4,6 +4,60 @@
   "appName": "prometheus",
   "appType": "bring-your-own",
   "stack": "cdn-up-and-running",
-  "port": 4002,
-  "image": "prom/prometheus:v2.17.1"
+  "port": 9090,
+  "healthCheckPath": "/",
+  "image": "prom/prometheus:v2.17.1",
+  "dependsOn": [
+    {
+      "name": "backend",
+      "condition": "service_started"
+    },
+    {
+      "name": "backend1",
+      "condition": "service_started"
+    },
+    {
+      "name": "edge",
+      "condition": "service_started"
+    },
+    {
+      "name": "edge1",
+      "condition": "service_started"
+    },
+    {
+      "name": "edge2",
+      "condition": "service_started"
+    },
+    {
+      "name": "loadbalancer",
+      "condition": "service_started"
+    }
+  ],
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "--config.file=/etc/prometheus/prometheus.yml",
+      "--storage.tsdb.path=/prometheus",
+      "--web.console.libraries=/etc/prometheus/console_libraries",
+      "--web.console.templates=/etc/prometheus/consoles",
+      "--storage.tsdb.retention.time=24h",
+      "--web.enable-lifecycle"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 9090,
+      "publish": "9090"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../config",
+      "target": "/etc/prometheus"
+    },
+    {
+      "source": "../../../data/prometheus",
+      "target": "/prometheus"
+    }
+  ]
 }

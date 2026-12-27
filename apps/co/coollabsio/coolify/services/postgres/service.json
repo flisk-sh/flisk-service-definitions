@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qocpwd",
+  "stack": "coolify",
   "port": 5432,
   "image": "postgres:15-alpine",
   "exposeViaProxy": false,

@@ -4,6 +4,34 @@
   "appName": "elasticsearch",
   "appType": "bring-your-own",
   "stack": "docker-elk",
-  "port": 4001,
-  "dockerfile": "./Dockerfile"
+  "port": 4000,
+  "buildContext": "../../../elasticsearch",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "ELASTIC_VERSION": "${ELASTIC_VERSION}"
+  },
+  "env": {
+    "ELASTIC_PASSWORD": "${ELASTIC_PASSWORD:-}",
+    "ES_JAVA_OPTS": "-Xms512m -Xmx512m"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 9200,
+      "publish": "9200"
+    },
+    {
+      "port": 9300,
+      "publish": "9300"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../elasticsearch/config/elasticsearch.yml",
+      "target": "/usr/share/elasticsearch/config/elasticsearch.yml",
+      "readOnly": true,
+      "selinux": "Z"
+    }
+  ]
 }

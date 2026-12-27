@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dec1ec",
-  "port": 4004,
+  "stack": "rever",
+  "port": 6379,
   "image": "valkey/valkey:8.1.1-alpine",
   "exposeViaProxy": false,
   "restart": "unless-stopped",
@@ -24,7 +24,7 @@
     {
       "source": "redisdata",
       "target": "/data",
-      "name": "flisk-crawl-dec1ec_redisdata"
+      "name": "rever_redisdata"
     }
   ]
 }

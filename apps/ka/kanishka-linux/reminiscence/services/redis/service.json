@@ -3,14 +3,8 @@
   "schemaVersion": 1,
   "appName": "redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-sjtjht",
-  "port": 4001,
-  "image": "redis:7.2",
-  "exposeViaProxy": false,
-  "extraPorts": [
-    {
-      "port": 6379,
-      "publish": "6379"
-    }
-  ]
+  "stack": "reminiscence",
+  "port": 6379,
+  "image": "docker.io/library/redis:8.10",
+  "exposeViaProxy": false
 }

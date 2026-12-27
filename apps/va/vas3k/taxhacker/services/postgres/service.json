@@ -3,25 +3,20 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1hmwd5",
+  "stack": "taxhacker",
   "port": 5432,
   "image": "postgres:17-alpine",
   "exposeViaProxy": false,
   "logging": {
     "driver": "local",
     "options": {
-      "max-size": "100M",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "100M"
     }
   },
   "env": {
     "POSTGRES_DB": "taxhacker",
     "POSTGRES_USER": "postgres"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
   },
   "restart": "unless-stopped",
   "container": {
@@ -34,5 +29,10 @@
       "source": "../../../pgdata",
       "target": "/var/lib/postgresql/data"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

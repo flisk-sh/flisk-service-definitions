@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-kbj3qv",
+  "stack": "ziit",
   "port": 4000,
   "healthCheck": {
     "command": [
@@ -23,11 +23,6 @@
     "POSTGRES_DB": "ziit",
     "POSTGRES_USER": "postgres"
   },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
-  },
   "restart": "unless-stopped",
   "container": {
     "networkAliases": [
@@ -38,7 +33,12 @@
     {
       "source": "postgres",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-kbj3qv_postgres"
+      "name": "ziit_postgres"
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "POSTGRES_PASSWORD"
+    ]
+  }
 }

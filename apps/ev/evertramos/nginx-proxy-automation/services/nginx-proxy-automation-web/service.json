@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "nginx-proxy-automation-web",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zwyncq",
+  "stack": "nginx-proxy-automation",
   "port": 4002,
   "image": "nginx:${NGINX_IMAGE_VERSION:-stable-alpine}",
   "exposeViaProxy": false,

@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "ollama-loader",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dec1ec",
-  "port": 4001,
+  "stack": "rever",
+  "port": 4000,
   "image": "ollama/ollama:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "ollama"
+    {
+      "name": "ollama",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "OLLAMA_HOST": "ollama:11434"
@@ -27,7 +30,7 @@
     {
       "source": "ollama_data",
       "target": "/root/.ollama",
-      "name": "flisk-crawl-dec1ec_ollama_data"
+      "name": "rever_ollama_data"
     }
   ]
 }

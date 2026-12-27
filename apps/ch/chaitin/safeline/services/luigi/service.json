@@ -3,19 +3,25 @@
   "schemaVersion": 1,
   "appName": "luigi",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-2xtuxz",
+  "stack": "safeline",
   "port": 4003,
   "image": "${IMAGE_PREFIX}/safeline-luigi${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG}",
   "exposeViaProxy": false,
   "dependsOn": [
-    "detect",
-    "mgt"
+    {
+      "name": "detect",
+      "condition": "service_started"
+    },
+    {
+      "name": "mgt",
+      "condition": "service_started"
+    }
   ],
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "100m",
-      "max-file": "5"
+      "max-file": "5",
+      "max-size": "100m"
     }
   },
   "env": {

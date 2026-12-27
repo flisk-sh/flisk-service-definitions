@@ -1,0 +1,35 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "nextcloud-redis-mariadb",
+  "port": 3306,
+  "image": "mariadb:11.8",
+  "exposeViaProxy": false,
+  "env": {
+    "MARIADB_AUTO_UPGRADE": "1",
+    "MYSQL_DATABASE": "nextcloud",
+    "MYSQL_USER": "nextcloud"
+  },
+  "restart": "always",
+  "container": {
+    "command": [
+      "--transaction-isolation=READ-COMMITTED",
+      "--binlog-format=ROW"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "db_data",
+      "target": "/var/lib/mysql",
+      "name": "nextcloud-redis-mariadb_db_data"
+    }
+  ],
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  }
+}

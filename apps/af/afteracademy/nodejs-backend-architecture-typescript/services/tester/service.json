@@ -4,10 +4,21 @@
   "appName": "tester",
   "appType": "bring-your-own",
   "stack": "nodejs-backend-architecture-typescript",
-  "port": 4003,
+  "port": 4000,
+  "buildContext": "../../..",
   "dockerfile": "Dockerfile.test",
+  "exposeViaProxy": false,
   "dependsOn": [
-    "mongo",
-    "redis"
+    {
+      "name": "mongo",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "redis",
+      "condition": "service_healthy"
+    }
+  ],
+  "envFile": [
+    "../../../.env.test"
   ]
 }

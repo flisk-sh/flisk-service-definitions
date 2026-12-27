@@ -5,6 +5,29 @@
   "appType": "bring-your-own",
   "stack": "elasticsearch-logstash-kibana",
   "port": 4000,
-  "image": "elasticsearch:7.16.1",
-  "exposeViaProxy": false
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "curl --silent --fail localhost:9200/_cluster/health || exit 1"
+    ],
+    "interval": 10,
+    "timeout": 10,
+    "retries": 3
+  },
+  "image": "elasticsearch:9.5.5",
+  "exposeViaProxy": false,
+  "env": {
+    "ES_JAVA_OPTS": "-Xms512m -Xmx512m"
+  },
+  "extraPorts": [
+    {
+      "port": 9200,
+      "publish": "9200"
+    },
+    {
+      "port": 9300,
+      "publish": "9300"
+    }
+  ]
 }

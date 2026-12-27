@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "push-server-sub",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hhi4xd",
-  "port": 4002,
+  "stack": "bitrixdock",
+  "port": 4001,
   "image": "ikarpovich/bitrix-push-server",
   "exposeViaProxy": false,
   "dependsOn": [
-    "redis"
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "LISTEN_HOSTNAME": "0.0.0.0",
@@ -16,12 +19,12 @@
     "MODE": "sub",
     "REDIS_HOST": "redis"
   },
+  "profiles": [
+    "push"
+  ],
   "secrets": {
     "required": [
       "SECURITY_KEY"
     ]
-  },
-  "profiles": [
-    "push"
-  ]
+  }
 }

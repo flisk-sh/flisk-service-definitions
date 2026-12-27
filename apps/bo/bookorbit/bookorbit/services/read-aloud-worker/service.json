@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "read-aloud-worker",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qx8dju",
-  "port": 4001,
+  "stack": "bookorbit",
+  "port": 8787,
   "healthCheck": {
     "command": [
       "sh",
@@ -19,7 +19,10 @@
   "image": "${READ_ALOUD_WORKER_IMAGE:-ghcr.io/bookorbit/bookorbit-read-aloud-worker:latest}",
   "exposeViaProxy": false,
   "dependsOn": [
-    "app"
+    {
+      "name": "app",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "READ_ALOUD_CTC_BATCH_SIZE": "${READ_ALOUD_CTC_BATCH_SIZE:-}",

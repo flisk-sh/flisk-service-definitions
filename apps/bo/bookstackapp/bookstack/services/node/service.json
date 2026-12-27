@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "node",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7z2fgn",
+  "stack": "bookstack",
   "port": 4000,
   "image": "node:22-alpine",
   "exposeViaProxy": false,
