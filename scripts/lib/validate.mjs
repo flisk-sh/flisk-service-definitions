@@ -127,7 +127,9 @@ export function assertSafeSchemaPatterns(node, path = '#') {
 }
 
 export async function createValidator() {
-  const response = await fetch(SERVICE_SCHEMA_URL);
+  // flisk.sh answers from a cache for up to four hours; a new query string gets the schema as it is now.
+  const url = /^https?:/.test(SERVICE_SCHEMA_URL) ? `${SERVICE_SCHEMA_URL}?at=${Date.now()}` : SERVICE_SCHEMA_URL;
+  const response = await fetch(url);
   if (!response.ok) throw new Error(`cannot load service schema from ${SERVICE_SCHEMA_URL}: HTTP ${response.status}`);
   const schema = assertSafeSchemaPatterns(await response.json());
   return {
