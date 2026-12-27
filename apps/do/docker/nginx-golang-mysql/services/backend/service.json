@@ -9,6 +9,9 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ]
 }

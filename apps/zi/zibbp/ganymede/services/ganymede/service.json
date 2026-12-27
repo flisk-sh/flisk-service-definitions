@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "ganymede",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-nuk7qb",
+  "stack": "ganymede",
   "port": 4000,
   "healthCheckPath": "/",
   "healthCheck": {
@@ -19,16 +19,23 @@
   },
   "image": "ghcr.io/zibbp/ganymede:latest",
   "dependsOn": [
-    "ganymede-db"
+    {
+      "name": "ganymede-db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "CONFIG_DIR": "${CONFIG_DIR}",
     "DB_NAME": "${DB_NAME}",
-    "DB_PASS": "${DB_PASS}",
     "DB_USER": "${DB_USER}",
     "LOGS_DIR": "${LOGS_DIR}",
     "TEMP_DIR": "${TEMP_DIR}",
     "VIDEOS_DIR": "${VIDEOS_DIR}"
+  },
+  "secrets": {
+    "required": [
+      "DB_PASS"
+    ]
   },
   "restart": "unless-stopped",
   "container": {

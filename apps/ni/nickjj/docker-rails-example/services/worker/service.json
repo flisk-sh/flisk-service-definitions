@@ -3,14 +3,20 @@
   "schemaVersion": 1,
   "appName": "worker",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-n68pxp",
+  "stack": "docker-rails-example",
   "port": 4002,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "postgres",
-    "redis"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    },
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "buildArgs": {
     "APP_UID": "${UID:-1000}",

@@ -3,5 +3,5 @@
   "description": "A fancy self-hosted monitoring tool",
   "repository": "https://github.com/louislam/uptime-kuma",
   "license": "MIT",
-  "sourceCommit": "d8e08ffb17a8ce7bfffaf362e303fb4f60be2048"
+  "sourceCommit": "90ad84f78c9f4ae9a00b0dc38cc90496694e6b73"
 }

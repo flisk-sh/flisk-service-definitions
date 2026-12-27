@@ -3,14 +3,20 @@
   "schemaVersion": 1,
   "appName": "migrate",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1qfap2",
+  "stack": "kept",
   "port": 4003,
   "healthCheck": false,
-  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.17}",
   "exposeViaProxy": false,
   "dependsOn": [
-    "bootstrap",
-    "db-svc"
+    {
+      "name": "bootstrap",
+      "condition": "service_completed_successfully"
+    },
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "KEPT_ALLOW_DOWNGRADE": "${KEPT_ALLOW_DOWNGRADE:-}",
@@ -31,7 +37,7 @@
     "KEPT_BACKUP_SFTP_KEY_FILE": "${KEPT_BACKUP_SFTP_KEY_FILE:-}",
     "KEPT_BACKUP_SFTP_KNOWN_HOSTS": "${KEPT_BACKUP_SFTP_KNOWN_HOSTS:-}",
     "KEPT_BACKUP_TIME": "${KEPT_BACKUP_TIME:-}",
-    "KEPT_DB_OWNER_PASSWORD_FILE": "/run/kept-owner/kept_owner",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
     "KEPT_PUBLIC_URL": "${KEPT_PUBLIC_URL:-}",
     "KEPT_SECRET_KEY": "${KEPT_SECRET_KEY:-}",
     "KEPT_SMTP_FROM": "${KEPT_SMTP_FROM:-}",
@@ -76,7 +82,7 @@
     },
     {
       "source": "kept-owner",
-      "target": "/run/kept-owner",
+      "target": "/owner",
       "readOnly": true,
       "name": "kept_kept-owner"
     }

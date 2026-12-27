@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "api",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-gutpjd",
+  "stack": "jwtauthdemo",
   "port": 5001,
   "healthCheckPath": "/",
   "buildContext": "../../../webapi",

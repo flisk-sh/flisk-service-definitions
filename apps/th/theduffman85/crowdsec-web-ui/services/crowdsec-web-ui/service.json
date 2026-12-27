@@ -3,18 +3,18 @@
   "schemaVersion": 1,
   "appName": "crowdsec-web-ui",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jdeduk",
-  "port": 4000,
+  "stack": "crowdsec-web-ui",
+  "port": 3000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "env": {
+    "CONFIG_INSTANCE_LAPI_AUTH_USERNAME": "crowdsec-web-ui",
     "CONFIG_INSTANCE_LAPI_URL": "http://crowdsec:8080"
   },
   "secrets": {
     "required": [
-      "CONFIG_INSTANCE_LAPI_AUTH_PASSWORD",
-      "CONFIG_INSTANCE_LAPI_AUTH_USERNAME"
+      "CONFIG_INSTANCE_LAPI_AUTH_PASSWORD"
     ]
   },
   "restart": "unless-stopped",

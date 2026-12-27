@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "kaneo",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-8bxvs2",
+  "stack": "kaneo",
   "port": 5173,
   "healthCheckPath": "/api/health",
   "healthCheck": {
@@ -23,7 +23,10 @@
   },
   "image": "ghcr.io/usekaneo/kaneo:latest",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "restart": "unless-stopped",
   "envFile": [

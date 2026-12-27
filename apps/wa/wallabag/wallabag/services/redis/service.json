@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dscdso",
-  "port": 4000,
+  "stack": "wallabag",
+  "port": 6379,
   "healthCheck": {
     "command": [
       "redis-cli",

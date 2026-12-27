@@ -3,10 +3,16 @@
   "schemaVersion": 1,
   "appName": "flask-app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-g18tqk",
-  "port": 4001,
+  "stack": "flask-restful-example",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "flask-restful-example:latest",
+  "dependsOn": [
+    {
+      "name": "flask-redis",
+      "condition": "service_started"
+    }
+  ],
   "restart": "always",
   "container": {
     "networkAliases": [

@@ -3,21 +3,23 @@
   "schemaVersion": 1,
   "appName": "computer",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-v87o1i",
+  "stack": "khoj",
   "port": 5900,
   "healthCheckPath": "/",
   "image": "ghcr.io/khoj-ai/khoj-computer:latest",
+  "profiles": [
+    "computer"
+  ],
   "extraPorts": [
     {
-      "port": 5900,
-      "publish": "5900"
+      "port": 5900
     }
   ],
   "volumes": [
     {
       "source": "khoj_computer",
       "target": "/home/operator",
-      "name": "flisk-crawl-v87o1i_khoj_computer"
+      "name": "khoj_khoj_computer"
     }
   ]
 }

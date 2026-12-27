@@ -4,12 +4,15 @@
   "appName": "web",
   "appType": "bring-your-own",
   "stack": "flask-redis",
-  "port": 4001,
+  "port": 8000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "redis"
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {

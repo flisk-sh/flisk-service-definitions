@@ -3,22 +3,24 @@
   "schemaVersion": 1,
   "appName": "bitmagnet",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
+  "stack": "bitmagnet",
   "port": 4000,
   "image": "ghcr.io/bitmagnet-io/bitmagnet:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "gluetun",
-    "postgres"
+    {
+      "name": "gluetun",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "LOG_FILE_ROTATOR_ENABLED": "true",
-    "POSTGRES_HOST": "postgres"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_PASSWORD": "postgres"
   },
   "restart": "unless-stopped",
   "container": {

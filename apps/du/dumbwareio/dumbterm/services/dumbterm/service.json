@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "dumbterm",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-53fbs4",
-  "port": 4000,
+  "stack": "dumbterm",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "dumbwareio/dumbterm:latest",
   "env": {

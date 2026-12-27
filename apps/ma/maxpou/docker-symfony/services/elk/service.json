@@ -3,10 +3,20 @@
   "schemaVersion": 1,
   "appName": "elk",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-glar36",
-  "port": 4001,
+  "stack": "docker-symfony",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "willdurand/elk",
+  "dependsOn": [
+    {
+      "name": "nginx",
+      "condition": "service_started"
+    },
+    {
+      "name": "php",
+      "condition": "service_started"
+    }
+  ],
   "extraPorts": [
     {
       "port": 80,

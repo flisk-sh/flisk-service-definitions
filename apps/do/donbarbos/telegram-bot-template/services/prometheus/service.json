@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "prometheus",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
+  "stack": "telegram-bot-template",
   "port": 4006,
   "image": "prom/prometheus:v2.43.0",
   "exposeViaProxy": false,
   "dependsOn": [
-    "bot",
-    "node-exporter"
+    {
+      "name": "bot",
+      "condition": "service_started"
+    },
+    {
+      "name": "node-exporter",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "container": {
@@ -32,7 +38,7 @@
     {
       "source": "prometheus-data",
       "target": "/prometheus",
-      "name": "flisk-crawl-dnwqtf_prometheus-data"
+      "name": "telegram-bot-template_prometheus-data"
     }
   ]
 }

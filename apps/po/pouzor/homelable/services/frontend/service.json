@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "frontend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-sg7uzo",
-  "port": 4000,
+  "stack": "homelable",
+  "port": 80,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile.frontend",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "buildArgs": {
     "VITE_BASE_PATH": "${VITE_BASE_PATH:-/}"

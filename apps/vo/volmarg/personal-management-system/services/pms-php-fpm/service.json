@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "pms-php-fpm",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-6zkjxg",
+  "stack": "personal-management-system",
   "port": 4000,
   "buildContext": "../../../docker/php-fpm",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "pms-database-mariadb"
+    {
+      "name": "pms-database-mariadb",
+      "condition": "service_started"
+    }
   ],
   "restart": "always",
   "container": {

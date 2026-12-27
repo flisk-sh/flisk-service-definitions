@@ -3,5 +3,5 @@
   "description": "Open source, self-hostable watched list for all your content (movies, tv series, anime, games) with user authentication, modern and clean UI and a very simple setup.",
   "repository": "https://github.com/sbondCo/Watcharr",
   "license": "GPL-3.0",
-  "sourceCommit": "7142f5705c3ff98f7a5ec1b5b7065bbb593b8f71"
+  "sourceCommit": "575b9816ccd33e3b5431ff70aba8dd827c9961a5"
 }

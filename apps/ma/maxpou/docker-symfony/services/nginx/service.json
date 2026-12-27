@@ -3,11 +3,17 @@
   "schemaVersion": 1,
   "appName": "nginx",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-glar36",
-  "port": 4002,
+  "stack": "docker-symfony",
+  "port": 80,
   "healthCheckPath": "/",
   "buildContext": "../../../nginx",
   "dockerfile": "Dockerfile",
+  "dependsOn": [
+    {
+      "name": "php",
+      "condition": "service_started"
+    }
+  ],
   "extraPorts": [
     {
       "port": 80,

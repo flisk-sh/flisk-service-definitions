@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-glieo8",
+  "stack": "docuseal",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -19,12 +19,8 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "docuseal",
+    "POSTGRES_PASSWORD": "postgres",
     "POSTGRES_USER": "postgres"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
   },
   "volumes": [
     {

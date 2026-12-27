@@ -1,0 +1,45 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "loadbalancer",
+  "appType": "bring-your-own",
+  "stack": "cdn-up-and-running",
+  "port": 8080,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    {
+      "name": "edge",
+      "condition": "service_started"
+    },
+    {
+      "name": "edge1",
+      "condition": "service_started"
+    },
+    {
+      "name": "edge2",
+      "condition": "service_started"
+    }
+  ],
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "18080"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../generic_conf",
+      "target": "/usr/local/openresty/nginx/conf/generic_conf"
+    },
+    {
+      "source": "../../../src",
+      "target": "/lua/src"
+    },
+    {
+      "source": "../../../nginx_loadbalancer.conf",
+      "target": "/usr/local/openresty/nginx/conf/nginx.conf"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "changedetection",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-q5fw8c",
+  "stack": "changedetection-io",
   "port": 5000,
   "healthCheckPath": "/",
   "image": "ghcr.io/dgtlmoon/changedetection.io",
@@ -17,7 +17,7 @@
     {
       "source": "changedetection-data",
       "target": "/datastore",
-      "name": "flisk-crawl-q5fw8c_changedetection-data"
+      "name": "changedetection-io_changedetection-data"
     }
   ]
 }

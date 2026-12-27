@@ -1,0 +1,23 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "nextcloud-postgres",
+  "port": 5432,
+  "image": "postgres:18-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "nextcloud",
+    "POSTGRES_PASSWORD": "nextcloud",
+    "POSTGRES_USER": "nextcloud"
+  },
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "db_data",
+      "target": "/var/lib/postgresql",
+      "name": "nextcloud-postgres_db_data"
+    }
+  ]
+}

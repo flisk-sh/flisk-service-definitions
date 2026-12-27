@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
-  "port": 4006,
+  "stack": "timetracker",
+  "port": 8080,
   "healthCheck": {
     "command": [
       "curl",
@@ -23,7 +23,10 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "ADMIN_USERNAMES": "${ADMIN_USERNAMES:-admin}",
@@ -36,12 +39,13 @@
     "AI_TIMEOUT_SECONDS": "${AI_TIMEOUT_SECONDS:-60}",
     "ALLOW_SELF_REGISTER": "${ALLOW_SELF_REGISTER:-false}",
     "APP_BASE_URL": "${APP_BASE_URL:-}",
+    "COMPOSE_PROJECT_NAME": "${COMPOSE_PROJECT_NAME:-timetracker}",
     "CSRF_COOKIE_HTTPONLY": "${CSRF_COOKIE_HTTPONLY:-false}",
     "CSRF_COOKIE_NAME": "${CSRF_COOKIE_NAME:-XSRF-TOKEN}",
     "CSRF_COOKIE_SAMESITE": "${CSRF_COOKIE_SAMESITE:-Lax}",
     "CSRF_COOKIE_SECURE": "${CSRF_COOKIE_SECURE:-true}",
     "CURRENCY": "${CURRENCY:-EUR}",
-    "DATABASE_URL": "postgresql+psycopg2://${POSTGRES_USER:-timetracker}:${POSTGRES_PASSWORD}@db-svc:5432/${POSTGRES_DB:-timetracker}",
+    "DATABASE_URL": "postgresql+psycopg2://${POSTGRES_USER:-timetracker}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-timetracker}",
     "ENABLE_METRICS": "${ENABLE_METRICS:-true}",
     "ENABLE_TRACING": "${ENABLE_TRACING:-true}",
     "IDLE_TIMEOUT_MINUTES": "${IDLE_TIMEOUT_MINUTES:-30}",
@@ -52,7 +56,7 @@
     "OTEL_EXPORTER_OTLP_TOKEN": "${OTEL_EXPORTER_OTLP_TOKEN:-}",
     "OTEL_METRICS_EXPORT_INTERVAL_MS": "${OTEL_METRICS_EXPORT_INTERVAL_MS:-60000}",
     "POSTGRES_DB": "${POSTGRES_DB:-timetracker}",
-    "POSTGRES_HOST": "db-svc",
+    "POSTGRES_HOST": "db",
     "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a strong password}",
     "POSTGRES_USER": "${POSTGRES_USER:-timetracker}",
     "PREFERRED_URL_SCHEME": "${PREFERRED_URL_SCHEME:-https}",
@@ -82,17 +86,17 @@
     {
       "source": "app_data",
       "target": "/data",
-      "name": "flisk-crawl-ilitcu_app_data"
+      "name": "timetracker_app_data"
     },
     {
       "source": "app_logs",
       "target": "/app/logs",
-      "name": "flisk-crawl-ilitcu_app_logs"
+      "name": "timetracker_app_logs"
     },
     {
       "source": "app_uploads",
       "target": "/app/app/static/uploads",
-      "name": "flisk-crawl-ilitcu_app_uploads"
+      "name": "timetracker_app_uploads"
     }
   ]
 }

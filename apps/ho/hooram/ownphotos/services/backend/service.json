@@ -3,12 +3,23 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-fs8ny4",
+  "stack": "ownphotos",
   "port": 4000,
   "image": "hooram/ownphotos:dev",
   "exposeViaProxy": false,
+  "dependsOn": [
+    {
+      "name": "ownphotos-db",
+      "condition": "service_started"
+    },
+    {
+      "name": "ownphotos-redis",
+      "condition": "service_started"
+    }
+  ],
   "env": {
     "ADMIN_EMAIL": "admin@example.com",
+    "ADMIN_PASSWORD": "admin",
     "ADMIN_USERNAME": "admin",
     "BACKEND_HOST": "backend",
     "DB_BACKEND": "postgresql",
@@ -17,16 +28,15 @@
     "DB_PORT": "5432",
     "DB_USER": "postgres",
     "DEBUG": "true",
+    "MAPBOX_API_KEY": "CHANGE_MEAAAA",
     "REDIS_HOST": "ownphotos-redis",
     "REDIS_PORT": "6379",
+    "SECRET_KEY": "change_meme",
     "TIME_ZONE": "UTC"
   },
   "secrets": {
     "required": [
-      "ADMIN_PASSWORD",
-      "DB_PASS",
-      "MAPBOX_API_KEY",
-      "SECRET_KEY"
+      "DB_PASS"
     ]
   }
 }

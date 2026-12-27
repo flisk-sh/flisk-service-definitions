@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "node",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wbg4iv",
-  "port": 4001,
+  "stack": "vue-blog",
+  "port": 8889,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "node.dockerfile",
   "dependsOn": [
-    "mongodb"
+    {
+      "name": "mongodb",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "MONGO_URL": "mongodb://mongodb/vue-blog",

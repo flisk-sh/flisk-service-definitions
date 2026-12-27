@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xhms99",
+  "stack": "tianji",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -19,19 +19,15 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "tianji",
+    "POSTGRES_PASSWORD": "tianji",
     "POSTGRES_USER": "tianji"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
   },
   "restart": "always",
   "volumes": [
     {
       "source": "tianji-db-data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-xhms99_tianji-db-data"
+      "name": "tianji_tianji-db-data"
     }
   ]
 }

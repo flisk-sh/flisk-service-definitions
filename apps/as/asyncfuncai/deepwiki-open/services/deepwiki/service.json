@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "deepwiki",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-p9rgws",
-  "port": 4000,
+  "stack": "deepwiki-open",
+  "port": 3000,
   "healthCheckPath": "/health",
   "healthCheck": {
     "command": [

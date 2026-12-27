@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "mcp",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
+  "stack": "timetracker",
   "port": 4001,
   "buildContext": "../../..",
   "dockerfile": "mcp_server/Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "app"
+    {
+      "name": "app",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "MCP_HOST": "0.0.0.0",

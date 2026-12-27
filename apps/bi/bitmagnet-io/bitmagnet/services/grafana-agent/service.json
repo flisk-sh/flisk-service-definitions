@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "grafana-agent",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
-  "port": 4003,
+  "stack": "bitmagnet",
+  "port": 12345,
   "healthCheckPath": "/",
   "image": "grafana/agent:latest",
   "dependsOn": [
-    "gluetun",
-    "loki"
+    {
+      "name": "gluetun",
+      "condition": "service_started"
+    },
+    {
+      "name": "loki",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "AGENT_MODE": "flow",

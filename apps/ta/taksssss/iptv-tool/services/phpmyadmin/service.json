@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "phpmyadmin",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jsyvoh",
-  "port": 4000,
+  "stack": "iptv-tool",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "phpmyadmin/phpmyadmin:latest",
   "dependsOn": [
-    "mysql"
+    {
+      "name": "mysql",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "PMA_HOST": "mysql",

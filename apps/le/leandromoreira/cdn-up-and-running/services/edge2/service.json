@@ -1,0 +1,41 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "edge2",
+  "appType": "bring-your-own",
+  "stack": "cdn-up-and-running",
+  "port": 8080,
+  "healthCheckPath": "/",
+  "buildContext": "../../..",
+  "dockerfile": "Dockerfile",
+  "dependsOn": [
+    {
+      "name": "backend",
+      "condition": "service_started"
+    },
+    {
+      "name": "backend1",
+      "condition": "service_started"
+    }
+  ],
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8083"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../generic_conf",
+      "target": "/usr/local/openresty/nginx/conf/generic_conf"
+    },
+    {
+      "source": "../../../src",
+      "target": "/lua/src"
+    },
+    {
+      "source": "../../../nginx_edge.conf",
+      "target": "/usr/local/openresty/nginx/conf/nginx.conf"
+    }
+  ]
+}

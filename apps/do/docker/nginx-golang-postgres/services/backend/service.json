@@ -4,11 +4,14 @@
   "appName": "backend",
   "appType": "bring-your-own",
   "stack": "nginx-golang-postgres",
-  "port": 4002,
+  "port": 4000,
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ]
 }

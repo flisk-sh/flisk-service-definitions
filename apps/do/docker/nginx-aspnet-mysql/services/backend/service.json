@@ -9,7 +9,10 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "ASPNETCORE_URLS": "http://+:8000"

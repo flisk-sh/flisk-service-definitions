@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "frontend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jpsd9u",
+  "stack": "oksskolten",
   "port": 5173,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "server"
+    {
+      "name": "server",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "CHOKIDAR_USEPOLLING": "true",
@@ -41,7 +44,7 @@
     {
       "source": "frontend_node_modules",
       "target": "/app/node_modules",
-      "name": "flisk-crawl-jpsd9u_frontend_node_modules"
+      "name": "oksskolten_frontend_node_modules"
     }
   ]
 }

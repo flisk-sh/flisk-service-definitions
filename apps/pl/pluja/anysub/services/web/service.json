@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "web",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tkqac5",
-  "port": 4001,
+  "stack": "anysub",
+  "port": 3000,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -16,7 +16,7 @@
     "retries": 6,
     "startPeriod": 15
   },
-  "image": "ghcr.io/pluja/anysub:4.4.0",
+  "image": "ghcr.io/pluja/anysub:4.5.0-rc.1",
   "env": {
     "ADDRESS_HEADER": "${ANYSUB_ADDRESS_HEADER:-}",
     "ANYSUB_DATABASE_FILE": "/database/anysub.db",

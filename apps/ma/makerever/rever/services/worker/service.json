@@ -3,14 +3,23 @@
   "schemaVersion": 1,
   "appName": "worker",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dec1ec",
-  "port": 4002,
+  "stack": "rever",
+  "port": 4001,
   "image": "reverfin/rever-api:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc",
-    "minio",
-    "redis"
+    {
+      "name": "db",
+      "condition": "service_started"
+    },
+    {
+      "name": "minio",
+      "condition": "service_started"
+    },
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "container": {

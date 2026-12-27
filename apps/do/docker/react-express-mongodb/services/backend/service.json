@@ -4,11 +4,21 @@
   "appName": "backend",
   "appType": "bring-your-own",
   "stack": "react-express-mongodb",
-  "port": 4001,
+  "port": 3000,
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "mongo"
+    {
+      "name": "mongo",
+      "condition": "service_started"
+    }
+  ],
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "../../../backend",
+      "target": "/usr/src/app"
+    }
   ]
 }

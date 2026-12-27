@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "jotty",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-g97xsd",
-  "port": 4000,
+  "stack": "jotty",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "ghcr.io/fccview/jotty:latest",
   "env": {

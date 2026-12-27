@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "celery-backtest-worker",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wizj7b",
+  "stack": "quantdinger",
   "port": 4000,
   "healthCheck": {
     "command": [
@@ -20,7 +20,10 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "migration"
+    {
+      "name": "migration",
+      "condition": "service_completed_successfully"
+    }
   ],
   "buildArgs": {
     "BASE_IMAGE": "${PYTHON_BASE_IMAGE:-docker.1ms.run/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016}",
@@ -48,7 +51,7 @@
     "CELERY_RESULT_BACKEND": "${CELERY_RESULT_BACKEND:-}",
     "CELERY_RESULT_DB": "1",
     "CELERY_TASKS_ENABLED": "true",
-    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required; run the QuantDinger installer or scripts/bootstrap_env.py before docker compose}@postgres:5432/${POSTGRES_DB:-quantdinger}",
+    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${QD_COMPOSE_INLINE_DB-${POSTGRES_PASSWORD:-}}@postgres:5432/${POSTGRES_DB:-quantdinger}",
     "DB_APPLICATION_NAME": "quantdinger-celery-backtest-worker",
     "DB_IDLE_IN_TRANSACTION_TIMEOUT_MS": "${DB_IDLE_IN_TRANSACTION_TIMEOUT_MS:-60000}",
     "DB_LOCK_TIMEOUT_MS": "${DB_LOCK_TIMEOUT_MS:-10000}",
@@ -104,12 +107,12 @@
     {
       "source": "backend_logs",
       "target": "/app/logs",
-      "name": "flisk-crawl-wizj7b_backend_logs"
+      "name": "quantdinger_backend_logs"
     },
     {
       "source": "backend_data",
       "target": "/app/data",
-      "name": "flisk-crawl-wizj7b_backend_data"
+      "name": "quantdinger_backend_data"
     },
     {
       "source": "../../../.env",

@@ -3,5 +3,5 @@
   "description": "A self hosted virtual browser that runs in docker and uses WebRTC.",
   "repository": "https://github.com/m1k1o/neko",
   "license": "Apache-2.0",
-  "sourceCommit": "4cc7798e89261c1180318995962d21001646eb7d"
+  "sourceCommit": "8b1cebb6a15001f40748206a413976b4273461ab"
 }

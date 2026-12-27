@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "remark",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dfu5ca",
+  "stack": "remark42",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
@@ -11,8 +11,8 @@
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "10m",
-      "max-file": "5"
+      "max-file": "5",
+      "max-size": "10m"
     }
   },
   "secrets": {

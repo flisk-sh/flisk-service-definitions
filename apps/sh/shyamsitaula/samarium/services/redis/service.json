@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-nflh5d",
-  "port": 4001,
+  "stack": "samarium",
+  "port": 6379,
   "image": "redis:alpine",
   "exposeViaProxy": false,
   "restart": "unless-stopped"

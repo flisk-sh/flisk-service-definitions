@@ -4,11 +4,14 @@
   "appName": "web",
   "appType": "bring-your-own",
   "stack": "nginx-flask-mongo",
-  "port": 4002,
+  "port": 80,
   "healthCheckPath": "/",
   "image": "nginx:alpine",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "FLASK_SERVER_ADDR": "backend:9091"

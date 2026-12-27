@@ -3,10 +3,10 @@
   "schemaVersion": 1,
   "appName": "qbittorrent",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hce4rg",
+  "stack": "media-stack",
   "port": 5080,
   "healthCheckPath": "/",
-  "image": "linuxserver/qbittorrent:5.2.4",
+  "image": "linuxserver/qbittorrent:5.3.1",
   "env": {
     "PGID": "1000",
     "PUID": "1000",

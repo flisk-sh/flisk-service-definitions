@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tebxnn",
-  "port": 4002,
+  "stack": "retro-board",
+  "port": 3201,
   "healthCheck": {
     "command": [
       "curl",
@@ -19,8 +19,14 @@
   "image": "retrospected/backend:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "postgres",
-    "redis"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "redis",
+      "condition": "service_healthy"
+    }
   ],
   "logging": {
     "driver": "json-file",

@@ -4,18 +4,14 @@
   "appName": "wordpress",
   "appType": "bring-your-own",
   "stack": "wordpress-mysql",
-  "port": 4001,
+  "port": 80,
   "healthCheckPath": "/",
   "image": "wordpress:latest",
   "env": {
-    "WORDPRESS_DB_HOST": "db-svc",
+    "WORDPRESS_DB_HOST": "db",
     "WORDPRESS_DB_NAME": "wordpress",
+    "WORDPRESS_DB_PASSWORD": "wordpress",
     "WORDPRESS_DB_USER": "wordpress"
-  },
-  "secrets": {
-    "required": [
-      "WORDPRESS_DB_PASSWORD"
-    ]
   },
   "restart": "always",
   "extraPorts": [

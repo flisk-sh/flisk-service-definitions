@@ -20,7 +20,7 @@
 ## Rules
 
 - **No secrets.** Keys such as `*_PASSWORD`, `*_TOKEN`, `*_SECRET`, `*_API_KEY`, or values that look like credentials are rejected. Secret names go in `secrets.required` or `secrets.optional`. Their values stay in the project `.env`.
-- **Ports are unique within an app.** Backends use 4000–5999, frontends 3000–3999, as the schema requires.
+- **Ports are unique within an app** for services Flisk runs itself: backends use 4000–5999, frontends 3000–3999, as the schema requires. A `bring-your-own` service keeps the port its container listens on, so two databases may both say 5432.
 - **`dependsOn` must name a service or stack in the same app.**
 - **Canonical formatting.** Two-space indentation, a trailing newline, and key order as written. `npm run format` fixes this.
 - **Schema changes come from flisk first.** The validator reads the published schema at flisk.sh, so nothing in this repo needs to change when the schema does.

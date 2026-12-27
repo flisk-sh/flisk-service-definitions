@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "angular",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-gutpjd",
-  "port": 4000,
+  "stack": "jwtauthdemo",
+  "port": 80,
   "healthCheckPath": "/",
   "buildContext": "../../../angular",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "api"
+    {
+      "name": "api",
+      "condition": "service_started"
+    }
   ],
   "restart": "always",
   "extraPorts": [

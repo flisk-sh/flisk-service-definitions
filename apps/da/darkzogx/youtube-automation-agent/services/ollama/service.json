@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "ollama",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-rxyaca",
-  "port": 4001,
+  "stack": "youtube-automation-agent",
+  "port": 11434,
   "healthCheckPath": "/",
   "image": "ollama/ollama:latest",
   "restart": "unless-stopped",
@@ -13,15 +13,14 @@
   ],
   "extraPorts": [
     {
-      "port": 11434,
-      "publish": "11434"
+      "port": 11434
     }
   ],
   "volumes": [
     {
       "source": "ollama_models",
       "target": "/root/.ollama",
-      "name": "flisk-crawl-rxyaca_ollama_models"
+      "name": "youtube-automation-agent_ollama_models"
     }
   ]
 }

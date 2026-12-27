@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "nodejs",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-airjrn",
+  "stack": "wordpressify",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "./Dockerfile-nodejs",
   "exposeViaProxy": false,
   "dependsOn": [
-    "webserver"
+    {
+      "name": "webserver",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "PROXY_PORT": "${PROXY_PORT:-3010}",

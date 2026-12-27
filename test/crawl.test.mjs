@@ -30,6 +30,7 @@ test('the crawler replaces a staged app only after validating the new import', a
 case "$1" in
   clone)
     for last; do previous="\${destination-}"; destination="$last"; done
+    mkdir -p "$destination"
     printf '%s\\n' "$previous" > "$destination/source"
     ;;
   -C) printf '%s\\n' '0123456789abcdef0123456789abcdef01234567' ;;

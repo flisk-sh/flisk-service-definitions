@@ -3,5 +3,5 @@
   "description": "Self-hosted infrastructure inventory and operations for homelabs and labs: racks, devices, ports, cables, IPAM, VLANs, WiFi, compute, discovery, monitoring, reports, and topology visualization.",
   "repository": "https://github.com/Kobii-git/rackpad",
   "license": "MIT",
-  "sourceCommit": "a071e03ab3af88ceff56ff3aa8b724b1ee78d5b4"
+  "sourceCommit": "433bda5882b4eb53bff7c758a4b9d932e1d5c412"
 }

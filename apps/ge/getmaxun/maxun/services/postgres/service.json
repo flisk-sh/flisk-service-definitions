@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ljiatf",
+  "stack": "maxun",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -22,6 +22,11 @@
     "POSTGRES_PASSWORD": "${DB_PASSWORD}",
     "POSTGRES_USER": "${DB_USER}"
   },
+  "secrets": {
+    "required": [
+      "DB_PASSWORD"
+    ]
+  },
   "restart": "unless-stopped",
   "extraPorts": [
     {
@@ -33,7 +38,7 @@
     {
       "source": "postgres18_data",
       "target": "/var/lib/postgresql",
-      "name": "flisk-crawl-ljiatf_postgres18_data"
+      "name": "maxun_postgres18_data"
     }
   ]
 }

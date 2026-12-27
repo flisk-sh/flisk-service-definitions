@@ -3,16 +3,16 @@
   "schemaVersion": 1,
   "appName": "subtrackr",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-o2jwys",
-  "port": 4000,
-  "healthCheckPath": "/health",
+  "stack": "subtrackr",
+  "port": 8080,
+  "healthCheckPath": "/healthz",
   "healthCheck": {
     "command": [
-      "wget",
-      "--quiet",
-      "--tries=1",
-      "--spider",
-      "http://localhost:8080/health"
+      "curl",
+      "-fsS",
+      "-o",
+      "/dev/null",
+      "http://localhost:8080/healthz"
     ],
     "interval": 30,
     "timeout": 10,

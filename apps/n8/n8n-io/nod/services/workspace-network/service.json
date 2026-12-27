@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "workspace-network",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qzohsr",
+  "stack": "nod",
   "port": 4002,
   "healthCheck": {
     "command": [

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "database",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7zljma",
-  "port": 4000,
+  "stack": "nestjs-rest-cqrs-example",
+  "port": 3306,
   "healthCheck": {
     "command": [
       "mysqladmin",
@@ -21,12 +21,8 @@
   "image": "mysql:8.4",
   "exposeViaProxy": false,
   "env": {
-    "MYSQL_DATABASE": "nest"
-  },
-  "secrets": {
-    "required": [
-      "MYSQL_ROOT_PASSWORD"
-    ]
+    "MYSQL_DATABASE": "nest",
+    "MYSQL_ROOT_PASSWORD": "test"
   },
   "restart": "unless-stopped",
   "container": {
@@ -49,7 +45,7 @@
     {
       "source": "mysql-data",
       "target": "/var/lib/mysql",
-      "name": "flisk-crawl-7zljma_mysql-data"
+      "name": "nestjs-rest-cqrs-example_mysql-data"
     }
   ]
 }

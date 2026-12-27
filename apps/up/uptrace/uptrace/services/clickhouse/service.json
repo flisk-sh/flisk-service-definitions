@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "clickhouse",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1sovj7",
+  "stack": "uptrace",
   "port": 4000,
   "healthCheck": {
     "command": [
@@ -20,15 +20,11 @@
   "exposeViaProxy": false,
   "env": {
     "CLICKHOUSE_DB": "uptrace",
+    "CLICKHOUSE_PASSWORD": "uptrace",
     "CLICKHOUSE_USER": "uptrace",
     "KEEPER_ID": "1",
     "REPLICA": "replica1",
     "SHARD": "shard1"
-  },
-  "secrets": {
-    "required": [
-      "CLICKHOUSE_PASSWORD"
-    ]
   },
   "restart": "on-failure",
   "container": {
@@ -54,7 +50,7 @@
     {
       "source": "ch_data5",
       "target": "/var/lib/clickhouse",
-      "name": "flisk-crawl-1sovj7_ch_data5"
+      "name": "uptrace_ch_data5"
     },
     {
       "source": "../../../config/clickhouse/config.xml",

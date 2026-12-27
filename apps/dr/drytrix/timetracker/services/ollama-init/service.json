@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "ollama-init",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
+  "stack": "timetracker",
   "port": 4004,
   "image": "ollama/ollama:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "ollama"
+    {
+      "name": "ollama",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "OLLAMA_HOST": "http://ollama:11434"

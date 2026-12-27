@@ -3,10 +3,10 @@
   "schemaVersion": 1,
   "appName": "init",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1qfap2",
+  "stack": "kept",
   "port": 4002,
   "healthCheck": false,
-  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.17}",
   "exposeViaProxy": false,
   "restart": "no",
   "container": {

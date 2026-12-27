@@ -4,7 +4,8 @@
   "appName": "redis",
   "appType": "bring-your-own",
   "stack": "nextcloud-redis-mariadb",
-  "port": 4002,
+  "port": 6379,
   "image": "redis:alpine",
-  "exposeViaProxy": false
+  "exposeViaProxy": false,
+  "restart": "always"
 }

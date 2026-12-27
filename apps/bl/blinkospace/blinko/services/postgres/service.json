@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-49zwp4",
+  "stack": "blinko",
   "port": 5432,
   "healthCheck": {
     "command": [

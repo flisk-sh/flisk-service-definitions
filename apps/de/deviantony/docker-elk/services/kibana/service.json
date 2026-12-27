@@ -5,8 +5,34 @@
   "appType": "bring-your-own",
   "stack": "docker-elk",
   "port": 5601,
-  "dockerfile": "./Dockerfile",
+  "healthCheckPath": "/",
+  "buildContext": "../../../kibana",
+  "dockerfile": "Dockerfile",
   "dependsOn": [
-    "elasticsearch"
+    {
+      "name": "elasticsearch",
+      "condition": "service_started"
+    }
+  ],
+  "buildArgs": {
+    "ELASTIC_VERSION": "${ELASTIC_VERSION}"
+  },
+  "env": {
+    "KIBANA_SYSTEM_PASSWORD": "${KIBANA_SYSTEM_PASSWORD:-}"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 5601,
+      "publish": "5601"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../kibana/config/kibana.yml",
+      "target": "/usr/share/kibana/config/kibana.yml",
+      "readOnly": true,
+      "selinux": "Z"
+    }
   ]
 }

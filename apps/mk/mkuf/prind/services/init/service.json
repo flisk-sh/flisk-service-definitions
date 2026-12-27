@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "init",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4002,
   "image": "busybox:latest",
   "exposeViaProxy": false,

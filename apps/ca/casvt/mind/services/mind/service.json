@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mind",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-cp7xgh",
-  "port": 4000,
+  "stack": "mind",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "mrcas/mind:latest",
   "env": {
@@ -23,7 +23,7 @@
     {
       "source": "mind-db",
       "target": "/app/db",
-      "name": "flisk-crawl-cp7xgh_mind-db"
+      "name": "mind_mind-db"
     }
   ]
 }

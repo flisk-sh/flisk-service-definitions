@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qx8dju",
-  "port": 4002,
+  "stack": "bookorbit",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "${APP_IMAGE?required}",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "APP_URL": "${APP_URL?required}",
@@ -18,6 +21,10 @@
     "DISABLE_LOCAL_AUTH": "${DISABLE_LOCAL_AUTH:-false}",
     "JWT_SECRET": "${JWT_SECRET?required}",
     "LIBRARY_BROWSE_ROOT": "${LIBRARY_BROWSE_ROOT:-}",
+    "MAGIC_LINK_TURNSTILE_HOSTNAME": "${MAGIC_LINK_TURNSTILE_HOSTNAME:-}",
+    "MAGIC_LINK_TURNSTILE_SECRET_KEY": "${MAGIC_LINK_TURNSTILE_SECRET_KEY:-}",
+    "MAGIC_LINK_TURNSTILE_SECRET_KEY_FILE": "${MAGIC_LINK_TURNSTILE_SECRET_KEY_FILE:-}",
+    "MAGIC_LINK_TURNSTILE_SITE_KEY": "${MAGIC_LINK_TURNSTILE_SITE_KEY:-}",
     "NODE_ENV": "production",
     "NODE_MAX_OLD_SPACE_SIZE": "${NODE_MAX_OLD_SPACE_SIZE:-auto}",
     "PGID": "${PGID:-1000}",
@@ -27,6 +34,7 @@
     "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD?required}",
     "POSTGRES_PORT": "${POSTGRES_PORT:-5432}",
     "POSTGRES_USER": "${POSTGRES_USER?required}",
+    "PUBLIC_DEMO": "${PUBLIC_DEMO:-false}",
     "PUID": "${PUID:-1000}",
     "READ_ALOUD_MAX_OUTPUT_BYTES": "${READ_ALOUD_MAX_OUTPUT_BYTES:-21474836480}",
     "READ_ALOUD_WORKER_TOKEN": "${READ_ALOUD_WORKER_TOKEN:-}",

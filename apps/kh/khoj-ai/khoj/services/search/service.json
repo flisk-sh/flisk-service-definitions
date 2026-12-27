@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "search",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-v87o1i",
+  "stack": "khoj",
   "port": 4001,
   "image": "docker.io/searxng/searxng:latest",
   "exposeViaProxy": false,
@@ -14,7 +14,7 @@
     {
       "source": "khoj_search",
       "target": "/etc/searxng",
-      "name": "flisk-crawl-v87o1i_khoj_search"
+      "name": "khoj_khoj_search"
     }
   ]
 }

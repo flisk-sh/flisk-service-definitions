@@ -4,11 +4,14 @@
   "appName": "frontend",
   "appType": "bring-your-own",
   "stack": "traefik-golang",
-  "port": 4001,
+  "port": 80,
   "healthCheckPath": "/",
   "image": "traefik:v3.7",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "container": {
     "command": [

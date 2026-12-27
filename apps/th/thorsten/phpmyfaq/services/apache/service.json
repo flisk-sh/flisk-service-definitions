@@ -3,18 +3,36 @@
   "schemaVersion": 1,
   "appName": "apache",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
+  "stack": "phpmyfaq",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": ".docker/apache/Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "elasticsearch",
-    "mariadb",
-    "opensearch",
-    "pnpm",
-    "postgres",
-    "redis"
+    {
+      "name": "elasticsearch",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "mariadb",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "opensearch",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "pnpm",
+      "condition": "service_completed_successfully"
+    },
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "redis",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "ELASTICSEARCH_BASE_URI": "http://elasticsearch:9200",
@@ -23,17 +41,13 @@
     "PHP_LOG_ERRORS": "On",
     "PMF_DB_HOST": "db",
     "PMF_DB_NAME": "phpmyfaq",
+    "PMF_DB_PASS": "phpmyfaq",
     "PMF_DB_USER": "phpmyfaq",
     "PMF_DISABLE_HTACCESS": "",
     "PMF_ENABLE_UPLOADS": "On",
     "PMF_MEMORY_LIMIT": "2048M",
     "PMF_TIMEZONE": "Europe/Berlin",
     "SEARCH_WAIT_TIMEOUT": "30"
-  },
-  "secrets": {
-    "required": [
-      "PMF_DB_PASS"
-    ]
   },
   "restart": "always",
   "profiles": [

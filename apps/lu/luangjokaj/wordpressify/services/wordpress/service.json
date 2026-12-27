@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "wordpress",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-airjrn",
-  "port": 4002,
+  "stack": "wordpressify",
+  "port": 9000,
   "healthCheck": {
     "command": [
       "test",
@@ -19,18 +19,21 @@
   "dockerfile": "./Dockerfile-wordpress",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_started"
+    }
   ],
   "env": {
-    "WORDPRESS_DB_HOST": "db-svc",
+    "WORDPRESS_DB_HOST": "db",
     "WORDPRESS_DB_NAME": "wordpress",
+    "WORDPRESS_DB_PASSWORD": "root",
     "WORDPRESS_DB_USER": "root",
     "WORDPRESS_DEBUG": "1"
   },
   "secrets": {
     "required": [
-      "WORDPRESS_CONFIG_EXTRA",
-      "WORDPRESS_DB_PASSWORD"
+      "WORDPRESS_CONFIG_EXTRA"
     ]
   },
   "volumes": [

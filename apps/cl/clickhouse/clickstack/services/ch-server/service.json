@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "ch-server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-frmaon",
+  "stack": "clickstack",
   "port": 4001,
   "image": "clickhouse/clickhouse-server:26.10.3.7-alpine",
   "exposeViaProxy": false,

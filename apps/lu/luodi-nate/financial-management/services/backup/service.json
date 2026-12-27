@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "backup",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-noje3l",
+  "stack": "financial-management",
   "port": 4000,
   "healthCheck": {
     "command": [
@@ -19,11 +19,14 @@
   "image": "ghcr.io/luodi-nate/financial-management:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "BACKUP_DIR": "/data/backups",
-    "DB_HOST": "db-svc",
+    "DB_HOST": "db",
     "DB_NAME": "${DB_NAME:-finance}",
     "DB_PASS": "${DB_PASS:?}",
     "DB_PORT": "3306",
@@ -42,7 +45,7 @@
     {
       "source": "backups",
       "target": "/data/backups",
-      "name": "flisk-crawl-noje3l_backups"
+      "name": "financial-management_backups"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "harnessrouter",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ppplsp",
-  "port": 4000,
+  "stack": "harnessrouter",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "harnessrouter/harnessrouter:latest",
   "restart": "unless-stopped",
@@ -20,7 +20,7 @@
     {
       "source": "harnessrouter-data",
       "target": "/data",
-      "name": "flisk-crawl-ppplsp_harnessrouter-data"
+      "name": "harnessrouter_harnessrouter-data"
     }
   ]
 }

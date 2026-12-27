@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "vector",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1sovj7",
+  "stack": "uptrace",
   "port": 4003,
   "image": "timberio/vector:0.28.X-alpine",
   "exposeViaProxy": false,

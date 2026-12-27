@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "voidauth-db",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-twi1db",
+  "stack": "voidauth",
   "port": 5432,
   "healthCheck": {
     "command": [

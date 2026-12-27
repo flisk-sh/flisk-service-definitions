@@ -4,9 +4,55 @@
   "appName": "logstash",
   "appType": "bring-your-own",
   "stack": "docker-elk",
-  "port": 4007,
-  "dockerfile": "./Dockerfile",
+  "port": 5044,
+  "healthCheckPath": "/",
+  "buildContext": "../../../logstash",
+  "dockerfile": "Dockerfile",
   "dependsOn": [
-    "elasticsearch"
+    {
+      "name": "elasticsearch",
+      "condition": "service_started"
+    }
+  ],
+  "buildArgs": {
+    "ELASTIC_VERSION": "${ELASTIC_VERSION}"
+  },
+  "env": {
+    "LOGSTASH_INTERNAL_PASSWORD": "${LOGSTASH_INTERNAL_PASSWORD:-}",
+    "LS_JAVA_OPTS": "-Xms256m -Xmx256m"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 5044,
+      "publish": "5044"
+    },
+    {
+      "port": 50000,
+      "publish": "50000"
+    },
+    {
+      "port": 50000,
+      "publish": "50000",
+      "protocol": "udp"
+    },
+    {
+      "port": 9600,
+      "publish": "9600"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../logstash/config/logstash.yml",
+      "target": "/usr/share/logstash/config/logstash.yml",
+      "readOnly": true,
+      "selinux": "Z"
+    },
+    {
+      "source": "../../../logstash/pipeline",
+      "target": "/usr/share/logstash/pipeline",
+      "readOnly": true,
+      "selinux": "Z"
+    }
   ]
 }

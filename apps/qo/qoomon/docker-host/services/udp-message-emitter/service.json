@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "udp-message-emitter",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmcsof",
+  "stack": "docker-host",
   "port": 4002,
   "image": "alpine",
   "exposeViaProxy": false,
   "dependsOn": [
-    "dockerhost"
+    {
+      "name": "dockerhost",
+      "condition": "service_started"
+    }
   ],
   "container": {
     "command": [

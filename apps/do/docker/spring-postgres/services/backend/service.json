@@ -4,8 +4,17 @@
   "appName": "backend",
   "appType": "bring-your-own",
   "stack": "spring-postgres",
-  "port": 4001,
+  "port": 8080,
   "healthCheckPath": "/",
   "buildContext": "../../../backend",
-  "dockerfile": "Dockerfile"
+  "dockerfile": "Dockerfile",
+  "env": {
+    "POSTGRES_DB": "example"
+  },
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
 }

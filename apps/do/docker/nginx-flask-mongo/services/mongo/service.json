@@ -4,7 +4,7 @@
   "appName": "mongo",
   "appType": "bring-your-own",
   "stack": "nginx-flask-mongo",
-  "port": 4001,
+  "port": 27017,
   "image": "mongo",
   "exposeViaProxy": false
 }

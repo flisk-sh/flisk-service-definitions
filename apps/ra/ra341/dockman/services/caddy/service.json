@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "caddy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-445oag",
+  "stack": "dockman",
   "port": 4000,
   "image": "caddy:alpine",
   "exposeViaProxy": false,
@@ -26,12 +26,12 @@
     {
       "source": "caddy_data",
       "target": "/data",
-      "name": "flisk-crawl-445oag_caddy_data"
+      "name": "dockman_caddy_data"
     },
     {
       "source": "caddy_config",
       "target": "/config",
-      "name": "flisk-crawl-445oag_caddy_config"
+      "name": "dockman_caddy_config"
     }
   ]
 }

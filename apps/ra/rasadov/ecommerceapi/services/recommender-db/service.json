@@ -3,18 +3,14 @@
   "schemaVersion": 1,
   "appName": "recommender-db",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
-  "port": 4011,
+  "stack": "ecommerceapi",
+  "port": 5432,
   "image": "postgres:15",
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "rasadov",
+    "POSTGRES_PASSWORD": "123456",
     "POSTGRES_USER": "rasadov"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
   },
   "restart": "unless-stopped",
   "container": {
@@ -26,7 +22,7 @@
     {
       "source": "recommender_db_data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-wnr3j8_recommender_db_data"
+      "name": "ecommerceapi_recommender_db_data"
     }
   ]
 }

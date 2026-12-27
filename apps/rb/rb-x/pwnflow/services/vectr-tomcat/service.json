@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "vectr-tomcat",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-29lzay",
+  "stack": "pwnflow",
   "port": 4002,
   "image": "securityriskadvisors/vectr_tomcat:9.9.0",
   "exposeViaProxy": false,
   "dependsOn": [
-    "vectr-postgres"
+    {
+      "name": "vectr-postgres",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "envFile": [

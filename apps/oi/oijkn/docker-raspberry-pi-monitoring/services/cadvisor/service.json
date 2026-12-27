@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "cadvisor",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-62sw2s",
-  "port": 4002,
+  "stack": "docker-raspberry-pi-monitoring",
+  "port": 8080,
   "healthCheck": {
     "command": [
       "wget",
@@ -21,8 +21,8 @@
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "10m",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "10m"
     }
   },
   "restart": "unless-stopped",

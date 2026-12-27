@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "manager-agent",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ag4gym",
+  "stack": "swirl",
   "port": 4000,
   "image": "cuigh/socat",
   "exposeViaProxy": false,

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "miniboard",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-4dziwi",
-  "port": 4000,
+  "stack": "miniboard",
+  "port": 8849,
   "healthCheckPath": "/",
   "image": "aceberg/miniboard",
   "env": {

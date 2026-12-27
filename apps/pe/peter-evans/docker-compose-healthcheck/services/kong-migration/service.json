@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "kong-migration",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-cys1d2",
+  "stack": "docker-compose-healthcheck",
   "port": 4001,
   "image": "kong",
   "exposeViaProxy": false,
   "dependsOn": [
-    "kong-database"
+    {
+      "name": "kong-database",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "KONG_DATABASE": "postgres",

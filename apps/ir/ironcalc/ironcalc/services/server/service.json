@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7n79py",
+  "stack": "ironcalc",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",

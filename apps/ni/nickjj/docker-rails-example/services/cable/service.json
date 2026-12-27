@@ -3,14 +3,20 @@
   "schemaVersion": 1,
   "appName": "cable",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-n68pxp",
-  "port": 4005,
+  "stack": "docker-rails-example",
+  "port": 28080,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "postgres",
-    "redis"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    },
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "buildArgs": {
     "APP_UID": "${UID:-1000}",

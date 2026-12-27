@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "swirl",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ag4gym",
-  "port": 4002,
+  "stack": "swirl",
+  "port": 8001,
   "healthCheckPath": "/",
   "image": "cuigh/swirl",
   "env": {

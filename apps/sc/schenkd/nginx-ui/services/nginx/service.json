@@ -4,6 +4,20 @@
   "appName": "nginx",
   "appType": "bring-your-own",
   "stack": "nginx-ui",
-  "port": 4000,
-  "image": "nginx:1.18.0-alpine"
+  "port": 80,
+  "healthCheckPath": "/",
+  "image": "nginx:1.18.0-alpine",
+  "extraPorts": [
+    {
+      "port": 80,
+      "publish": "80"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "nginx",
+      "target": "/etc/nginx",
+      "name": "nginx-ui_nginx"
+    }
+  ]
 }

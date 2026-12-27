@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "blinko-website",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-49zwp4",
-  "port": 4000,
+  "stack": "blinko",
+  "port": 1111,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -20,20 +20,23 @@
   "buildContext": "../../..",
   "dockerfile": "./dockerfile",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "buildArgs": {
     "USE_MIRROR": "true"
   },
   "env": {
     "NEXT_PUBLIC_BASE_URL": "http://localhost:1111",
+    "NEXTAUTH_URL": "http://localhost:1111",
     "NODE_ENV": "production"
   },
   "secrets": {
     "required": [
       "DATABASE_URL",
-      "NEXTAUTH_SECRET",
-      "NEXTAUTH_URL"
+      "NEXTAUTH_SECRET"
     ]
   },
   "restart": "always",

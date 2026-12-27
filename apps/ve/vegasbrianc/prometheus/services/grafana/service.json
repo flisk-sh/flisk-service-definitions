@@ -4,9 +4,37 @@
   "appName": "grafana",
   "appType": "bring-your-own",
   "stack": "prometheus",
-  "port": 4001,
+  "port": 3000,
+  "healthCheckPath": "/",
   "image": "grafana/grafana",
   "dependsOn": [
-    "prometheus"
+    {
+      "name": "prometheus",
+      "condition": "service_started"
+    }
+  ],
+  "restart": "always",
+  "container": {
+    "user": "472"
+  },
+  "envFile": [
+    "../../../grafana/config.monitoring"
+  ],
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "grafana_data",
+      "target": "/var/lib/grafana",
+      "name": "prometheus_grafana_data"
+    },
+    {
+      "source": "../../../grafana/provisioning",
+      "target": "/etc/grafana/provisioning"
+    }
   ]
 }

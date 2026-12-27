@@ -3,10 +3,16 @@
   "schemaVersion": 1,
   "appName": "api",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-39ecd0",
+  "stack": "clean-ts-api",
   "port": 5050,
   "healthCheckPath": "/",
   "image": "node:12",
+  "dependsOn": [
+    {
+      "name": "mongo",
+      "condition": "service_started"
+    }
+  ],
   "env": {
     "MONGO_URL": "mongodb://mongo:27017/clean-node-api"
   },
@@ -31,7 +37,7 @@
   "volumes": [
     {
       "source": "../../../dist",
-      "target": "/usr/src/clean-node-api/dist/"
+      "target": "/usr/src/clean-node-api/dist"
     },
     {
       "source": "../../../package.json",

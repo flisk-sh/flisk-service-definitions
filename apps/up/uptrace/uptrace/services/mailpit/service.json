@@ -3,19 +3,15 @@
   "schemaVersion": 1,
   "appName": "mailpit",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1sovj7",
-  "port": 4006,
+  "stack": "uptrace",
+  "port": 8025,
   "healthCheckPath": "/",
   "image": "axllent/mailpit",
   "env": {
     "MP_DATA_FILE": "/data/mailpit.db",
-    "MP_MAX_MESSAGES": "5000"
-  },
-  "secrets": {
-    "required": [
-      "MP_SMTP_AUTH_ACCEPT_ANY",
-      "MP_SMTP_AUTH_ALLOW_INSECURE"
-    ]
+    "MP_MAX_MESSAGES": "5000",
+    "MP_SMTP_AUTH_ACCEPT_ANY": "1",
+    "MP_SMTP_AUTH_ALLOW_INSECURE": "1"
   },
   "restart": "always",
   "extraPorts": [
@@ -32,7 +28,7 @@
     {
       "source": "mailpit_data",
       "target": "/data",
-      "name": "flisk-crawl-1sovj7_mailpit_data"
+      "name": "uptrace_mailpit_data"
     }
   ]
 }

@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "emails-to-telegram-service",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ambrqg",
+  "stack": "trashemail",
   "port": 4000,
   "buildContext": "../../../EmailsToTelegramService",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "trash-email-service"
+    {
+      "name": "trash-email-service",
+      "condition": "service_started"
+    }
   ],
   "secrets": {
     "required": [

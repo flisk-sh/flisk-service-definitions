@@ -3,18 +3,14 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1sovj7",
+  "stack": "uptrace",
   "port": 5432,
   "image": "postgres:15-alpine",
   "exposeViaProxy": false,
   "env": {
     "PGDATA": "/var/lib/postgresql/data/pgdata",
+    "POSTGRES_PASSWORD": "uptrace",
     "POSTGRES_USER": "uptrace"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
   },
   "restart": "on-failure",
   "extraPorts": [
@@ -27,7 +23,7 @@
     {
       "source": "pg_data",
       "target": "/var/lib/postgresql/data/pgdata",
-      "name": "flisk-crawl-1sovj7_pg_data"
+      "name": "uptrace_pg_data"
     }
   ]
 }

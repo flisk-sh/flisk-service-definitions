@@ -3,14 +3,20 @@
   "schemaVersion": 1,
   "appName": "recommender-sync",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4008,
   "buildContext": "../../..",
   "dockerfile": "docker/services/recommender.dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "kafka",
-    "recommender-db"
+    {
+      "name": "kafka",
+      "condition": "service_started"
+    },
+    {
+      "name": "recommender-db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "INTERACTION_EVENTS_TOPIC": "interaction_events",

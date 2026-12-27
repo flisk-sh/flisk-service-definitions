@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "grafana",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mvn8mv",
-  "port": 4001,
+  "stack": "grafana-mikrotik",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "grafana/grafana:9.0.5",
   "restart": "always",
@@ -20,7 +20,7 @@
   "volumes": [
     {
       "source": "../../../grafana/provisioning",
-      "target": "/etc/grafana/provisioning/"
+      "target": "/etc/grafana/provisioning"
     }
   ]
 }

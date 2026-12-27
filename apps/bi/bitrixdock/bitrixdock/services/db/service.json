@@ -1,0 +1,55 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "bitrixdock",
+  "port": 3306,
+  "healthCheck": {
+    "command": [
+      "mysqladmin",
+      "ping",
+      "-h",
+      "127.0.0.1",
+      "--silent"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 30,
+    "startPeriod": 30
+  },
+  "buildContext": "../../../${DB_SERVER_TYPE:-percona}",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "MYSQL_VERSION": "${MYSQL_VERSION:-8.4}"
+  },
+  "env": {
+    "MYSQL_DATABASE": "${MYSQL_DATABASE}",
+    "MYSQL_USER": "${MYSQL_USER}",
+    "TZ": "Europe/Moscow"
+  },
+  "secrets": {
+    "required": [
+      "MYSQL_PASSWORD",
+      "MYSQL_ROOT_PASSWORD"
+    ]
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3306
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../logs/db",
+      "target": "/var/log/mysql"
+    },
+    {
+      "source": "db",
+      "target": "/var/lib/mysql",
+      "name": "bitrixdock_db"
+    }
+  ]
+}

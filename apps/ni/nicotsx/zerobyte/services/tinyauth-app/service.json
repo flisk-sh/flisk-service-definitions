@@ -3,25 +3,27 @@
   "schemaVersion": 1,
   "appName": "tinyauth-app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zi0mu6",
+  "stack": "zerobyte",
   "port": 4000,
   "image": "ghcr.io/steveiliop56/tinyauth:v5",
   "exposeViaProxy": false,
+  "env": {
+    "TINYAUTH_APPURL": "https://tinyauth.example.com:5557",
+    "TINYAUTH_AUTH_USERSFILE": "/config/users.txt",
+    "TINYAUTH_DATABASE_PATH": "/data/tinyauth.db",
+    "TINYAUTH_LOG_JSON": "true",
+    "TINYAUTH_LOG_LEVEL": "debug",
+    "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_CLIENTID": "zerobyte-test",
+    "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_NAME": "Zerobyte Test",
+    "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_TRUSTEDREDIRECTURIS": "http://localhost:4096/api/auth/sso/callback/test-oidc-register,http://localhost:4096/api/auth/sso/callback/test-oidc-uninvited,http://localhost:4096/api/auth/sso/callback/test-oidc-invited,http://localhost:4096/api/auth/sso/callback/test-oidc-invite-existing,http://localhost:4096/api/auth/sso/callback/test-oidc-existing-member,http://localhost:4096/api/auth/sso/callback/test-oidc-member-link,http://zerobyte-http.example.test:4096/api/auth/sso/callback/test-oidc-member-link,https://zerobyte.example.com:5558/api/auth/sso/callback/test-oidc-proxy",
+    "TINYAUTH_OIDC_PRIVATEKEYPATH": "/data/tinyauth_oidc_key",
+    "TINYAUTH_OIDC_PUBLICKEYPATH": "/data/tinyauth_oidc_key.pub",
+    "TINYAUTH_SERVER_ADDRESS": "0.0.0.0",
+    "TINYAUTH_SERVER_PORT": "3000"
+  },
   "secrets": {
     "required": [
-      "TINYAUTH_APPURL",
-      "TINYAUTH_AUTH_USERSFILE",
-      "TINYAUTH_DATABASE_PATH",
-      "TINYAUTH_LOG_JSON",
-      "TINYAUTH_LOG_LEVEL",
-      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_CLIENTID",
-      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_CLIENTSECRET",
-      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_NAME",
-      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_TRUSTEDREDIRECTURIS",
-      "TINYAUTH_OIDC_PRIVATEKEYPATH",
-      "TINYAUTH_OIDC_PUBLICKEYPATH",
-      "TINYAUTH_SERVER_ADDRESS",
-      "TINYAUTH_SERVER_PORT"
+      "TINYAUTH_OIDC_CLIENTS_ZEROBYTE_CLIENTSECRET"
     ]
   },
   "restart": "unless-stopped",

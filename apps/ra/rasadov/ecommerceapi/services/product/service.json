@@ -3,14 +3,20 @@
   "schemaVersion": 1,
   "appName": "product",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4005,
   "buildContext": "../../..",
   "dockerfile": "docker/services/product.dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "kafka",
-    "product-db"
+    {
+      "name": "kafka",
+      "condition": "service_started"
+    },
+    {
+      "name": "product-db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "DATABASE_URL": "http://product_db:9200",

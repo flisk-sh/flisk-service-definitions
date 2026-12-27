@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "snmp-exporter",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mvn8mv",
-  "port": 4000,
+  "stack": "grafana-mikrotik",
+  "port": 9116,
   "healthCheckPath": "/",
   "image": "prom/snmp-exporter",
   "dependsOn": [
-    "prometheus"
+    {
+      "name": "prometheus",
+      "condition": "service_started"
+    }
   ],
   "restart": "always",
   "container": {
@@ -25,7 +28,7 @@
   "volumes": [
     {
       "source": "../../../snmp",
-      "target": "/etc/snmp_exporter/"
+      "target": "/etc/snmp_exporter"
     }
   ]
 }

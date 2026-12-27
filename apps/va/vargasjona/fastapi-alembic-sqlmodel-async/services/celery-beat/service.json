@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "celery-beat",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-bdpmvj",
-  "port": 4002,
+  "stack": "fastapi-alembic-sqlmodel-async",
+  "port": 4001,
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "redis-server"
+    {
+      "name": "redis-server",
+      "condition": "service_started"
+    }
   ],
   "buildArgs": {
     "INSTALL_DEV": "${INSTALL_DEV-false}"

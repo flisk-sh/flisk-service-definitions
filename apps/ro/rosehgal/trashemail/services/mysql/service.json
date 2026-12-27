@@ -3,17 +3,13 @@
   "schemaVersion": 1,
   "appName": "mysql",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ambrqg",
-  "port": 4002,
+  "stack": "trashemail",
+  "port": 3306,
   "image": "mysql:latest",
   "exposeViaProxy": false,
   "env": {
-    "MYSQL_DATABASE": "trashemail"
-  },
-  "secrets": {
-    "required": [
-      "MYSQL_ROOT_PASSWORD"
-    ]
+    "MYSQL_DATABASE": "trashemail",
+    "MYSQL_ROOT_PASSWORD": "changeme"
   },
   "restart": "always"
 }

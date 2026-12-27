@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "database",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-eozvlb",
-  "port": 4000,
+  "stack": "go-rest-api-example",
+  "port": 27017,
   "healthCheck": {
     "command": [
       "mongosh",

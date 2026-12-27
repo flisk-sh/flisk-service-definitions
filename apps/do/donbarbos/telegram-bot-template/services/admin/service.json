@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "admin",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
+  "stack": "telegram-bot-template",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "./admin/Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "bot"
+    {
+      "name": "bot",
+      "condition": "service_started"
+    }
   ],
   "restart": "always",
   "envFile": [

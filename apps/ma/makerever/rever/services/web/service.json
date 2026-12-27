@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "web",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dec1ec",
-  "port": 4005,
+  "stack": "rever",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "reverfin/rever-frontend:latest",
   "dependsOn": [
-    "api"
+    {
+      "name": "api",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "extraPorts": [

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "new-api",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ghxc8f",
-  "port": 4001,
+  "stack": "new-api",
+  "port": 3000,
   "healthCheckPath": "/api/status",
   "healthCheck": {
     "command": [
@@ -18,8 +18,14 @@
   },
   "image": "calciumion/new-api:latest",
   "dependsOn": [
-    "postgres",
-    "redis"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    },
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "BATCH_UPDATE_ENABLED": "true",
@@ -38,7 +44,8 @@
     "command": [
       "--log-dir",
       "/app/logs"
-    ]
+    ],
+    "stopGracePeriod": "3m"
   },
   "extraPorts": [
     {

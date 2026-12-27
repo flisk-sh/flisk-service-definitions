@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mariadb",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
-  "port": 4008,
+  "stack": "phpmyfaq",
+  "port": 3306,
   "healthCheck": {
     "command": [
       "sh",
@@ -20,14 +20,10 @@
   "exposeViaProxy": false,
   "env": {
     "MYSQL_DATABASE": "phpmyfaq",
+    "MYSQL_PASSWORD": "phpmyfaq",
     "MYSQL_ROOT_HOST": "%",
+    "MYSQL_ROOT_PASSWORD": "iop",
     "MYSQL_USER": "phpmyfaq"
-  },
-  "secrets": {
-    "required": [
-      "MYSQL_PASSWORD",
-      "MYSQL_ROOT_PASSWORD"
-    ]
   },
   "restart": "always",
   "container": {

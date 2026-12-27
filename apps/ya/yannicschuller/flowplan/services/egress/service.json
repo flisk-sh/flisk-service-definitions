@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "egress",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xbpb43",
+  "stack": "flowplan",
   "port": 4001,
   "image": "livekit/egress:v1.15.0",
   "exposeViaProxy": false,
   "dependsOn": [
-    "livekit"
+    {
+      "name": "livekit",
+      "condition": "service_started"
+    }
   ],
   "secrets": {
     "required": [
@@ -28,7 +31,7 @@
     {
       "source": "call-recordings",
       "target": "/out",
-      "name": "flisk-crawl-xbpb43_call-recordings"
+      "name": "flowplan_call-recordings"
     }
   ]
 }

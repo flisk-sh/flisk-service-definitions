@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "moodist",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-musjmg",
-  "port": 4000,
+  "stack": "moodist",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "ghcr.io/remvze/moodist",
   "logging": {

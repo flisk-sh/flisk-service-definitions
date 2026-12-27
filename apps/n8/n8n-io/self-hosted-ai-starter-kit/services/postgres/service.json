@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qkfquh",
+  "stack": "self-hosted-ai-starter-kit",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -29,7 +29,7 @@
     {
       "source": "postgres_storage",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-qkfquh_postgres_storage"
+      "name": "self-hosted-ai-starter-kit_postgres_storage"
     }
   ]
 }

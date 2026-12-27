@@ -8,7 +8,10 @@
   "image": "pihole/pihole:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "dnscrypt-proxy"
+    {
+      "name": "dnscrypt-proxy",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "TZ": "${TIMEZONE}"

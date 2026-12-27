@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-m4f2hq",
+  "stack": "sneakerbot",
   "port": 5900,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "NODE_ENV": "docker"

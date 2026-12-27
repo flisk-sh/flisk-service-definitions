@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-glieo8",
-  "port": 4001,
+  "stack": "docuseal",
+  "port": 3000,
   "healthCheckPath": "/",
   "image": "docuseal/docuseal:latest",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "FORCE_SSL": "${HOST}"

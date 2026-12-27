@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-riqomu",
-  "port": 4001,
+  "stack": "excalidash",
+  "port": 8000,
   "healthCheck": {
     "command": [
       "node",
@@ -20,14 +20,20 @@
   "exposeViaProxy": false,
   "env": {
     "AUTH_MODE": "${AUTH_MODE:-local}",
-    "CSRF_SECRET": "${CSRF_SECRET}",
     "DATABASE_PROVIDER": "sqlite",
     "DATABASE_URL": "file:/app/prisma/dev.db",
     "FILE_UPLOAD_MAX_MB": "${FILE_UPLOAD_MAX_MB:-100}",
-    "JWT_SECRET": "${JWT_SECRET}",
+    "IMPORT_MAX_TOTAL_MB": "${IMPORT_MAX_TOTAL_MB:-512}",
     "NODE_ENV": "production",
     "PORT": "8000",
-    "TRUST_PROXY": "false"
+    "TRUST_PROXY": "false",
+    "UPLOAD_MAX_MB": "${UPLOAD_MAX_MB:-100}"
+  },
+  "secrets": {
+    "required": [
+      "CSRF_SECRET",
+      "JWT_SECRET"
+    ]
   },
   "restart": "unless-stopped",
   "container": {
@@ -37,7 +43,7 @@
     {
       "source": "backend-data",
       "target": "/app/prisma",
-      "name": "flisk-crawl-riqomu_backend-data"
+      "name": "excalidash_backend-data"
     }
   ]
 }

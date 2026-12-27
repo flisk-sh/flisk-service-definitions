@@ -1,0 +1,56 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "research-init",
+  "appType": "bring-your-own",
+  "stack": "quantdinger",
+  "port": 4008,
+  "buildContext": "../../../backend_api_python",
+  "dockerfile": "Dockerfile",
+  "exposeViaProxy": false,
+  "buildArgs": {
+    "BASE_IMAGE": "${PYTHON_BASE_IMAGE:-docker.1ms.run/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016}",
+    "BUILD_REGION": "${BUILD_REGION:-global}",
+    "APP_VERSION": "${APP_VERSION:-}",
+    "GIT_TAG": "${GIT_TAG:-${IMAGE_TAG:-}}"
+  },
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "5m",
+      "max-file": "2"
+    }
+  },
+  "restart": "no",
+  "container": {
+    "entrypoint": [
+      "python",
+      "-B",
+      "/app/app/research/equity_secrets.py"
+    ],
+    "capDrop": [
+      "ALL"
+    ],
+    "readOnly": true,
+    "securityOpt": [
+      "no-new-privileges:true"
+    ]
+  },
+  "volumes": [
+    {
+      "source": "research_token",
+      "target": "/run/research/token",
+      "name": "quantdinger_research_token"
+    },
+    {
+      "source": "research_reader",
+      "target": "/run/research/reader",
+      "name": "quantdinger_research_reader"
+    },
+    {
+      "source": "research_writer",
+      "target": "/run/research/writer",
+      "name": "quantdinger_research_writer"
+    }
+  ]
+}

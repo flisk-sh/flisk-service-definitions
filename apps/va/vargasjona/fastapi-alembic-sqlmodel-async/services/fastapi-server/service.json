@@ -3,10 +3,16 @@
   "schemaVersion": 1,
   "appName": "fastapi-server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-bdpmvj",
-  "port": 4005,
+  "stack": "fastapi-alembic-sqlmodel-async",
+  "port": 8000,
   "image": "jrtec/fastapi-alembic-sqlmodel-async:latest",
   "exposeViaProxy": false,
+  "dependsOn": [
+    {
+      "name": "caddy-reverse-proxy",
+      "condition": "service_started"
+    }
+  ],
   "restart": "always",
   "container": {
     "command": [

@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mailhog",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7z2fgn",
-  "port": 4003,
+  "stack": "bookstack",
+  "port": 8025,
   "healthCheckPath": "/",
   "image": "mailhog/mailhog",
   "extraPorts": [

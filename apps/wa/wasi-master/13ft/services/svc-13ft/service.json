@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "svc-13ft",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-8jakz8",
+  "stack": "svc-13ft",
   "port": 5000,
   "healthCheckPath": "/",
   "image": "ghcr.io/wasi-master/13ft:latest",

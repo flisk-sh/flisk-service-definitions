@@ -3,14 +3,23 @@
   "schemaVersion": 1,
   "appName": "whisper",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-xbpb43",
-  "port": 4005,
+  "stack": "flowplan",
+  "port": 4004,
   "image": "ghcr.io/speaches-ai/speaches:0.8.3-cpu",
   "exposeViaProxy": false,
   "env": {
-    "PRELOAD_MODELS": "[\"${CALLS_WHISPER_MODEL:-Systran/faster-whisper-small}\"]"
+    "FLOWPLAN_WHISPER_MODELS": "${CALLS_WHISPER_MODEL:-Systran/faster-whisper-small} ${CALLS_CAPTION_MODEL:-Systran/faster-whisper-base}",
+    "WHISPER__COMPUTE_TYPE": "int8",
+    "WHISPER__TTL": "-1"
   },
   "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "sh",
+      "-c",
+      "(until curl -sf http://localhost:8000/health >/dev/null; do sleep 2; done; ffmpeg -loglevel error -y -f lavfi -i anullsrc=r=16000:cl=mono -t 1 /tmp/warm.wav; for m in $$FLOWPLAN_WHISPER_MODELS; do curl -sf -X POST \"http://localhost:8000/v1/models/$$m\" >/dev/null || echo \"whisper: could not download $$m\"; curl -sf -o /dev/null -F file=@/tmp/warm.wav -F \"model=$$m\" http://localhost:8000/v1/audio/transcriptions || true; done) & exec uvicorn --factory speaches.main:create_app"
+    ]
+  },
   "profiles": [
     "calls"
   ],
@@ -18,7 +27,7 @@
     {
       "source": "whisper-models",
       "target": "/home/ubuntu/.cache/huggingface/hub",
-      "name": "flisk-crawl-xbpb43_whisper-models"
+      "name": "flowplan_whisper-models"
     }
   ]
 }

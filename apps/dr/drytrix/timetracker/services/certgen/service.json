@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "certgen",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-ilitcu",
+  "stack": "timetracker",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "docker/Dockerfile.certgen",

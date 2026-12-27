@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "redis",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
-  "port": 4007,
+  "stack": "telegram-bot-template",
+  "port": 6379,
   "image": "redis:7-alpine",
   "exposeViaProxy": false,
   "restart": "always",
@@ -22,7 +22,7 @@
     {
       "source": "redis-data",
       "target": "/bitnami/redis/data",
-      "name": "flisk-crawl-dnwqtf_redis-data"
+      "name": "telegram-bot-template_redis-data"
     }
   ]
 }

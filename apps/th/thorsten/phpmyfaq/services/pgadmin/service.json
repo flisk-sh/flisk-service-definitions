@@ -3,18 +3,14 @@
   "schemaVersion": 1,
   "appName": "pgadmin",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
-  "port": 4011,
+  "stack": "phpmyfaq",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "dpage/pgadmin4:8.14.0",
   "env": {
     "PGADMIN_CONFIG_SERVER_MODE": "False",
-    "PGADMIN_DEFAULT_EMAIL": "postgres@phpmyfaq.de"
-  },
-  "secrets": {
-    "required": [
-      "PGADMIN_DEFAULT_PASSWORD"
-    ]
+    "PGADMIN_DEFAULT_EMAIL": "postgres@phpmyfaq.de",
+    "PGADMIN_DEFAULT_PASSWORD": "postgres"
   },
   "restart": "always",
   "profiles": [

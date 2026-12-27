@@ -3,15 +3,24 @@
   "schemaVersion": 1,
   "appName": "payment",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4004,
   "buildContext": "../../..",
   "dockerfile": "docker/services/payment.dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "kafka",
-    "order",
-    "payment-db"
+    {
+      "name": "kafka",
+      "condition": "service_started"
+    },
+    {
+      "name": "order",
+      "condition": "service_started"
+    },
+    {
+      "name": "payment-db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "DODO_API_KEY": "${DODO_API_KEY:-}",

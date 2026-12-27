@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "spoolman",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4011,
   "image": "ghcr.io/donkie/spoolman:latest",
   "exposeViaProxy": false,
@@ -18,7 +18,7 @@
     {
       "source": "spoolman-db",
       "target": "/home/app/.local/share/spoolman",
-      "name": "flisk-crawl-stu9mw_spoolman-db"
+      "name": "prind_spoolman-db"
     }
   ]
 }

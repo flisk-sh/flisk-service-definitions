@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "css",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-6ceau6",
+  "stack": "docker-flask-example",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",

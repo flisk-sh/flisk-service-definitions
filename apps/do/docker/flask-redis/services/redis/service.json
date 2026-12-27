@@ -4,7 +4,7 @@
   "appName": "redis",
   "appType": "bring-your-own",
   "stack": "flask-redis",
-  "port": 4000,
+  "port": 6379,
   "image": "redis:alpine",
   "exposeViaProxy": false,
   "extraPorts": [

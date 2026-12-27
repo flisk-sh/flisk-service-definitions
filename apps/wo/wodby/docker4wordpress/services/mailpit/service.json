@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mailpit",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-py2uya",
-  "port": 4000,
+  "stack": "docker4wordpress",
+  "port": 1025,
   "image": "axllent/mailpit",
   "exposeViaProxy": false
 }

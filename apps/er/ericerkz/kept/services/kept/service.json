@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "kept",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-zbwvzi",
-  "port": 4000,
+  "stack": "kept",
+  "port": 6767,
   "healthCheckPath": "/",
   "image": "ghcr.io/ericerkz/kept:latest",
   "env": {

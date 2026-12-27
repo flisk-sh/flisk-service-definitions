@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import Ajv from 'ajv';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -13,6 +14,12 @@ export const SECRET_KEY_PATTERN = /(SECRET|PASSWORD|PASSWD|TOKEN|API_?KEY|PRIVAT
 // Well-known credential shapes, caught even under an innocent-looking key.
 export const SECRET_VALUE_PATTERN =
   /(-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36,}\b|\bsk-[A-Za-z0-9_-]{20,}\b|\bxox[abprs]-[A-Za-z0-9-]{10,}\b|:\/\/[^/\s:@]+:[^/\s@]+@)/;
+
+// A placeholder such as sk-XXXX is not a key.
+const REAL_CREDENTIAL_PATTERN =
+  /(-----BEGIN [A-Z ]*PRIVATE KEY-----|\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36,}\b|\bsk-(?!X+\b)[A-Za-z0-9_-]{20,}\b|\bxox[abprs]-[A-Za-z0-9-]{10,}\b)/;
+// The crawler once named stacks after its own temporary clone folder.
+const TEMP_STACK_PATTERN = /^flisk-crawl-/;
 
 export const OWNER_PATTERN = /^[a-z0-9][a-z0-9-]{1,38}$/;
 export const APP_PATTERN = /^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$/;
@@ -67,7 +74,40 @@ const MAX_SCHEMA_PATTERN_LENGTH = 500;
 // A quantified group that is itself quantified, such as (a+)+ or (a|b*)*, backtracks without bound.
 const NESTED_QUANTIFIER = /\((?:[^()\\]|\\.)*[+*}](?:[^()\\]|\\.)*\)[+*{]/;
 
-/** Throws when a pattern in a fetched schema could take super-linear time to match. */
+const MATCH_TIME_LIMIT = 200; // milliseconds
+
+/** A match that stops with an error at the time limit, so that no service.json can hang the check. */
+function matchInTime(pattern, value, flags = 'u') {
+  return runInNewContext('new RegExp(pattern, flags).test(value)', { pattern, flags, value }, { timeout: MATCH_TIME_LIMIT });
+}
+
+/** Tries a repeated character the pattern may loop over, then one it cannot accept: the input that makes a bad pattern explode. */
+function explodes(pattern) {
+  if (!NESTED_QUANTIFIER.test(pattern)) return false;
+  const context = { pattern };
+  try {
+    runInNewContext(`const re = new RegExp(pattern);
+      for (let code = 32; code < 127; code++) re.test(String.fromCharCode(code).repeat(40) + '\\u0000');`,
+    context, { timeout: MATCH_TIME_LIMIT });
+    return false;
+  } catch (error) {
+    if (error.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') return true;
+    throw error;
+  }
+}
+
+/** Ajv's regular expressions: a nested quantifier runs under the time limit, everything else as usual. */
+function boundedRegExp(pattern, flags) {
+  if (!NESTED_QUANTIFIER.test(pattern)) return new RegExp(pattern, flags);
+  return {
+    test: (value) => matchInTime(pattern, value, flags),
+    // Ajv shares one object between patterns whose text is the same.
+    toString: () => `/${pattern}/${flags}`,
+  };
+}
+boundedRegExp.code = 'new RegExp';
+
+/** Throws when a pattern in a fetched schema takes exponential time to match. */
 export function assertSafeSchemaPatterns(node, path = '#') {
   if (Array.isArray(node)) {
     node.forEach((item, index) => assertSafeSchemaPatterns(item, `${path}/${index}`));
@@ -78,7 +118,7 @@ export function assertSafeSchemaPatterns(node, path = '#') {
   if (typeof node.pattern === 'string') patterns.push(node.pattern);
   if (node.patternProperties && typeof node.patternProperties === 'object') patterns.push(...Object.keys(node.patternProperties));
   for (const pattern of patterns) {
-    if (pattern.length > MAX_SCHEMA_PATTERN_LENGTH || NESTED_QUANTIFIER.test(pattern)) {
+    if (pattern.length > MAX_SCHEMA_PATTERN_LENGTH || explodes(pattern)) {
       throw new Error(`unsafe regular expression in service schema at ${path}: ${pattern.slice(0, 80)}`);
     }
   }
@@ -91,9 +131,17 @@ export async function createValidator() {
   if (!response.ok) throw new Error(`cannot load service schema from ${SERVICE_SCHEMA_URL}: HTTP ${response.status}`);
   const schema = assertSafeSchemaPatterns(await response.json());
   return {
-    service: new Ajv({ allErrors: true, strict: false }).compile(schema),
+    service: new Ajv({ allErrors: true, strict: false, code: { regExp: boundedRegExp } }).compile(schema),
     knownServiceKeys: new Set(Object.keys(schema.properties)),
   };
+}
+
+/** Every string in a document, with its path. */
+function* strings(node, path = '') {
+  if (typeof node === 'string') yield [path, node];
+  else if (node && typeof node === 'object') {
+    for (const [key, value] of Object.entries(node)) yield* strings(value, path ? `${path}.${key}` : key);
+  }
 }
 
 async function readJsonObject(file, rel, errors) {
@@ -179,6 +227,11 @@ export async function validateApp(rootDir, appRel, validator, { fix = false } = 
         errors.push(`${rel}: params.${key} contains a credential; move it to the project .env`);
       }
     }
+    // Names such as POSTGRES_PASSWORD=postgres are a project's public example; a real credential shape is not, wherever it stands.
+    for (const [path, value] of strings(doc)) {
+      if (REAL_CREDENTIAL_PATTERN.test(value)) errors.push(`${rel}: ${path} contains a credential; move it to the project .env`);
+    }
+    if (TEMP_STACK_PATTERN.test(doc.stack)) errors.push(`${rel}: stack "${doc.stack}" is the name of a temporary folder`);
     for (const key of Object.keys(doc)) {
       if (!validator.knownServiceKeys.has(key)) warnings.push(`${rel}: "${key}" is not in the service schema`);
     }
@@ -192,14 +245,16 @@ export async function validateApp(rootDir, appRel, validator, { fix = false } = 
   for (const { rel, doc } of services) {
     // The schema already reports a non-array value. Only check references in a list.
     const dependencies = Array.isArray(doc.dependsOn) ? doc.dependsOn : [];
-    for (const dep of dependencies) {
+    for (const entry of dependencies) {
+      const dep = entry?.name ?? entry;
       if (dep === doc.appName) {
         errors.push(`${rel}: dependsOn must not reference the service itself`);
       } else if (!names.has(dep) && !stacks.has(dep)) {
         errors.push(`${rel}: dependsOn "${dep}" is not a service or stack in ${appRel}`);
       }
     }
-    if (Number.isInteger(doc.port)) {
+    // Bring-your-own containers each have their own address, so two of them may listen on the same port.
+    if (Number.isInteger(doc.port) && doc.appType !== 'bring-your-own') {
       const owner = portOwners.get(doc.port);
       if (owner) errors.push(`${rel}: port ${doc.port} is already used by ${owner}`);
       else portOwners.set(doc.port, doc.appName);

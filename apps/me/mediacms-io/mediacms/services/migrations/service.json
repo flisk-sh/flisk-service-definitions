@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "migrations",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-gjesfc",
+  "stack": "mediacms",
   "port": 4002,
   "image": "mediacms/mediacms:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc",
-    "redis"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "redis",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
     "ADMIN_EMAIL": "admin@localhost",
@@ -29,7 +35,7 @@
   "volumes": [
     {
       "source": "../../..",
-      "target": "/home/mediacms.io/mediacms/"
+      "target": "/home/mediacms.io/mediacms"
     }
   ]
 }

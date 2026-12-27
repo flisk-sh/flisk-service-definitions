@@ -3,5 +3,5 @@
   "description": "A self-hosted media dashboard unifying Radarr, Sonarr, Prowlarr, Jellyseerr, qBittorrent and TMDb in a single Symfony 8 interface. One search bar across the local library and TMDb, one calendar merging movie and episode releases, one dashboard, one settings page. Single Docker co",
   "repository": "https://github.com/Shoshuo/Prismarr",
   "license": "AGPL-3.0",
-  "sourceCommit": "603274c40ea9599153d53f2070f5dc4801eeec2c"
+  "sourceCommit": "9146edc5a66af91e1d9109e26fa6e45fff1f0ccd"
 }

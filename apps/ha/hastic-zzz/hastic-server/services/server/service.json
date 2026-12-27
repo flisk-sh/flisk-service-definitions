@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-4zju42",
-  "port": 4001,
+  "stack": "hastic-server",
+  "port": 8000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "server/Dockerfile",
@@ -31,7 +31,7 @@
     {
       "source": "data-volume",
       "target": "/var/www/data",
-      "name": "flisk-crawl-4zju42_data-volume"
+      "name": "hastic-server_data-volume"
     }
   ]
 }

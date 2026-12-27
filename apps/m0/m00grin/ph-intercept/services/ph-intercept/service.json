@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "ph-intercept",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qk78rr",
+  "stack": "ph-intercept",
   "port": 4653,
   "healthCheckPath": "/api/2p/status",
   "healthCheck": {
@@ -24,18 +24,22 @@
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "10m",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "10m"
     }
   },
   "env": {
     "BG_IMAGE": "",
     "BG_MODE": "starfield",
-    "BLOCKER_PASSWORD": "${BLOCKER_PASSWORD}",
     "BLOCKER_URL": "http://CHANGE.ME",
     "BLOCKER_VERIFY_SSL": "true",
     "RETURN_URL": "",
     "SKY_PRESET": "summer_triangle"
+  },
+  "secrets": {
+    "required": [
+      "BLOCKER_PASSWORD"
+    ]
   },
   "restart": "unless-stopped",
   "container": {
@@ -63,7 +67,7 @@
     {
       "source": "data",
       "target": "/app/data",
-      "name": "flisk-crawl-qk78rr_data"
+      "name": "ph-intercept_data"
     }
   ]
 }

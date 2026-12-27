@@ -3,18 +3,14 @@
   "schemaVersion": 1,
   "appName": "ddns",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tddjqp",
-  "port": 4000,
+  "stack": "docker-ddns",
+  "port": 53,
   "healthCheckPath": "/",
   "image": "davd/docker-ddns:latest",
   "env": {
     "RECORD_TTL": "60",
+    "SHARED_SECRET": "changeme",
     "ZONE": "example.org"
-  },
-  "secrets": {
-    "required": [
-      "SHARED_SECRET"
-    ]
   },
   "restart": "always",
   "extraPorts": [

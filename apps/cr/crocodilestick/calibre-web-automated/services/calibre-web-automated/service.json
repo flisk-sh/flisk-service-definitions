@@ -3,20 +3,16 @@
   "schemaVersion": 1,
   "appName": "calibre-web-automated",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-jfvaox",
-  "port": 4000,
+  "stack": "calibre-web-automated",
+  "port": 8083,
   "healthCheckPath": "/",
   "image": "crocodilestick/calibre-web-automated:latest",
   "env": {
+    "HARDCOVER_TOKEN": "your_hardcover_api_key_here",
     "NETWORK_SHARE_MODE": "false",
     "PGID": "1000",
     "PUID": "1000",
     "TZ": "Europe/London"
-  },
-  "secrets": {
-    "required": [
-      "HARDCOVER_TOKEN"
-    ]
   },
   "restart": "unless-stopped",
   "extraPorts": [

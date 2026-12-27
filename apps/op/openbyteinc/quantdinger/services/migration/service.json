@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "migration",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wizj7b",
-  "port": 4006,
+  "stack": "quantdinger",
+  "port": 4005,
   "buildContext": "../../../backend_api_python",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
@@ -22,7 +22,7 @@
     }
   },
   "env": {
-    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required; run the QuantDinger installer or scripts/bootstrap_env.py before docker compose}@postgres:5432/${POSTGRES_DB:-quantdinger}",
+    "DATABASE_URL": "postgresql://${POSTGRES_USER:-quantdinger}:${QD_COMPOSE_INLINE_DB-${POSTGRES_PASSWORD:-}}@postgres:5432/${POSTGRES_DB:-quantdinger}",
     "DB_APPLICATION_NAME": "quantdinger-migration",
     "DB_POOL_MAX": "2",
     "DB_POOL_MIN": "1",
@@ -44,12 +44,12 @@
     {
       "source": "backend_logs",
       "target": "/app/logs",
-      "name": "flisk-crawl-wizj7b_backend_logs"
+      "name": "quantdinger_backend_logs"
     },
     {
       "source": "backend_data",
       "target": "/app/data",
-      "name": "flisk-crawl-wizj7b_backend_data"
+      "name": "quantdinger_backend_data"
     },
     {
       "source": "../../../.env",

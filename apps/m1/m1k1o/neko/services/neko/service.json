@@ -3,20 +3,16 @@
   "schemaVersion": 1,
   "appName": "neko",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-uzymuj",
+  "stack": "neko",
   "port": 4000,
   "image": "ghcr.io/m1k1o/neko/firefox:latest",
   "exposeViaProxy": false,
   "env": {
     "NEKO_DESKTOP_SCREEN": "1920x1080@30",
+    "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD": "admin",
+    "NEKO_MEMBER_MULTIUSER_USER_PASSWORD": "neko",
     "NEKO_WEBRTC_EPR": "52000-52100",
     "NEKO_WEBRTC_NAT1TO1": "<your-IP>"
-  },
-  "secrets": {
-    "required": [
-      "NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD",
-      "NEKO_MEMBER_MULTIUSER_USER_PASSWORD"
-    ]
   },
   "restart": "unless-stopped",
   "container": {
@@ -29,6 +25,507 @@
     },
     {
       "port": 52000,
+      "publish": "52000",
+      "protocol": "udp"
+    },
+    {
+      "port": 52001,
+      "publish": "52001",
+      "protocol": "udp"
+    },
+    {
+      "port": 52002,
+      "publish": "52002",
+      "protocol": "udp"
+    },
+    {
+      "port": 52003,
+      "publish": "52003",
+      "protocol": "udp"
+    },
+    {
+      "port": 52004,
+      "publish": "52004",
+      "protocol": "udp"
+    },
+    {
+      "port": 52005,
+      "publish": "52005",
+      "protocol": "udp"
+    },
+    {
+      "port": 52006,
+      "publish": "52006",
+      "protocol": "udp"
+    },
+    {
+      "port": 52007,
+      "publish": "52007",
+      "protocol": "udp"
+    },
+    {
+      "port": 52008,
+      "publish": "52008",
+      "protocol": "udp"
+    },
+    {
+      "port": 52009,
+      "publish": "52009",
+      "protocol": "udp"
+    },
+    {
+      "port": 52010,
+      "publish": "52010",
+      "protocol": "udp"
+    },
+    {
+      "port": 52011,
+      "publish": "52011",
+      "protocol": "udp"
+    },
+    {
+      "port": 52012,
+      "publish": "52012",
+      "protocol": "udp"
+    },
+    {
+      "port": 52013,
+      "publish": "52013",
+      "protocol": "udp"
+    },
+    {
+      "port": 52014,
+      "publish": "52014",
+      "protocol": "udp"
+    },
+    {
+      "port": 52015,
+      "publish": "52015",
+      "protocol": "udp"
+    },
+    {
+      "port": 52016,
+      "publish": "52016",
+      "protocol": "udp"
+    },
+    {
+      "port": 52017,
+      "publish": "52017",
+      "protocol": "udp"
+    },
+    {
+      "port": 52018,
+      "publish": "52018",
+      "protocol": "udp"
+    },
+    {
+      "port": 52019,
+      "publish": "52019",
+      "protocol": "udp"
+    },
+    {
+      "port": 52020,
+      "publish": "52020",
+      "protocol": "udp"
+    },
+    {
+      "port": 52021,
+      "publish": "52021",
+      "protocol": "udp"
+    },
+    {
+      "port": 52022,
+      "publish": "52022",
+      "protocol": "udp"
+    },
+    {
+      "port": 52023,
+      "publish": "52023",
+      "protocol": "udp"
+    },
+    {
+      "port": 52024,
+      "publish": "52024",
+      "protocol": "udp"
+    },
+    {
+      "port": 52025,
+      "publish": "52025",
+      "protocol": "udp"
+    },
+    {
+      "port": 52026,
+      "publish": "52026",
+      "protocol": "udp"
+    },
+    {
+      "port": 52027,
+      "publish": "52027",
+      "protocol": "udp"
+    },
+    {
+      "port": 52028,
+      "publish": "52028",
+      "protocol": "udp"
+    },
+    {
+      "port": 52029,
+      "publish": "52029",
+      "protocol": "udp"
+    },
+    {
+      "port": 52030,
+      "publish": "52030",
+      "protocol": "udp"
+    },
+    {
+      "port": 52031,
+      "publish": "52031",
+      "protocol": "udp"
+    },
+    {
+      "port": 52032,
+      "publish": "52032",
+      "protocol": "udp"
+    },
+    {
+      "port": 52033,
+      "publish": "52033",
+      "protocol": "udp"
+    },
+    {
+      "port": 52034,
+      "publish": "52034",
+      "protocol": "udp"
+    },
+    {
+      "port": 52035,
+      "publish": "52035",
+      "protocol": "udp"
+    },
+    {
+      "port": 52036,
+      "publish": "52036",
+      "protocol": "udp"
+    },
+    {
+      "port": 52037,
+      "publish": "52037",
+      "protocol": "udp"
+    },
+    {
+      "port": 52038,
+      "publish": "52038",
+      "protocol": "udp"
+    },
+    {
+      "port": 52039,
+      "publish": "52039",
+      "protocol": "udp"
+    },
+    {
+      "port": 52040,
+      "publish": "52040",
+      "protocol": "udp"
+    },
+    {
+      "port": 52041,
+      "publish": "52041",
+      "protocol": "udp"
+    },
+    {
+      "port": 52042,
+      "publish": "52042",
+      "protocol": "udp"
+    },
+    {
+      "port": 52043,
+      "publish": "52043",
+      "protocol": "udp"
+    },
+    {
+      "port": 52044,
+      "publish": "52044",
+      "protocol": "udp"
+    },
+    {
+      "port": 52045,
+      "publish": "52045",
+      "protocol": "udp"
+    },
+    {
+      "port": 52046,
+      "publish": "52046",
+      "protocol": "udp"
+    },
+    {
+      "port": 52047,
+      "publish": "52047",
+      "protocol": "udp"
+    },
+    {
+      "port": 52048,
+      "publish": "52048",
+      "protocol": "udp"
+    },
+    {
+      "port": 52049,
+      "publish": "52049",
+      "protocol": "udp"
+    },
+    {
+      "port": 52050,
+      "publish": "52050",
+      "protocol": "udp"
+    },
+    {
+      "port": 52051,
+      "publish": "52051",
+      "protocol": "udp"
+    },
+    {
+      "port": 52052,
+      "publish": "52052",
+      "protocol": "udp"
+    },
+    {
+      "port": 52053,
+      "publish": "52053",
+      "protocol": "udp"
+    },
+    {
+      "port": 52054,
+      "publish": "52054",
+      "protocol": "udp"
+    },
+    {
+      "port": 52055,
+      "publish": "52055",
+      "protocol": "udp"
+    },
+    {
+      "port": 52056,
+      "publish": "52056",
+      "protocol": "udp"
+    },
+    {
+      "port": 52057,
+      "publish": "52057",
+      "protocol": "udp"
+    },
+    {
+      "port": 52058,
+      "publish": "52058",
+      "protocol": "udp"
+    },
+    {
+      "port": 52059,
+      "publish": "52059",
+      "protocol": "udp"
+    },
+    {
+      "port": 52060,
+      "publish": "52060",
+      "protocol": "udp"
+    },
+    {
+      "port": 52061,
+      "publish": "52061",
+      "protocol": "udp"
+    },
+    {
+      "port": 52062,
+      "publish": "52062",
+      "protocol": "udp"
+    },
+    {
+      "port": 52063,
+      "publish": "52063",
+      "protocol": "udp"
+    },
+    {
+      "port": 52064,
+      "publish": "52064",
+      "protocol": "udp"
+    },
+    {
+      "port": 52065,
+      "publish": "52065",
+      "protocol": "udp"
+    },
+    {
+      "port": 52066,
+      "publish": "52066",
+      "protocol": "udp"
+    },
+    {
+      "port": 52067,
+      "publish": "52067",
+      "protocol": "udp"
+    },
+    {
+      "port": 52068,
+      "publish": "52068",
+      "protocol": "udp"
+    },
+    {
+      "port": 52069,
+      "publish": "52069",
+      "protocol": "udp"
+    },
+    {
+      "port": 52070,
+      "publish": "52070",
+      "protocol": "udp"
+    },
+    {
+      "port": 52071,
+      "publish": "52071",
+      "protocol": "udp"
+    },
+    {
+      "port": 52072,
+      "publish": "52072",
+      "protocol": "udp"
+    },
+    {
+      "port": 52073,
+      "publish": "52073",
+      "protocol": "udp"
+    },
+    {
+      "port": 52074,
+      "publish": "52074",
+      "protocol": "udp"
+    },
+    {
+      "port": 52075,
+      "publish": "52075",
+      "protocol": "udp"
+    },
+    {
+      "port": 52076,
+      "publish": "52076",
+      "protocol": "udp"
+    },
+    {
+      "port": 52077,
+      "publish": "52077",
+      "protocol": "udp"
+    },
+    {
+      "port": 52078,
+      "publish": "52078",
+      "protocol": "udp"
+    },
+    {
+      "port": 52079,
+      "publish": "52079",
+      "protocol": "udp"
+    },
+    {
+      "port": 52080,
+      "publish": "52080",
+      "protocol": "udp"
+    },
+    {
+      "port": 52081,
+      "publish": "52081",
+      "protocol": "udp"
+    },
+    {
+      "port": 52082,
+      "publish": "52082",
+      "protocol": "udp"
+    },
+    {
+      "port": 52083,
+      "publish": "52083",
+      "protocol": "udp"
+    },
+    {
+      "port": 52084,
+      "publish": "52084",
+      "protocol": "udp"
+    },
+    {
+      "port": 52085,
+      "publish": "52085",
+      "protocol": "udp"
+    },
+    {
+      "port": 52086,
+      "publish": "52086",
+      "protocol": "udp"
+    },
+    {
+      "port": 52087,
+      "publish": "52087",
+      "protocol": "udp"
+    },
+    {
+      "port": 52088,
+      "publish": "52088",
+      "protocol": "udp"
+    },
+    {
+      "port": 52089,
+      "publish": "52089",
+      "protocol": "udp"
+    },
+    {
+      "port": 52090,
+      "publish": "52090",
+      "protocol": "udp"
+    },
+    {
+      "port": 52091,
+      "publish": "52091",
+      "protocol": "udp"
+    },
+    {
+      "port": 52092,
+      "publish": "52092",
+      "protocol": "udp"
+    },
+    {
+      "port": 52093,
+      "publish": "52093",
+      "protocol": "udp"
+    },
+    {
+      "port": 52094,
+      "publish": "52094",
+      "protocol": "udp"
+    },
+    {
+      "port": 52095,
+      "publish": "52095",
+      "protocol": "udp"
+    },
+    {
+      "port": 52096,
+      "publish": "52096",
+      "protocol": "udp"
+    },
+    {
+      "port": 52097,
+      "publish": "52097",
+      "protocol": "udp"
+    },
+    {
+      "port": 52098,
+      "publish": "52098",
+      "protocol": "udp"
+    },
+    {
+      "port": 52099,
+      "publish": "52099",
+      "protocol": "udp"
+    },
+    {
+      "port": 52100,
+      "publish": "52100",
       "protocol": "udp"
     }
   ]

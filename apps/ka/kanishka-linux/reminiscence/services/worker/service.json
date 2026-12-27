@@ -3,22 +3,33 @@
   "schemaVersion": 1,
   "appName": "worker",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-sjtjht",
-  "port": 4000,
+  "stack": "reminiscence",
+  "port": 4001,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile.worker",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc",
-    "redis",
-    "web"
+    {
+      "name": "db",
+      "condition": "service_started"
+    },
+    {
+      "name": "redis",
+      "condition": "service_started"
+    },
+    {
+      "name": "web",
+      "condition": "service_started"
+    }
   ],
   "container": {
     "command": [
       "bash",
       "-c",
-      "celery -A reminiscence worker --loglevel=info -c 4"
-    ]
+      "celery -A reminiscence worker --loglevel=info -c 4 --max-tasks-per-child 20"
+    ],
+    "init": true,
+    "shmSize": "1gb"
   },
   "envFile": [
     "../../../docker.env"
@@ -26,15 +37,15 @@
   "volumes": [
     {
       "source": "../../../static",
-      "target": "/usr/src/reminiscence/static/"
+      "target": "/usr/src/reminiscence/static"
     },
     {
       "source": "../../../archive",
-      "target": "/usr/src/reminiscence/archive/"
+      "target": "/usr/src/reminiscence/archive"
     },
     {
       "source": "../../../logs",
-      "target": "/usr/src/reminiscence/logs/"
+      "target": "/usr/src/reminiscence/logs"
     }
   ]
 }

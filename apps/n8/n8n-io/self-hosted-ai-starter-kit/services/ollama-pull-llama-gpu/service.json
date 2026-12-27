@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "ollama-pull-llama-gpu",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qkfquh",
+  "stack": "self-hosted-ai-starter-kit",
   "port": 4002,
   "image": "ollama/ollama:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "ollama-gpu"
+    {
+      "name": "ollama-gpu",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "OLLAMA_HOST": "ollama:11434"
@@ -29,7 +32,7 @@
     {
       "source": "ollama_storage",
       "target": "/root/.ollama",
-      "name": "flisk-crawl-qkfquh_ollama_storage"
+      "name": "self-hosted-ai-starter-kit_ollama_storage"
     }
   ]
 }

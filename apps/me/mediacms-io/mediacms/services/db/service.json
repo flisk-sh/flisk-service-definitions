@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "mediacms",
+  "port": 5432,
+  "healthCheck": {
+    "command": [
+      "sh",
+      "-c",
+      "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"
+    ],
+    "interval": 10,
+    "timeout": 5,
+    "retries": 5
+  },
+  "image": "postgres:17.2-alpine",
+  "exposeViaProxy": false,
+  "env": {
+    "POSTGRES_DB": "mediacms",
+    "POSTGRES_PASSWORD": "mediacms",
+    "POSTGRES_USER": "mediacms",
+    "TZ": "Europe/London"
+  },
+  "restart": "always"
+}

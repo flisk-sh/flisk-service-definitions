@@ -4,7 +4,7 @@
   "appName": "portainer",
   "appType": "bring-your-own",
   "stack": "portainer",
-  "port": 4000,
+  "port": 9000,
   "healthCheckPath": "/",
   "image": "portainer/portainer-ce:alpine",
   "restart": "always",

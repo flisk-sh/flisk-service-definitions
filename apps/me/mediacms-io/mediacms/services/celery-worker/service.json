@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "celery-worker",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-gjesfc",
+  "stack": "mediacms",
   "port": 4001,
   "image": "mediacms/mediacms:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "migrations"
+    {
+      "name": "migrations",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "ENABLE_CELERY_BEAT": "no",
@@ -24,7 +27,7 @@
   "volumes": [
     {
       "source": "../../..",
-      "target": "/home/mediacms.io/mediacms/"
+      "target": "/home/mediacms.io/mediacms"
     }
   ]
 }

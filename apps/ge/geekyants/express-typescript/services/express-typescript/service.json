@@ -3,22 +3,18 @@
   "schemaVersion": 1,
   "appName": "express-typescript",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-gwprba",
+  "stack": "express-typescript",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "local.Dockerfile",
   "exposeViaProxy": false,
   "env": {
     "GOOGLE_ID": "",
+    "GOOGLE_SECRET": "",
     "MONGOOSE_URL": "mongodb://mongo:27017/typescript_mongoose",
-    "REDIS_QUEUE_HOST": "redis"
-  },
-  "secrets": {
-    "required": [
-      "GOOGLE_SECRET",
-      "TWITTER_KEY",
-      "TWITTER_SECRET"
-    ]
+    "REDIS_QUEUE_HOST": "redis",
+    "TWITTER_KEY": "",
+    "TWITTER_SECRET": ""
   },
   "container": {
     "command": [
@@ -27,9 +23,6 @@
       "npm install && npm run dev"
     ]
   },
-  "envFile": [
-    "../../../.flisk/.env.import"
-  ],
   "extraPorts": [
     {
       "port": 4040,
@@ -43,7 +36,7 @@
   "volumes": [
     {
       "source": "../../..",
-      "target": "/usr/src/app/"
+      "target": "/usr/src/app"
     }
   ]
 }

@@ -5,9 +5,51 @@
   "appType": "bring-your-own",
   "stack": "elasticsearch-logstash-kibana",
   "port": 4001,
-  "image": "logstash:7.16.1",
+  "image": "logstash:9.5.5",
   "exposeViaProxy": false,
   "dependsOn": [
-    "elasticsearch"
+    {
+      "name": "elasticsearch",
+      "condition": "service_started"
+    }
+  ],
+  "env": {
+    "LS_JAVA_OPTS": "-Xms512m -Xmx512m"
+  },
+  "container": {
+    "command": [
+      "logstash",
+      "-f",
+      "/usr/share/logstash/pipeline/logstash-nginx.config"
+    ]
+  },
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "5000"
+    },
+    {
+      "port": 5000,
+      "publish": "5000",
+      "protocol": "udp"
+    },
+    {
+      "port": 5044,
+      "publish": "5044"
+    },
+    {
+      "port": 9600,
+      "publish": "9600"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../logstash/pipeline/logstash-nginx.config",
+      "target": "/usr/share/logstash/pipeline/logstash-nginx.config"
+    },
+    {
+      "source": "../../../logstash/nginx.log",
+      "target": "/home/nginx.log"
+    }
   ]
 }

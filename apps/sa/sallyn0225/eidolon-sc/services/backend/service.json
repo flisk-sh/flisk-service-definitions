@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-safpkw",
+  "stack": "eidolon-sc",
   "port": 4000,
   "buildContext": "../../../backend",
   "dockerfile": "Dockerfile",
@@ -24,7 +24,7 @@
     {
       "source": "eidolon-data",
       "target": "/data",
-      "name": "flisk-crawl-safpkw_eidolon-data"
+      "name": "eidolon-sc_eidolon-data"
     },
     {
       "source": "../../../characters",

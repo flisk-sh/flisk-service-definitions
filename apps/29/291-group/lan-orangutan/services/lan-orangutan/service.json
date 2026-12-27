@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "lan-orangutan",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tbhmhi",
-  "port": 4000,
+  "stack": "lan-orangutan",
+  "port": 291,
   "healthCheck": {
     "command": [
       "wget",

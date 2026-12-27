@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "ollama",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dec1ec",
-  "port": 4007,
+  "stack": "rever",
+  "port": 11434,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -34,7 +34,7 @@
     {
       "source": "ollama_data",
       "target": "/root/.ollama",
-      "name": "flisk-crawl-dec1ec_ollama_data"
+      "name": "rever_ollama_data"
     }
   ]
 }

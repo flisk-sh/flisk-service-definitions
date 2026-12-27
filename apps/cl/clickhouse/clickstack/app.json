@@ -3,5 +3,5 @@
   "description": "Resolve production issues, fast. An open source observability platform unifying session replays, logs, metrics, traces and errors powered by ClickHouse and OpenTelemetry.",
   "repository": "https://github.com/ClickHouse/ClickStack",
   "license": "MIT",
-  "sourceCommit": "c3c0f6bbc971573fecbd84ad68fbaf5c2bfec2ea"
+  "sourceCommit": "0a6d5c844bc94d9d938f61492c5787068bc54b89"
 }

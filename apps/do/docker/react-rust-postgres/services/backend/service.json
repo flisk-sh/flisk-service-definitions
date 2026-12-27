@@ -9,12 +9,15 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "ADDRESS": "0.0.0.0:8000",
     "PG_DBNAME": "postgres",
-    "PG_HOST": "db-svc",
+    "PG_HOST": "db",
     "PG_USER": "postgres",
     "RUST_LOG": "debug"
   },

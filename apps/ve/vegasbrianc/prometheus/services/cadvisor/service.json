@@ -4,6 +4,14 @@
   "appName": "cadvisor",
   "appType": "bring-your-own",
   "stack": "prometheus",
-  "port": 4000,
-  "image": "gcr.io/cadvisor/cadvisor"
+  "port": 8080,
+  "healthCheckPath": "/",
+  "image": "gcr.io/cadvisor/cadvisor",
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 8080,
+      "publish": "8080"
+    }
+  ]
 }

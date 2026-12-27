@@ -4,7 +4,24 @@
   "appName": "grafana",
   "appType": "bring-your-own",
   "stack": "prometheus-grafana",
-  "port": 4000,
+  "port": 3000,
   "healthCheckPath": "/",
-  "image": "grafana/grafana"
+  "image": "grafana/grafana",
+  "env": {
+    "GF_SECURITY_ADMIN_PASSWORD": "grafana",
+    "GF_SECURITY_ADMIN_USER": "admin"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "3000"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../grafana",
+      "target": "/etc/grafana/provisioning/datasources"
+    }
+  ]
 }

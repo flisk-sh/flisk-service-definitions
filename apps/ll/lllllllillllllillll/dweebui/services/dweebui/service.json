@@ -3,17 +3,13 @@
   "schemaVersion": 1,
   "appName": "dweebui",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-4lsijd",
-  "port": 4000,
+  "stack": "dweebui",
+  "port": 8000,
   "healthCheckPath": "/",
   "image": "lllllllillllllillll/dweebui:v0.60",
   "env": {
-    "PORT": "8000"
-  },
-  "secrets": {
-    "required": [
-      "SECRET"
-    ]
+    "PORT": "8000",
+    "SECRET": "MrWiskers"
   },
   "restart": "unless-stopped",
   "extraPorts": [
@@ -26,7 +22,7 @@
     {
       "source": "dweebui",
       "target": "/app/config",
-      "name": "flisk-crawl-4lsijd_dweebui"
+      "name": "dweebui_dweebui"
     }
   ]
 }

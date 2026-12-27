@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "kubero",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-twnerq",
-  "port": 4000,
+  "stack": "kubero",
+  "port": 2000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
@@ -12,12 +12,8 @@
     "VERSION": "Local-Build"
   },
   "env": {
-    "KUBERO_NAMESPACE": "kubero"
-  },
-  "secrets": {
-    "required": [
-      "KUBERO_SESSION_KEY"
-    ]
+    "KUBERO_NAMESPACE": "kubero",
+    "KUBERO_SESSION_KEY": "randomString"
   },
   "envFile": [
     "../../../server/.env"

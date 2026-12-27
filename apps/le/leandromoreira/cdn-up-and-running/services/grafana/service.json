@@ -4,6 +4,31 @@
   "appName": "grafana",
   "appType": "bring-your-own",
   "stack": "cdn-up-and-running",
-  "port": 4000,
-  "image": "grafana/grafana:latest"
+  "port": 3000,
+  "healthCheckPath": "/",
+  "image": "grafana/grafana:latest",
+  "dependsOn": [
+    {
+      "name": "prometheus",
+      "condition": "service_started"
+    }
+  ],
+  "env": {
+    "GF_SECURITY_ADMIN_PASSWORD": "admin",
+    "GF_SECURITY_ADMIN_USER": "admin",
+    "GF_USERS_ALLOW_SIGN_UP": "false"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 3000,
+      "publish": "9091"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data/grafana",
+      "target": "/var/lib/grafana"
+    }
+  ]
 }

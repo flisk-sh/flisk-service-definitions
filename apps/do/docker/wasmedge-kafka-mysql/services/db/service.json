@@ -1,0 +1,13 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "wasmedge-kafka-mysql",
+  "port": 3306,
+  "image": "mariadb:11.8",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_ROOT_PASSWORD": "whalehello"
+  }
+}

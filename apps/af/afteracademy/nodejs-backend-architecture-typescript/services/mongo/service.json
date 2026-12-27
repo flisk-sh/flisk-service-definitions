@@ -4,6 +4,52 @@
   "appName": "mongo",
   "appType": "bring-your-own",
   "stack": "nodejs-backend-architecture-typescript",
-  "port": 4001,
-  "image": "mongo:8.3.2"
+  "port": 27017,
+  "healthCheck": {
+    "command": [
+      "mongosh",
+      "--quiet",
+      "-u",
+      "${MONGO_INITDB_ROOT_USERNAME}",
+      "-p",
+      "${MONGO_INITDB_ROOT_PASSWORD}",
+      "--authenticationDatabase",
+      "admin",
+      "--eval",
+      "db.runCommand({ ping: 1 }).ok"
+    ],
+    "interval": 30,
+    "timeout": 5,
+    "retries": 3,
+    "startPeriod": 20
+  },
+  "image": "mongo:8.3.2",
+  "exposeViaProxy": false,
+  "restart": "unless-stopped",
+  "container": {
+    "command": [
+      "mongod",
+      "--bind_ip_all"
+    ]
+  },
+  "envFile": [
+    "../../../.env"
+  ],
+  "extraPorts": [
+    {
+      "port": 27017
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../addons/init-mongo.js",
+      "target": "/docker-entrypoint-initdb.d/init-mongo.js",
+      "readOnly": true
+    },
+    {
+      "source": "dbdata",
+      "target": "/data/db",
+      "name": "nodejs-backend-architecture-typescript_dbdata"
+    }
+  ]
 }

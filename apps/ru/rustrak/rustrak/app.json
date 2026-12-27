@@ -3,5 +3,5 @@
   "description": "Self-hosted, open-source Sentry alternative in Rust. Error tracking, performance, logs and AI agent traces in one small container that works with the Sentry SDKs. SQLite or PostgreSQL.",
   "repository": "https://github.com/rustrak/rustrak",
   "license": "AGPL-3.0",
-  "sourceCommit": "5b05edb78b0622f2a3a6f18e34b5f3d85d2990b1"
+  "sourceCommit": "547926eb968b32c23ccc7d80598c6e487a5fc5c9"
 }

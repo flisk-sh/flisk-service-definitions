@@ -3,5 +3,5 @@
   "description": "Twitch VOD and Live Stream archiving platform. Includes a rendered and real-time chat for each archive.",
   "repository": "https://github.com/Zibbp/ganymede",
   "license": "GPL-3.0",
-  "sourceCommit": "6b61cf9ba47242c00ddad39f21f412dd2ba319bc"
+  "sourceCommit": "8395e97ef65b01f32e42f2f3938cbfa277eada85"
 }

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "hortusfox-web",
+  "port": 3306,
+  "image": "mariadb",
+  "exposeViaProxy": false,
+  "env": {
+    "MARIADB_DATABASE": "hortusfox",
+    "MARIADB_PASSWORD": "password",
+    "MARIADB_USER": "user"
+  },
+  "secrets": {
+    "required": [
+      "MARIADB_ROOT_PASSWORD"
+    ]
+  },
+  "restart": "always",
+  "extraPorts": [
+    {
+      "port": 3306,
+      "publish": "3306"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "db_data",
+      "target": "/var/lib/mysql",
+      "name": "hortusfox-web_db_data"
+    }
+  ]
+}

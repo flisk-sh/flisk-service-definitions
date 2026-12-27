@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "memcached",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hhi4xd",
-  "port": 4000,
+  "stack": "bitrixdock",
+  "port": 11211,
   "image": "memcached:latest",
   "exposeViaProxy": false,
   "env": {

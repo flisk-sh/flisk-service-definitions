@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "mgt",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-2xtuxz",
-  "port": 4006,
+  "stack": "safeline",
+  "port": 1443,
   "healthCheckPath": "/",
   "healthCheck": {
     "command": [
@@ -15,14 +15,20 @@
   },
   "image": "${IMAGE_PREFIX}/safeline-mgt${REGION}${ARCH_SUFFIX}${RELEASE}:${IMAGE_TAG:?image tag required}",
   "dependsOn": [
-    "fvm",
-    "postgres"
+    {
+      "name": "fvm",
+      "condition": "service_started"
+    },
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "100m",
-      "max-file": "5"
+      "max-file": "5",
+      "max-size": "100m"
     }
   },
   "env": {

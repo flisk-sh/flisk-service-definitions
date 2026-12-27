@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "workspace",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qzohsr",
+  "stack": "nod",
   "port": 4001,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile.workspace",
   "exposeViaProxy": false,
   "dependsOn": [
-    "workspace-network"
+    {
+      "name": "workspace-network",
+      "condition": "service_healthy"
+    }
   ],
   "restart": "unless-stopped",
   "container": {

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "seonaut",
+  "port": 3306,
+  "image": "mysql:8.4",
+  "exposeViaProxy": false,
+  "env": {
+    "MYSQL_DATABASE": "seonaut",
+    "MYSQL_PASSWORD": "seonaut",
+    "MYSQL_ROOT_PASSWORD": "root",
+    "MYSQL_USER": "seonaut"
+  }
+}

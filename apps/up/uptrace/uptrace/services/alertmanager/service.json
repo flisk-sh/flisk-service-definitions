@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "alertmanager",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1sovj7",
-  "port": 4004,
+  "stack": "uptrace",
+  "port": 9093,
   "healthCheckPath": "/",
   "image": "prom/alertmanager:v0.24.0",
   "restart": "on-failure",
@@ -28,7 +28,7 @@
     {
       "source": "alertmanager_data",
       "target": "/alertmanager",
-      "name": "flisk-crawl-1sovj7_alertmanager_data"
+      "name": "uptrace_alertmanager_data"
     }
   ]
 }

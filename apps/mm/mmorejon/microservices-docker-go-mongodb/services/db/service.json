@@ -1,0 +1,16 @@
+{
+  "$schema": "https://flisk.sh/schema.service.json",
+  "schemaVersion": 1,
+  "appName": "db",
+  "appType": "bring-your-own",
+  "stack": "microservices-docker-go-mongodb",
+  "port": 27017,
+  "image": "mongo:4.2.23",
+  "exposeViaProxy": false,
+  "volumes": [
+    {
+      "source": "../../../backup",
+      "target": "/backup"
+    }
+  ]
+}

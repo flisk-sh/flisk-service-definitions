@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "prometheus",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-62sw2s",
-  "port": 4001,
+  "stack": "docker-raspberry-pi-monitoring",
+  "port": 9090,
   "healthCheck": {
     "command": [
       "wget",
@@ -20,14 +20,20 @@
   "image": "prom/prometheus:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "cadvisor",
-    "node-exporter"
+    {
+      "name": "cadvisor",
+      "condition": "service_started"
+    },
+    {
+      "name": "node-exporter",
+      "condition": "service_started"
+    }
   ],
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "10m",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "10m"
     }
   },
   "restart": "unless-stopped",
@@ -46,11 +52,11 @@
     {
       "source": "prometheus-data",
       "target": "/prometheus",
-      "name": "flisk-crawl-62sw2s_prometheus-data"
+      "name": "docker-raspberry-pi-monitoring_prometheus-data"
     },
     {
       "source": "../../../prometheus",
-      "target": "/etc/prometheus/"
+      "target": "/etc/prometheus"
     }
   ]
 }

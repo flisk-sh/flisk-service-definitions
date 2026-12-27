@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "nginx",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mtehvg",
+  "stack": "wordpress-nginx-docker",
   "port": 4000,
   "image": "nginx:1",
   "exposeViaProxy": false,
   "dependsOn": [
-    "wordpress"
+    {
+      "name": "wordpress",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "envFile": [

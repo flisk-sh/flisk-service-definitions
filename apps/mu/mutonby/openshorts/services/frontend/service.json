@@ -3,19 +3,22 @@
   "schemaVersion": 1,
   "appName": "frontend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mwokeg",
+  "stack": "openshorts",
   "port": 5173,
   "healthCheckPath": "/",
   "buildContext": "../../../dashboard",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "restart": "unless-stopped",
   "extraPorts": [
     {
       "port": 5173,
-      "publish": "5175"
+      "publish": "${BIND_ADDRESS:-127.0.0.1}:5175"
     }
   ],
   "volumes": [

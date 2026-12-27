@@ -3,16 +3,16 @@
   "schemaVersion": 1,
   "appName": "telegram-stremio",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-hlkidw",
-  "port": 4000,
+  "stack": "telegram-stremio",
+  "port": 8000,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "1m",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "1m"
     }
   },
   "restart": "unless-stopped",

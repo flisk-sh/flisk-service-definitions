@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "node",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-0srnpl",
+  "stack": "vue-koa-demo",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "mysql"
+    {
+      "name": "mysql",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "DB_URL": "mysql"

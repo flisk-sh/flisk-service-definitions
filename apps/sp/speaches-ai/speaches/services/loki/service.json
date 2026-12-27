@@ -1,9 +1,0 @@
-{
-  "$schema": "https://flisk.sh/schema.service.json",
-  "schemaVersion": 1,
-  "appName": "loki",
-  "appType": "bring-your-own",
-  "stack": "speaches",
-  "port": 4001,
-  "image": "grafana/loki:3.5.5"
-}

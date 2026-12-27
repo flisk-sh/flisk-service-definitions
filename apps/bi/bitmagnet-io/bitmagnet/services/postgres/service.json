@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
+  "stack": "bitmagnet",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -18,12 +18,8 @@
   "exposeViaProxy": false,
   "env": {
     "PGUSER": "postgres",
-    "POSTGRES_DB": "bitmagnet"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_PASSWORD"
-    ]
+    "POSTGRES_DB": "bitmagnet",
+    "POSTGRES_PASSWORD": "postgres"
   },
   "restart": "unless-stopped",
   "container": {

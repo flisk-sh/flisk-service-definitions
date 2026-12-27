@@ -3,16 +3,26 @@
   "schemaVersion": 1,
   "appName": "php",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-f8oc4k",
+  "stack": "linkace",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "./resources/docker/dockerfiles/development.Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc",
-    "meilisearch"
+    {
+      "name": "db",
+      "condition": "service_started"
+    },
+    {
+      "name": "meilisearch",
+      "condition": "service_started"
+    }
   ],
   "volumes": [
+    {
+      "source": "../../..",
+      "target": "/app"
+    },
     {
       "source": "../../../resources/docker/php/php-dev.ini",
       "target": "/usr/local/etc/php/conf.d/php.ini",

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "composer",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
+  "stack": "phpmyfaq",
   "port": 4001,
   "image": "composer:2.11.3",
   "exposeViaProxy": false,

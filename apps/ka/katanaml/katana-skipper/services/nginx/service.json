@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "nginx",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mataig",
-  "port": 4007,
+  "stack": "katana-skipper",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "nginx:latest",
   "dependsOn": [
-    "api"
+    {
+      "name": "api",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {

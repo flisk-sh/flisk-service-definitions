@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-qx8dju",
+  "stack": "bookorbit",
   "port": 4000,
   "healthCheck": {
     "command": [
@@ -16,7 +16,7 @@
     "retries": 10,
     "startPeriod": 20
   },
-  "image": "pgvector/pgvector:pg18",
+  "image": "pgvector/pgvector:pg18-trixie",
   "exposeViaProxy": false,
   "env": {
     "PGDATA": "/var/lib/postgresql/data/pgdata",

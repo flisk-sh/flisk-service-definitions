@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "recommender-train",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4009,
   "buildContext": "../../..",
   "dockerfile": "docker/services/recommender.dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "recommender-db"
+    {
+      "name": "recommender-db",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "ARTIFACTS_LOCAL_PATH": "/app/artifacts"
@@ -31,7 +34,7 @@
     {
       "source": "recommender_artifacts",
       "target": "/app/artifacts",
-      "name": "flisk-crawl-wnr3j8_recommender_artifacts"
+      "name": "ecommerceapi_recommender_artifacts"
     }
   ]
 }

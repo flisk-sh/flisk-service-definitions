@@ -3,10 +3,16 @@
   "schemaVersion": 1,
   "appName": "frontend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-fs8ny4",
+  "stack": "ownphotos",
   "port": 4001,
   "image": "guysoft/ownphotos-frontend:dev",
   "exposeViaProxy": false,
+  "dependsOn": [
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
+  ],
   "env": {
     "BACKEND_HOST": "localhost:3000"
   }

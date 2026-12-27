@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "ownphotos-db",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-fs8ny4",
+  "stack": "ownphotos",
   "port": 5432,
   "image": "postgres",
   "exposeViaProxy": false,
@@ -20,7 +20,7 @@
     {
       "source": "ownphotos-data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-fs8ny4_ownphotos-data"
+      "name": "ownphotos_ownphotos-data"
     }
   ]
 }

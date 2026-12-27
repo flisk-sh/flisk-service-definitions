@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "shard03-b",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7afp25",
-  "port": 4001,
+  "stack": "mongodb-cluster-docker-compose",
+  "port": 27017,
   "image": "mongo:latest",
   "exposeViaProxy": false,
   "restart": "always",
@@ -26,12 +26,12 @@
     {
       "source": "mongodb_cluster_shard03_b_db",
       "target": "/data/db",
-      "name": "flisk-crawl-7afp25_mongodb_cluster_shard03_b_db"
+      "name": "mongodb-cluster-docker-compose_mongodb_cluster_shard03_b_db"
     },
     {
       "source": "mongodb_cluster_shard03_b_config",
       "target": "/data/configdb",
-      "name": "flisk-crawl-7afp25_mongodb_cluster_shard03_b_config"
+      "name": "mongodb-cluster-docker-compose_mongodb_cluster_shard03_b_config"
     }
   ]
 }

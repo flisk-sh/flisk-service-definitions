@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "opensearch",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
+  "stack": "phpmyfaq",
   "port": 4004,
   "healthCheck": {
     "command": [

@@ -3,5 +3,5 @@
   "description": "Backup automation for self-hosters. Built on top of restic",
   "repository": "https://github.com/nicotsx/zerobyte",
   "license": "AGPL-3.0",
-  "sourceCommit": "723cfa2c45a1c2a10efb72883a188eb93f2cc342"
+  "sourceCommit": "fe1b6e313881e51feb2758194abbbc8e752ed454"
 }

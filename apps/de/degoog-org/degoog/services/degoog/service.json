@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "degoog",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5fz1qy",
+  "stack": "degoog",
   "port": 4444,
   "healthCheckPath": "/",
   "image": "ghcr.io/degoog-org/degoog:latest",

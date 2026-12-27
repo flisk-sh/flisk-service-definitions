@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "grafana",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-62sw2s",
-  "port": 4000,
+  "stack": "docker-raspberry-pi-monitoring",
+  "port": 3000,
   "healthCheckPath": "/api/health",
   "healthCheck": {
     "command": [
@@ -20,13 +20,16 @@
   },
   "image": "grafana/grafana:latest",
   "dependsOn": [
-    "prometheus"
+    {
+      "name": "prometheus",
+      "condition": "service_started"
+    }
   ],
   "logging": {
     "driver": "json-file",
     "options": {
-      "max-size": "10m",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "10m"
     }
   },
   "restart": "unless-stopped",
@@ -46,7 +49,7 @@
     {
       "source": "grafana-data",
       "target": "/var/lib/grafana",
-      "name": "flisk-crawl-62sw2s_grafana-data"
+      "name": "docker-raspberry-pi-monitoring_grafana-data"
     },
     {
       "source": "../../../grafana/provisioning",

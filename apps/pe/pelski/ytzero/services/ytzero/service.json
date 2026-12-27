@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "ytzero",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5bx7nw",
-  "port": 4000,
+  "stack": "ytzero",
+  "port": 3001,
   "healthCheckPath": "/",
   "image": "ghcr.io/pelski/ytzero:latest",
   "env": {

@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "kept",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1qfap2",
-  "port": 4004,
+  "stack": "kept",
+  "port": 8080,
   "healthCheckPath": "/",
-  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.11}",
+  "image": "${KEPT_IMAGE:-ghcr.io/keptinventory/kept:1.14.17}",
   "dependsOn": [
-    "db-svc",
-    "migrate"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "migrate",
+      "condition": "service_completed_successfully"
+    }
   ],
   "env": {
     "KEPT_ALLOW_DOWNGRADE": "${KEPT_ALLOW_DOWNGRADE:-}",
@@ -34,7 +40,7 @@
     "KEPT_BARCODE_LOOKUP": "${KEPT_BARCODE_LOOKUP:-}",
     "KEPT_DB_APP_PASSWORD_FILE": "/config/database/kept_app",
     "KEPT_DB_AUTH_PASSWORD_FILE": "/config/database/kept_auth",
-    "KEPT_DB_OWNER_PASSWORD_FILE": "/run/kept-owner/kept_owner",
+    "KEPT_DB_OWNER_PASSWORD_FILE": "/owner/kept_owner",
     "KEPT_DB_SYSTEM_PASSWORD_FILE": "/config/database/kept_system",
     "KEPT_EMBEDDINGS": "${KEPT_EMBEDDINGS:-}",
     "KEPT_EXTRA_ADDRESSES": "${KEPT_EXTRA_ADDRESSES:-}",
@@ -95,7 +101,8 @@
     ],
     "tmpfs": [
       "/tmp"
-    ]
+    ],
+    "stopGracePeriod": "40s"
   },
   "extraPorts": [
     {
@@ -116,7 +123,7 @@
     },
     {
       "source": "kept-owner",
-      "target": "/run/kept-owner",
+      "target": "/owner",
       "readOnly": true,
       "name": "kept_kept-owner"
     }

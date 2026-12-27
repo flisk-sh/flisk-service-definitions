@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "renderer",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mwokeg",
-  "port": 4000,
-  "healthCheckPath": "/",
+  "stack": "openshorts",
+  "port": 3100,
   "buildContext": "../../..",
   "dockerfile": "render-service/Dockerfile",
+  "exposeViaProxy": false,
   "dependsOn": [
-    "backend"
+    {
+      "name": "backend",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "OUTPUT_DIR": "/output",
@@ -17,12 +20,6 @@
     "REMOTION_BUNDLE_PATH": "/app/remotion"
   },
   "restart": "unless-stopped",
-  "extraPorts": [
-    {
-      "port": 3100,
-      "publish": "3100"
-    }
-  ],
   "volumes": [
     {
       "source": "../../../output",

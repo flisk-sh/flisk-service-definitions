@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tteidq",
+  "stack": "astroluma",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "mongodb"
+    {
+      "name": "mongodb",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "MONGODB_URI": "mongodb://127.0.0.1:27017/astroluma",
@@ -26,12 +29,12 @@
     {
       "source": "uploads_data",
       "target": "/app/storage/uploads",
-      "name": "flisk-crawl-tteidq_uploads_data"
+      "name": "astroluma_uploads_data"
     },
     {
       "source": "uploads_app",
       "target": "/app/storage/apps",
-      "name": "flisk-crawl-tteidq_uploads_app"
+      "name": "astroluma_uploads_app"
     }
   ]
 }

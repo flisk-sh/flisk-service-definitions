@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "meilisearch",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yra3vt",
+  "stack": "linkwarden",
   "port": 4000,
   "image": "getmeili/meilisearch:v1.13.3",
   "exposeViaProxy": false,

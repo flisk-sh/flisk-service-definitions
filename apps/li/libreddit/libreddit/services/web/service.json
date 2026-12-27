@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "web",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-e9vbuv",
-  "port": 4000,
+  "stack": "libreddit",
+  "port": 8080,
   "healthCheckPath": "/settings",
   "healthCheck": {
     "command": [

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "gluetun",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-5nwifn",
+  "stack": "bitmagnet",
   "port": 4001,
   "image": "qmcgaw/gluetun:latest",
   "exposeViaProxy": false,

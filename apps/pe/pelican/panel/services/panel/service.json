@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "panel",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-r1fiku",
+  "stack": "panel",
   "port": 4000,
   "buildContext": "../../..",
   "dockerfile": "Dockerfile",
@@ -36,17 +36,17 @@
     {
       "source": "pelican-data",
       "target": "/pelican-data",
-      "name": "flisk-crawl-r1fiku_pelican-data"
+      "name": "panel_pelican-data"
     },
     {
       "source": "pelican-logs",
       "target": "/var/www/html/storage/logs",
-      "name": "flisk-crawl-r1fiku_pelican-logs"
+      "name": "panel_pelican-logs"
     },
     {
       "source": "pelican-plugins",
       "target": "/var/www/html/plugins",
-      "name": "flisk-crawl-r1fiku_pelican-plugins"
+      "name": "panel_pelican-plugins"
     }
   ]
 }

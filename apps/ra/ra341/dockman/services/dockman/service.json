@@ -3,22 +3,27 @@
   "schemaVersion": 1,
   "appName": "dockman",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-445oag",
-  "port": 4002,
+  "stack": "dockman",
+  "port": 8866,
   "healthCheckPath": "/",
   "buildContext": "../../..",
   "dockerfile": "pkg/docker/Dockerfile",
   "dependsOn": [
-    "pocket-id"
+    {
+      "name": "pocket-id",
+      "condition": "service_started"
+    }
   ],
+  "env": {
+    "DOCKMAN_AUTH_ENABLE": "true",
+    "DOCKMAN_AUTH_OIDC_ENABLE": "true",
+    "DOCKMAN_AUTH_OIDC_ISSUER": "https://localhost",
+    "DOCKMAN_AUTH_OIDC_REDIRECT_URL": "http://localhost:8866/api/auth/login/oidc/callback"
+  },
   "secrets": {
     "required": [
-      "DOCKMAN_AUTH_ENABLE",
       "DOCKMAN_AUTH_OIDC_CLIENT_ID",
       "DOCKMAN_AUTH_OIDC_CLIENT_SECRET",
-      "DOCKMAN_AUTH_OIDC_ENABLE",
-      "DOCKMAN_AUTH_OIDC_ISSUER",
-      "DOCKMAN_AUTH_OIDC_REDIRECT_URL",
       "DOCKMAN_COMPOSE_ROOT"
     ]
   },

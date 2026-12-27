@@ -3,14 +3,20 @@
   "schemaVersion": 1,
   "appName": "bot",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
+  "stack": "telegram-bot-template",
   "port": 4001,
   "buildContext": "../../..",
   "dockerfile": "./Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "pgbouncer",
-    "redis"
+    {
+      "name": "pgbouncer",
+      "condition": "service_started"
+    },
+    {
+      "name": "redis",
+      "condition": "service_started"
+    }
   ],
   "restart": "always",
   "envFile": [

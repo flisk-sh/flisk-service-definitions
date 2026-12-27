@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "kong-database",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-cys1d2",
+  "stack": "docker-compose-healthcheck",
   "port": 5432,
   "healthCheck": {
     "command": [
@@ -19,11 +19,7 @@
   "exposeViaProxy": false,
   "env": {
     "POSTGRES_DB": "kong",
+    "POSTGRES_HOST_AUTH_METHOD": "trust",
     "POSTGRES_USER": "kong"
-  },
-  "secrets": {
-    "required": [
-      "POSTGRES_HOST_AUTH_METHOD"
-    ]
   }
 }

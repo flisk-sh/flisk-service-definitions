@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "buggregator",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-f8oc4k",
-  "port": 4002,
+  "stack": "linkace",
+  "port": 8000,
   "healthCheckPath": "/",
   "image": "ghcr.io/buggregator/server:latest",
   "dependsOn": [
-    "php"
+    {
+      "name": "php",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {

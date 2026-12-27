@@ -3,17 +3,25 @@
   "schemaVersion": 1,
   "appName": "grafana",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
+  "stack": "telegram-bot-template",
   "port": 4002,
   "image": "grafana/grafana:8.5.22",
   "exposeViaProxy": false,
   "dependsOn": [
-    "prometheus"
+    {
+      "name": "prometheus",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "GF_INSTALL_PLUGINS": "grafana-clock-panel",
     "GF_SECURITY_ADMIN_PASSWORD": "${GRAFANA_ADMIN_PASSWORD}",
     "GF_SECURITY_ADMIN_USER": "${GRAFANA_ADMIN_USER}"
+  },
+  "secrets": {
+    "required": [
+      "GRAFANA_ADMIN_PASSWORD"
+    ]
   },
   "restart": "always",
   "container": {
@@ -38,7 +46,7 @@
     {
       "source": "grafana-data",
       "target": "/var/lib/grafana",
-      "name": "flisk-crawl-dnwqtf_grafana-data"
+      "name": "telegram-bot-template_grafana-data"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "base",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-wnr3j8",
+  "stack": "ecommerceapi",
   "port": 4001,
   "buildContext": "../../..",
   "dockerfile": "docker/base.dockerfile",

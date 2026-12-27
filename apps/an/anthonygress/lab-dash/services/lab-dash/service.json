@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "lab-dash",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yaosof",
-  "port": 4000,
+  "stack": "lab-dash",
+  "port": 2022,
   "healthCheckPath": "/",
   "image": "ghcr.io/anthonygress/lab-dash:latest",
   "secrets": {

@@ -9,7 +9,10 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "mongo"
+    {
+      "name": "mongo",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "FLASK_SERVER_PORT": "9091"

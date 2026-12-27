@@ -3,5 +3,5 @@
   "description": "📊 A minimalist, self-hosted WakaTime-compatible backend for coding statistics",
   "repository": "https://github.com/muety/wakapi",
   "license": "MIT",
-  "sourceCommit": "3466e6d1c2aebfbb26d2ccedf18a38cdb024ba08"
+  "sourceCommit": "30110245619c03c277a5cdb53b152bde9b507e8c"
 }

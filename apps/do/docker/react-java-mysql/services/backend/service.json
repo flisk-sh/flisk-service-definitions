@@ -9,10 +9,13 @@
   "dockerfile": "Dockerfile",
   "exposeViaProxy": false,
   "dependsOn": [
-    "db-svc"
+    {
+      "name": "db",
+      "condition": "service_healthy"
+    }
   ],
   "env": {
-    "MYSQL_HOST": "db-svc"
+    "MYSQL_HOST": "db"
   },
   "restart": "always"
 }

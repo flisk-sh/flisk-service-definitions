@@ -3,19 +3,25 @@
   "schemaVersion": 1,
   "appName": "cron",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1hmwd5",
+  "stack": "taxhacker",
   "port": 4000,
   "image": "ghcr.io/vas3k/taxhacker:latest",
   "exposeViaProxy": false,
   "dependsOn": [
-    "app",
-    "postgres"
+    {
+      "name": "app",
+      "condition": "service_started"
+    },
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "logging": {
     "driver": "local",
     "options": {
-      "max-size": "100M",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "100M"
     }
   },
   "env": {

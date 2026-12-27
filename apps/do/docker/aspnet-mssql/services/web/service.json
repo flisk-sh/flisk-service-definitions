@@ -4,7 +4,7 @@
   "appName": "web",
   "appType": "bring-your-own",
   "stack": "aspnet-mssql",
-  "port": 4001,
+  "port": 8080,
   "healthCheckPath": "/",
   "buildContext": "../../../app/aspnetapp",
   "dockerfile": "Dockerfile",

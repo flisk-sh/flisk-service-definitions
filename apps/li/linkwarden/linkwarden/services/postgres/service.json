@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-yra3vt",
+  "stack": "linkwarden",
   "port": 5432,
   "image": "postgres:16-alpine",
   "exposeViaProxy": false,

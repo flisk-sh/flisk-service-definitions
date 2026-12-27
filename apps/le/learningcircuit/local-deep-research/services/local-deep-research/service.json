@@ -3,13 +3,19 @@
   "schemaVersion": 1,
   "appName": "local-deep-research",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-beofga",
+  "stack": "local-deep-research",
   "port": 5000,
   "healthCheckPath": "/",
   "image": "localdeepresearch/local-deep-research:latest",
   "dependsOn": [
-    "ollama",
-    "searxng"
+    {
+      "name": "ollama",
+      "condition": "service_healthy"
+    },
+    {
+      "name": "searxng",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "LDR_DATA_DIR": "/data",
@@ -54,12 +60,12 @@
     {
       "source": "ldr_data",
       "target": "/data",
-      "name": "flisk-crawl-beofga_ldr_data"
+      "name": "local-deep-research_ldr_data"
     },
     {
       "source": "ldr_scripts",
       "target": "/scripts",
-      "name": "flisk-crawl-beofga_ldr_scripts"
+      "name": "local-deep-research_ldr_scripts"
     }
   ]
 }

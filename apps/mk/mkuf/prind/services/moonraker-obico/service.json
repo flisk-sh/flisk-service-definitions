@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "moonraker-obico",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-stu9mw",
+  "stack": "prind",
   "port": 4007,
   "image": "ghcr.io/thespaghettidetective/moonraker-obico:latest",
   "exposeViaProxy": false,
@@ -19,7 +19,7 @@
     {
       "source": "log",
       "target": "/opt/printer_data/logs",
-      "name": "flisk-crawl-stu9mw_log"
+      "name": "prind_log"
     }
   ]
 }

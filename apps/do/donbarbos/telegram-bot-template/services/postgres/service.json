@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "postgres",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-dnwqtf",
+  "stack": "telegram-bot-template",
   "port": 5432,
   "image": "postgres:14-alpine",
   "exposeViaProxy": false,
@@ -13,6 +13,11 @@
     "POSTGRES_PASSWORD": "${DB_PASS}",
     "POSTGRES_USER": "${DB_USER}"
   },
+  "secrets": {
+    "required": [
+      "DB_PASS"
+    ]
+  },
   "restart": "always",
   "envFile": [
     "../../../.env"
@@ -21,7 +26,7 @@
     {
       "source": "postgres-data",
       "target": "/var/lib/postgresql/data",
-      "name": "flisk-crawl-dnwqtf_postgres-data"
+      "name": "telegram-bot-template_postgres-data"
     }
   ]
 }

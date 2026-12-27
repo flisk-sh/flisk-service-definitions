@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "pgadmin",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-tebxnn",
-  "port": 4003,
+  "stack": "retro-board",
+  "port": 80,
   "healthCheckPath": "/",
   "image": "dpage/pgadmin4:latest",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_healthy"
+    }
   ],
   "logging": {
     "driver": "json-file",
@@ -17,12 +20,8 @@
     }
   },
   "env": {
-    "PGADMIN_DEFAULT_EMAIL": "admin@admin.com"
-  },
-  "secrets": {
-    "required": [
-      "PGADMIN_DEFAULT_PASSWORD"
-    ]
+    "PGADMIN_DEFAULT_EMAIL": "admin@admin.com",
+    "PGADMIN_DEFAULT_PASSWORD": "admin"
   },
   "restart": "unless-stopped",
   "extraPorts": [
@@ -35,7 +34,7 @@
     {
       "source": "pgadmin",
       "target": "/var/lib/pgadmin",
-      "name": "flisk-crawl-tebxnn_pgadmin"
+      "name": "retro-board_pgadmin"
     }
   ]
 }

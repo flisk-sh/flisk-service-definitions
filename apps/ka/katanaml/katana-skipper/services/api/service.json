@@ -3,13 +3,16 @@
   "schemaVersion": 1,
   "appName": "api",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mataig",
-  "port": 4008,
+  "stack": "katana-skipper",
+  "port": 8000,
   "healthCheckPath": "/",
   "buildContext": "../../../api",
   "dockerfile": "Dockerfile",
   "dependsOn": [
-    "rabbitmq"
+    {
+      "name": "rabbitmq",
+      "condition": "service_started"
+    }
   ],
   "env": {
     "BOSTON_ENABLED": "y",

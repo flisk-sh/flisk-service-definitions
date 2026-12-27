@@ -4,7 +4,15 @@
   "appName": "mongo",
   "appType": "bring-your-own",
   "stack": "react-express-mongodb",
-  "port": 4000,
-  "image": "mongo:4.2.0",
-  "exposeViaProxy": false
+  "port": 27017,
+  "image": "mongo:8.0",
+  "exposeViaProxy": false,
+  "restart": "always",
+  "volumes": [
+    {
+      "source": "mongo_data",
+      "target": "/data/db",
+      "name": "react-express-mongodb_mongo_data"
+    }
+  ]
 }

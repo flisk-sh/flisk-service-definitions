@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "caddy-reverse-proxy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-bdpmvj",
+  "stack": "fastapi-alembic-sqlmodel-async",
   "port": 4000,
   "image": "caddy:alpine",
   "exposeViaProxy": false,
@@ -40,12 +40,12 @@
     {
       "source": "caddy_data",
       "target": "/data",
-      "name": "flisk-crawl-bdpmvj_caddy_data"
+      "name": "fastapi-alembic-sqlmodel-async_caddy_data"
     },
     {
       "source": "caddy_config",
       "target": "/config",
-      "name": "flisk-crawl-bdpmvj_caddy_config"
+      "name": "fastapi-alembic-sqlmodel-async_caddy_config"
     }
   ]
 }

@@ -3,18 +3,21 @@
   "schemaVersion": 1,
   "appName": "app",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-1hmwd5",
-  "port": 4001,
+  "stack": "taxhacker",
+  "port": 7331,
   "healthCheckPath": "/",
   "image": "ghcr.io/vas3k/taxhacker:latest",
   "dependsOn": [
-    "postgres"
+    {
+      "name": "postgres",
+      "condition": "service_started"
+    }
   ],
   "logging": {
     "driver": "local",
     "options": {
-      "max-size": "100M",
-      "max-file": "3"
+      "max-file": "3",
+      "max-size": "100M"
     }
   },
   "env": {

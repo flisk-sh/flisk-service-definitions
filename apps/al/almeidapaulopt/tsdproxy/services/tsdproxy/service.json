@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "tsdproxy",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-a4bboa",
+  "stack": "tsdproxy",
   "port": 4000,
   "image": "almeidapaulopt/tsdproxy:latest",
   "exposeViaProxy": false,
@@ -12,7 +12,7 @@
     {
       "source": "datadir",
       "target": "/data",
-      "name": "flisk-crawl-a4bboa_datadir"
+      "name": "tsdproxy_datadir"
     }
   ]
 }

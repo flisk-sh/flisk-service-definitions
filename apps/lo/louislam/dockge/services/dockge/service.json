@@ -4,6 +4,23 @@
   "appName": "dockge",
   "appType": "bring-your-own",
   "stack": "dockge",
-  "port": 4000,
-  "dockerfile": "./Dockerfile"
+  "port": 5001,
+  "healthCheckPath": "/",
+  "image": "louislam/dockge:1",
+  "env": {
+    "DOCKGE_STACKS_DIR": "/opt/stacks"
+  },
+  "restart": "unless-stopped",
+  "extraPorts": [
+    {
+      "port": 5001,
+      "publish": "5001"
+    }
+  ],
+  "volumes": [
+    {
+      "source": "../../../data",
+      "target": "/app/data"
+    }
+  ]
 }

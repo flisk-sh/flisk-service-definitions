@@ -3,5 +3,5 @@
   "description": "Docker-based Drupal stack",
   "repository": "https://github.com/wodby/docker4drupal",
   "license": "MIT",
-  "sourceCommit": "a33066de1bef176bee6eaccbcf46c81b572a0659"
+  "sourceCommit": "17fd9e8d37db03474fad7fa4fea362bcc4ef6bd9"
 }

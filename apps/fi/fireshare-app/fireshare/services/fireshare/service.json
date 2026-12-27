@@ -3,11 +3,12 @@
   "schemaVersion": 1,
   "appName": "fireshare",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-l7wmj5",
+  "stack": "fireshare",
   "port": 4000,
-  "healthCheckPath": "/",
   "image": "shaneisrael/fireshare:latest",
+  "exposeViaProxy": false,
   "env": {
+    "ADMIN_PASSWORD": "admin",
     "ADMIN_USERNAME": "admin",
     "DOMAIN": "",
     "ENABLE_TRANSCODING": "false",
@@ -17,15 +18,14 @@
     "THUMBNAIL_VIDEO_LOCATION": "0",
     "TRANSCODE_GPU": "false"
   },
-  "secrets": {
-    "required": [
-      "ADMIN_PASSWORD"
-    ]
-  },
   "extraPorts": [
     {
       "port": 80,
       "publish": "8080"
+    },
+    {
+      "port": 1935,
+      "publish": "1935"
     }
   ],
   "volumes": [

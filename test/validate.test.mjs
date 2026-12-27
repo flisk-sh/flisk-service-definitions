@@ -90,9 +90,13 @@ const cases = {
     'orders-api': service('orders-api'),
     'billing-api': service('billing-api', { stack: 'billing' }),
   }), /port 4000 is already used by/],
+  'real token in env': [withApp({ 'orders-api': service('orders-api', { env: { NAME: `ghp_${'a'.repeat(36)}` } }) }), /credential/],
+  'real key in a start command': [withApp({ 'orders-api': service('orders-api', { appType: 'bring-your-own', image: 'api:1', container: { command: ['--key', `sk-${'a1'.repeat(12)}`] } }) }), /container\.command\.1 contains a credential/],
+  'stack named after the temporary clone': [withApp({ 'orders-api': service('orders-api', { stack: 'flisk-crawl-ab12cd' }) }), /flisk-crawl/],
+  'unknown dependsOn object': [withApp({ 'orders-api': service('orders-api', { dependsOn: [{ name: 'ghost-api', condition: 'service_healthy' }] }) }), /dependsOn "ghost-api" is not a service or stack/],
   'self dependency': [withApp({ 'orders-api': service('orders-api', { dependsOn: ['orders-api'] }) }), /must not reference the service itself/],
   'unknown dependsOn': [withApp({ 'orders-api': service('orders-api', { dependsOn: ['ghost-api'] }) }), /dependsOn "ghost-api" is not a service or stack/],
-  'worker without nats': [withApp({ 'orders-worker': service('orders-worker', { appType: 'worker', port: 4001, featuresEnabled: [] }) }), /\/featuresEnabled must contain at least 1 valid item/],
+  'worker without nats': [withApp({ 'orders-worker': service('orders-worker', { appType: 'worker', port: 4001 }) }), /must have required property 'featuresEnabled'/],
   'app name mismatch': [{ [APP]: { 'app.json': appJson('other-co', 'orders-platform'), 'services/orders-api/service.json': service('orders-api') } }, /name "@other-co\/orders-platform" must be "@orders-co\/orders-platform"/],
   'wrong shard': [{ 'apps/zz/orders-co/orders-platform': { 'app.json': appJson('orders-co', 'orders-platform'), 'services/orders-api/service.json': service('orders-api') } }, /belongs in apps\/or\//],
   'no services': [{ [APP]: { 'app.json': appJson('orders-co', 'orders-platform') } }, /needs at least one services/],
@@ -136,4 +140,18 @@ test('ordinary schema patterns are accepted', async () => {
   const { assertSafeSchemaPatterns } = await import('../scripts/lib/validate.mjs');
   const schema = { properties: { a: { pattern: '^[a-z0-9][a-z0-9-]{1,38}$' }, b: { pattern: '^(foo|bar)$' }, c: { pattern: '^(\\\\d+\\\\.)?x$' } } };
   assert.equal(assertSafeSchemaPatterns(schema), schema);
+});
+
+test('two bring-your-own services may listen on the same port', async () => {
+  const database = (name) => service(name, { appType: 'bring-your-own', port: 5432, image: 'postgres:16' });
+  const result = await run(withApp({ 'orders-db': database('orders-db'), 'billing-db': database('billing-db') }));
+  assert.deepEqual(result.errors, []);
+});
+
+test('a nested quantifier that cannot explode is accepted, and still rejects a bad value', async () => {
+  const { assertSafeSchemaPatterns } = await import('../scripts/lib/validate.mjs');
+  assert.doesNotThrow(() => assertSafeSchemaPatterns({ pattern: '^[a-z.]+(/[a-z.]+)*$' }));
+  const result = await run(withApp({ 'orders-api': service('orders-api', { appType: 'bring-your-own', image: 'api:1', envFile: ['not a path'], volumes: [{ source: '${DATA:-../data}', target: '/data' }] }) }));
+  assert.match(result.errors.join('\n'), /envFile/);
+  assert.doesNotMatch(result.errors.join('\n'), /volumes/);
 });

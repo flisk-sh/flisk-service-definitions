@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "rabbitmq",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-mataig",
+  "stack": "katana-skipper",
   "port": 4001,
   "buildContext": "../../../rabbitmq",
   "dockerfile": "Dockerfile",
@@ -33,15 +33,15 @@
   "volumes": [
     {
       "source": "../../../backend-rabbitmq/etc",
-      "target": "/etc/backend/"
+      "target": "/etc/backend"
     },
     {
       "source": "../../../backend-rabbitmq/data",
-      "target": "/var/lib/backend/"
+      "target": "/var/lib/backend"
     },
     {
       "source": "../../../backend-rabbitmq/logs",
-      "target": "/var/log/backend/"
+      "target": "/var/log/backend"
     }
   ]
 }

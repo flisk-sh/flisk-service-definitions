@@ -3,17 +3,13 @@
   "schemaVersion": 1,
   "appName": "sqlserver",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-lmk91q",
-  "port": 4012,
+  "stack": "phpmyfaq",
+  "port": 1433,
   "healthCheckPath": "/",
   "image": "mcr.microsoft.com/azure-sql-edge:1.0.7",
   "env": {
-    "ACCEPT_EULA": "Y"
-  },
-  "secrets": {
-    "required": [
-      "MSSQL_SA_PASSWORD"
-    ]
+    "ACCEPT_EULA": "Y",
+    "MSSQL_SA_PASSWORD": "phpMyFAQ-4.2  "
   },
   "profiles": [
     "mssql"

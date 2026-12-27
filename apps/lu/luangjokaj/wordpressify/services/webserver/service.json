@@ -3,12 +3,15 @@
   "schemaVersion": 1,
   "appName": "webserver",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-airjrn",
-  "port": 4003,
+  "stack": "wordpressify",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "nginx:alpine",
   "dependsOn": [
-    "wordpress-chmod"
+    {
+      "name": "wordpress-chmod",
+      "condition": "service_started"
+    }
   ],
   "extraPorts": [
     {

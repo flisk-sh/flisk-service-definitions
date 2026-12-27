@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "backend",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-sg7uzo",
-  "port": 4001,
+  "stack": "homelable",
+  "port": 8000,
   "healthCheck": {
     "command": [
       "curl",
@@ -35,7 +35,7 @@
     {
       "source": "backend_data",
       "target": "/app/data",
-      "name": "flisk-crawl-sg7uzo_backend_data"
+      "name": "homelable_backend_data"
     }
   ]
 }

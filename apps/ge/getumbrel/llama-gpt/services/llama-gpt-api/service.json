@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "llama-gpt-api",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-e89d8p",
-  "port": 4001,
+  "stack": "llama-gpt",
+  "port": 8000,
   "healthCheckPath": "/",
   "image": "ghcr.io/abetlen/llama-cpp-python:latest@sha256:b6d21ff8c4d9baad65e1fa741a0f8c898d68735fff3f3cd777e3f0c6a1839dd4",
   "env": {

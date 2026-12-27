@@ -3,8 +3,8 @@
   "schemaVersion": 1,
   "appName": "server",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-e2ospi",
-  "port": 4000,
+  "stack": "rustrak",
+  "port": 8080,
   "healthCheckPath": "/",
   "image": "rustrak/rustrak-server:latest",
   "env": {
@@ -37,7 +37,7 @@
     {
       "source": "rustrak_data",
       "target": "/data",
-      "name": "flisk-crawl-e2ospi_rustrak_data"
+      "name": "rustrak_rustrak_data"
     }
   ]
 }

@@ -4,8 +4,15 @@
   "appName": "web2",
   "appType": "bring-your-own",
   "stack": "nginx-nodejs-redis",
-  "port": 4002,
+  "port": 5000,
   "healthCheckPath": "/",
   "buildContext": "../../../web",
-  "dockerfile": "Dockerfile"
+  "dockerfile": "Dockerfile",
+  "restart": "on-failure",
+  "extraPorts": [
+    {
+      "port": 5000,
+      "publish": "82"
+    }
+  ]
 }

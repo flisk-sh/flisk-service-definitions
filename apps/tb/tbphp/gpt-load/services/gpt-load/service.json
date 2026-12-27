@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "gpt-load",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-7n3ewm",
+  "stack": "gpt-load",
   "port": 4000,
   "healthCheck": {
     "command": [
@@ -45,7 +45,7 @@
     {
       "source": "gpt-load-data",
       "target": "/app/data",
-      "name": "flisk-crawl-7n3ewm_gpt-load-data"
+      "name": "gpt-load_gpt-load-data"
     }
   ]
 }

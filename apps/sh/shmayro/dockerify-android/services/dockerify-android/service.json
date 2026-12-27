@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "appName": "dockerify-android",
   "appType": "bring-your-own",
-  "stack": "flisk-crawl-a5ik0t",
+  "stack": "dockerify-android",
   "port": 5555,
   "healthCheckPath": "/",
   "buildContext": "../../..",
