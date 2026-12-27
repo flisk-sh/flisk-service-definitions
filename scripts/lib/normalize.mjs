@@ -62,6 +62,8 @@ export function normalizeServices(docs) {
   for (const doc of services) {
     if (typeof doc.stack === 'string') doc.stack = slug(doc.stack);
 
+    if (typeof doc.sidecarOf === 'string') doc.sidecarOf = reference(doc.sidecarOf);
+
     if (doc.dependsOn && typeof doc.dependsOn === 'object') {
       const list = Array.isArray(doc.dependsOn) ? doc.dependsOn : Object.keys(doc.dependsOn);
       const seen = new Set();

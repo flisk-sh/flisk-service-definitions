@@ -80,3 +80,7 @@ test('a secret that is only a file is kept', () => {
   const secrets = { files: [{ name: 'db', source: './password.txt' }] };
   assert.deepEqual(normalizeServices([service({ secrets })])[0].secrets, { required: [], ...secrets });
 });
+
+test('a sidecar follows its service when that is renamed', () => {
+  assert.equal(normalizeServices([service({ appName: 'v' }), service({ sidecarOf: 'v' })])[1].sidecarOf, 'v-svc');
+});
