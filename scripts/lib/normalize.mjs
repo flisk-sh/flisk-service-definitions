@@ -14,7 +14,7 @@ function serviceName(value, taken) {
   let base = slug(value);
   if (!/^[a-z]/.test(base)) base = base ? `svc-${base}` : 'svc';
   if (base.length < 2) base = `${base}-svc`;
-  base = base.slice(0, 64).replace(/-+$/, '');
+  base = base.slice(0, 64).replace(/-$/, '');
   let name = base;
   for (let n = 2; taken.has(name); n++) name = `${base.slice(0, 60)}-${n}`;
   return name;
